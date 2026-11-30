@@ -1,6 +1,50 @@
 {
- "updated_at": "2026-11-30 12:55",
+ "updated_at": "2026-11-30 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국상하수도협회",
+   "title": "2026년 한국상하수도협회 제3차 신규직원(정규직) 채용공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=307595",
+   "start_date": "2026-11-30",
+   "end_date": "2026-12-15",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "서울",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-11-30",
+   "uid": "71706f17499c302c",
+   "cross_uid": "aa0c2a23dbc3a4ec",
+   "d_day": 15,
+   "last_confirmed": "2026-11-30"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "근로복지공단",
+   "title": "[제주지사] 공무직(전기기계통신기사) 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=307589",
+   "start_date": "2026-11-30",
+   "end_date": "2026-12-07",
+   "hire_type": "무기계약직",
+   "recruit_type": "",
+   "region": "제주",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-11-30",
+   "uid": "0c18fa5424ba4353",
+   "cross_uid": "4aa7dda4fe10ee4d",
+   "d_day": 7,
+   "last_confirmed": "2026-11-30"
+  },
   {
    "source": "uman",
    "source_label": "대학교직원신문",
