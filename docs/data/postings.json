@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01 12:55",
+ "updated_at": "2026-12-01 16:55",
  "postings": [
   {
    "source": "gojobs",
@@ -22,6 +22,52 @@
    "uid": "cc7f64e99bf59b42",
    "cross_uid": "07d04fb8c947378e",
    "d_day": 9,
+   "last_confirmed": "2026-12-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "숭의여자대학교",
+   "title": "숭의여자대학교 직원 채용(일반행정) 공고(~12. 10.(목) 11:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18626",
+   "start_date": "2026-12-01",
+   "end_date": "2026-12-10",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-01",
+   "uid": "55bcf417aad5edaf",
+   "cross_uid": "c9bbe1b382e92fc6",
+   "d_day": 9,
+   "last_confirmed": "2026-12-01"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "국립중앙의료원",
+   "title": "기술직 6급 전산행정(정보보호팀) 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=307675",
+   "start_date": "2026-12-01",
+   "end_date": "2026-12-16",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "서울",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "정보보호",
+    "통신"
+   ],
+   "first_seen": "2026-12-01",
+   "uid": "145b1ef739e30ef7",
+   "cross_uid": "3993aa6b0437dd5b",
+   "d_day": 15,
    "last_confirmed": "2026-12-01"
   },
   {
