@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03 12:55",
+ "updated_at": "2026-12-03 16:55",
  "postings": [
   {
    "source": "alio",
@@ -21,6 +21,27 @@
    "uid": "437f400270765680",
    "cross_uid": "6a60fc406e1d0d5e",
    "d_day": 14,
+   "last_confirmed": "2026-12-03"
+  },
+  {
+   "source": "seoul_notice",
+   "source_label": "서울시 채용공고",
+   "org": "장애인복지과",
+   "title": "서울시 어울림플라자 신규 직원 채용공고",
+   "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=471574",
+   "start_date": "2026-12-03",
+   "end_date": "2026-12-18",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "서울",
+   "ncs": "전산",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-03",
+   "uid": "3fd4cd3e7999c0ac",
+   "cross_uid": "a6f2bb8b2b452ded",
+   "d_day": 15,
    "last_confirmed": "2026-12-03"
   },
   {
