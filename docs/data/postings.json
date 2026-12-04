@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04 12:55",
+ "updated_at": "2026-12-04 16:55",
  "postings": [
   {
    "source": "uman",
@@ -24,6 +24,28 @@
    "last_confirmed": "2026-12-04"
   },
   {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "재단법인 한국자활복지개발원",
+   "title": "2026년 제4차 한국자활복지개발원 직원채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=307842",
+   "start_date": "2026-12-04",
+   "end_date": "2026-12-18",
+   "hire_type": "무기계약직,비정규직,정규직",
+   "recruit_type": "",
+   "region": "서울 외 1",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-04",
+   "uid": "dba9d7a085915d92",
+   "cross_uid": "4d5d710d778d2edb",
+   "d_day": 14,
+   "last_confirmed": "2026-12-04"
+  },
+  {
    "source": "uman",
    "source_label": "대학교직원신문",
    "org": "연성대학교",
@@ -43,6 +65,28 @@
    "uid": "e3651e937e155e2c",
    "cross_uid": "48fbfe443e2c6281",
    "d_day": 7,
+   "last_confirmed": "2026-12-04"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "숭의여자대학교",
+   "title": "숭의여자대학교 직원 채용 공고(~12. 10.(목) 11:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18642",
+   "start_date": "2026-12-04",
+   "end_date": "2026-12-10",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-04",
+   "uid": "590e51a2c95605a8",
+   "cross_uid": "12e89508c99ef133",
+   "d_day": 6,
    "last_confirmed": "2026-12-04"
   },
   {
