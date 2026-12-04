@@ -1,6 +1,50 @@
 {
- "updated_at": "2026-12-04 08:55",
+ "updated_at": "2026-12-04 12:55",
  "postings": [
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "조선대학교",
+   "title": "조선대학교 정규직원 공개채용 공고(~12. 11.(금) 10:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18639",
+   "start_date": "2026-12-04",
+   "end_date": "2026-12-11",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-04",
+   "uid": "541abbb7de1e3871",
+   "cross_uid": "e69e96d1130745ff",
+   "d_day": 7,
+   "last_confirmed": "2026-12-04"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "연성대학교",
+   "title": "연성대학교 직원 채용 공고(~12. 11(금))",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18640",
+   "start_date": "2026-12-04",
+   "end_date": "2026-12-11",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-04",
+   "uid": "e3651e937e155e2c",
+   "cross_uid": "48fbfe443e2c6281",
+   "d_day": 7,
+   "last_confirmed": "2026-12-04"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
