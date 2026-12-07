@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07 12:55",
+ "updated_at": "2026-12-07 16:55",
  "postings": [
   {
    "source": "seoul_notice",
@@ -63,6 +63,27 @@
    "uid": "b4051d45ccc48115",
    "cross_uid": "9970f09c33e17f60",
    "d_day": 1,
+   "last_confirmed": "2026-12-07"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "농림축산식품부 한국농수산대학교",
+   "title": "2026년 한국농수산대학교 일반직공무원(전산주사보) 경력경쟁채용시험 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401440",
+   "start_date": "2026-12-07",
+   "end_date": "2026-12-17",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-07",
+   "uid": "d15c8812b299c7ae",
+   "cross_uid": "3631489fc0988bfb",
+   "d_day": 10,
    "last_confirmed": "2026-12-07"
   },
   {
