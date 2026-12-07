@@ -1,6 +1,52 @@
 {
- "updated_at": "2026-12-07 16:55",
+ "updated_at": "2026-12-08 08:55",
  "postings": [
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "한국농수산대학교",
+   "title": "한국농수산대학교 전산주사보 채용공고(~12. 17.(목))",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18656",
+   "start_date": "2026-12-07",
+   "end_date": "2026-12-17",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-08",
+   "uid": "17acf3e0f38081a1",
+   "cross_uid": "535e253d21d0e5cf",
+   "d_day": 9,
+   "last_confirmed": "2026-12-08"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "충북대학교",
+   "title": "충북대학교 국가공무원 경력(전산9급) 공고 (~12. 16.(수) 18:00",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18657",
+   "start_date": "2026-12-07",
+   "end_date": "2026-12-16",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-08",
+   "uid": "bf9f8edb4c94cfdf",
+   "cross_uid": "f63d192b19d75e7d",
+   "d_day": 8,
+   "last_confirmed": "2026-12-08"
+  },
   {
    "source": "seoul_notice",
    "source_label": "서울시 채용공고",
@@ -19,8 +65,8 @@
    "first_seen": "2026-12-07",
    "uid": "08a6f939bab01da4",
    "cross_uid": "e52051500880594a",
-   "d_day": 24,
-   "last_confirmed": "2026-12-07"
+   "d_day": 23,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "gojobs",
@@ -40,8 +86,8 @@
    "first_seen": "2026-12-07",
    "uid": "f31f180db0a145ec",
    "cross_uid": "376e5295cbd96f6a",
-   "d_day": 9,
-   "last_confirmed": "2026-12-07"
+   "d_day": 8,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -62,8 +108,8 @@
    "first_seen": "2026-12-07",
    "uid": "b4051d45ccc48115",
    "cross_uid": "9970f09c33e17f60",
-   "d_day": 1,
-   "last_confirmed": "2026-12-07"
+   "d_day": 0,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "gojobs",
@@ -83,8 +129,8 @@
    "first_seen": "2026-12-07",
    "uid": "d15c8812b299c7ae",
    "cross_uid": "3631489fc0988bfb",
-   "d_day": 10,
-   "last_confirmed": "2026-12-07"
+   "d_day": 9,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -105,8 +151,8 @@
    "first_seen": "2026-12-05",
    "uid": "532d77f31bba351f",
    "cross_uid": "3e15136d25e098ef",
-   "d_day": 14,
-   "last_confirmed": "2026-12-07"
+   "d_day": 13,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -127,8 +173,8 @@
    "first_seen": "2026-12-04",
    "uid": "541abbb7de1e3871",
    "cross_uid": "e69e96d1130745ff",
-   "d_day": 4,
-   "last_confirmed": "2026-12-07"
+   "d_day": 3,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -149,8 +195,8 @@
    "first_seen": "2026-12-04",
    "uid": "dba9d7a085915d92",
    "cross_uid": "4d5d710d778d2edb",
-   "d_day": 11,
-   "last_confirmed": "2026-12-07"
+   "d_day": 10,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -171,8 +217,8 @@
    "first_seen": "2026-12-04",
    "uid": "e3651e937e155e2c",
    "cross_uid": "48fbfe443e2c6281",
-   "d_day": 4,
-   "last_confirmed": "2026-12-07"
+   "d_day": 3,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -193,8 +239,8 @@
    "first_seen": "2026-12-04",
    "uid": "590e51a2c95605a8",
    "cross_uid": "12e89508c99ef133",
-   "d_day": 3,
-   "last_confirmed": "2026-12-07"
+   "d_day": 2,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -215,8 +261,8 @@
    "first_seen": "2026-12-03",
    "uid": "437f400270765680",
    "cross_uid": "6a60fc406e1d0d5e",
-   "d_day": 10,
-   "last_confirmed": "2026-12-07"
+   "d_day": 9,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "seoul_notice",
@@ -236,8 +282,8 @@
    "first_seen": "2026-12-03",
    "uid": "3fd4cd3e7999c0ac",
    "cross_uid": "a6f2bb8b2b452ded",
-   "d_day": 11,
-   "last_confirmed": "2026-12-07"
+   "d_day": 10,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -258,8 +304,8 @@
    "first_seen": "2026-12-02",
    "uid": "949d43ddf1542e40",
    "cross_uid": "8024297b87ab5420",
-   "d_day": 8,
-   "last_confirmed": "2026-12-07"
+   "d_day": 7,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "gojobs",
@@ -281,8 +327,8 @@
    "first_seen": "2026-12-01",
    "uid": "cc7f64e99bf59b42",
    "cross_uid": "07d04fb8c947378e",
-   "d_day": 3,
-   "last_confirmed": "2026-12-07"
+   "d_day": 2,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -303,8 +349,8 @@
    "first_seen": "2026-12-01",
    "uid": "55bcf417aad5edaf",
    "cross_uid": "c9bbe1b382e92fc6",
-   "d_day": 3,
-   "last_confirmed": "2026-12-07"
+   "d_day": 2,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -327,8 +373,8 @@
    "first_seen": "2026-12-01",
    "uid": "145b1ef739e30ef7",
    "cross_uid": "3993aa6b0437dd5b",
-   "d_day": 9,
-   "last_confirmed": "2026-12-07"
+   "d_day": 8,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -349,30 +395,8 @@
    "first_seen": "2026-11-30",
    "uid": "71706f17499c302c",
    "cross_uid": "aa0c2a23dbc3a4ec",
-   "d_day": 8,
-   "last_confirmed": "2026-12-07"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "근로복지공단",
-   "title": "[제주지사] 공무직(전기기계통신기사) 채용 공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=307589",
-   "start_date": "2026-11-30",
-   "end_date": "2026-12-07",
-   "hire_type": "무기계약직",
-   "recruit_type": "",
-   "region": "제주",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-11-30",
-   "uid": "0c18fa5424ba4353",
-   "cross_uid": "4aa7dda4fe10ee4d",
-   "d_day": 0,
-   "last_confirmed": "2026-12-07"
+   "d_day": 7,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -393,29 +417,8 @@
    "first_seen": "2026-11-28",
    "uid": "9e028c5c5af56262",
    "cross_uid": "d5ae0858febb1202",
-   "d_day": 4,
-   "last_confirmed": "2026-12-07"
-  },
-  {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "파주도시공사",
-   "title": "2027년 제1회 파주도시공사 직원(토목,건축,전기,소방,기계,전산,환경) 채용 공고",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2020000003&entSeq=000030",
-   "start_date": "2026-11-27",
-   "end_date": "2026-12-07",
-   "hire_type": "일반정규직",
-   "recruit_type": "경력",
-   "region": "경기도",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-11-28",
-   "uid": "99e17a03c951db80",
-   "cross_uid": "e227c60dae993bb4",
-   "d_day": 0,
-   "last_confirmed": "2026-11-30"
+   "d_day": 3,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -436,8 +439,8 @@
    "first_seen": "2026-11-27",
    "uid": "3bbe08adcf8b6e11",
    "cross_uid": "226e5af4a55fb8a0",
-   "d_day": 4,
-   "last_confirmed": "2026-12-07"
+   "d_day": 3,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -459,7 +462,7 @@
    "uid": "3490743388313bb6",
    "cross_uid": "0ed0269dfa5a7cb2",
    "d_day": null,
-   "last_confirmed": "2026-12-07"
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "alio",
@@ -480,50 +483,8 @@
    "first_seen": "2026-11-27",
    "uid": "1398eedab134428f",
    "cross_uid": "9275a15e62dc4629",
-   "d_day": 10,
-   "last_confirmed": "2026-12-07"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "강원대학교",
-   "title": "강원대학교 국가직공무원 경력경쟁채용 공고(전산)",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400640",
-   "start_date": "2026-11-26",
-   "end_date": "2026-12-07",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-11-26",
-   "uid": "f5c89421e09b3e6c",
-   "cross_uid": "2a548fa6f957c96a",
-   "d_day": 0,
-   "last_confirmed": "2026-12-07"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "공주교육대학교",
-   "title": "2026년도 공주교육대학교 전산8급 전입 희망자 모집 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400508",
-   "start_date": "2026-11-25",
-   "end_date": "2026-12-07",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-11-25",
-   "uid": "a16099268300e74e",
-   "cross_uid": "fefa733b670195cd",
-   "d_day": 0,
-   "last_confirmed": "2026-12-07"
+   "d_day": 9,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -544,8 +505,8 @@
    "first_seen": "2026-11-22",
    "uid": "0e0aaa9c0480af30",
    "cross_uid": "ccf10ac254d07aea",
-   "d_day": 2,
-   "last_confirmed": "2026-12-07"
+   "d_day": 1,
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -567,7 +528,7 @@
    "uid": "c686fe521c6f5ded",
    "cross_uid": "4973ab3063332a78",
    "d_day": null,
-   "last_confirmed": "2026-12-07"
+   "last_confirmed": "2026-12-08"
   },
   {
    "source": "uman",
@@ -588,7 +549,7 @@
    "first_seen": "2026-11-12",
    "uid": "db80a04975613c66",
    "cross_uid": "c1beca5393f869b0",
-   "d_day": 1,
+   "d_day": 0,
    "last_confirmed": "2026-11-19"
   }
  ],
