@@ -1,6 +1,48 @@
 {
- "updated_at": "2026-12-07 08:55",
+ "updated_at": "2026-12-07 12:55",
  "postings": [
+  {
+   "source": "seoul_notice",
+   "source_label": "서울시 채용공고",
+   "org": "한강문화관광과",
+   "title": "서울함공원 행정담당자 채용 공고문(서울특별시 민간위탁)",
+   "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=471663",
+   "start_date": "2026-12-04",
+   "end_date": "2026-12-31",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "서울",
+   "ncs": "전산",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-07",
+   "uid": "08a6f939bab01da4",
+   "cross_uid": "e52051500880594a",
+   "d_day": 24,
+   "last_confirmed": "2026-12-07"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "충북대학교",
+   "title": "2026년도 충북대학교 국가공무원 경력경쟁채용(전산9급) 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401379",
+   "start_date": "2026-12-07",
+   "end_date": "2026-12-16",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-07",
+   "uid": "f31f180db0a145ec",
+   "cross_uid": "376e5295cbd96f6a",
+   "d_day": 9,
+   "last_confirmed": "2026-12-07"
+  },
   {
    "source": "uman",
    "source_label": "대학교직원신문",
