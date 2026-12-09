@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09 08:55",
+ "updated_at": "2026-12-09 12:55",
  "postings": [
   {
    "source": "gojobs",
@@ -22,6 +22,27 @@
    "uid": "5cf6931e55e6e79e",
    "cross_uid": "de900ceaa0a64fa4",
    "d_day": 14,
+   "last_confirmed": "2026-12-09"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "공주교육대학교",
+   "title": "2026년도 공주교육대학교 전산8급 전입 희망자 모집 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401638",
+   "start_date": "2026-12-09",
+   "end_date": "2026-12-20",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-09",
+   "uid": "188180e71819f334",
+   "cross_uid": "fefa733b670195cd",
+   "d_day": 11,
    "last_confirmed": "2026-12-09"
   },
   {
