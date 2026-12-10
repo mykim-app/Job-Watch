@@ -1,6 +1,27 @@
 {
- "updated_at": "2026-12-10 08:55",
+ "updated_at": "2026-12-10 12:55",
  "postings": [
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "조달청",
+   "title": "조달청 공무직근로자(조달정보화(통계분야)) 공개경쟁 채용 공고문(조달청 공고 제2026-613호)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401742",
+   "start_date": "2026-12-10",
+   "end_date": "2026-12-18",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "정보화"
+   ],
+   "first_seen": "2026-12-10",
+   "uid": "019e8375d9c67974",
+   "cross_uid": "cff9aac0ab1a448b",
+   "d_day": 8,
+   "last_confirmed": "2026-12-10"
+  },
   {
    "source": "gojobs",
    "source_label": "나라일터",
