@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 12:55",
+ "updated_at": "2026-12-10 16:55",
  "postings": [
   {
    "source": "gojobs",
@@ -20,6 +20,28 @@
    "uid": "019e8375d9c67974",
    "cross_uid": "cff9aac0ab1a448b",
    "d_day": 8,
+   "last_confirmed": "2026-12-10"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "상명대학교",
+   "title": "상명대학교 인권상담소 (계약) 직원 채용 공고( ~12. 20.(일) 17:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18666",
+   "start_date": "2026-12-10",
+   "end_date": "2026-12-20",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-10",
+   "uid": "9d5490658c321959",
+   "cross_uid": "82b06b773d691125",
+   "d_day": 10,
    "last_confirmed": "2026-12-10"
   },
   {
