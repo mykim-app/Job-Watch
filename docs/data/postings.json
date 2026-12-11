@@ -1,6 +1,27 @@
 {
- "updated_at": "2026-12-11 08:55",
+ "updated_at": "2026-12-11 12:55",
  "postings": [
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "한경국립대학교",
+   "title": "한경국립대학교 국가공무원(전산서기) 경력경쟁채용시험 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401905",
+   "start_date": "2026-12-11",
+   "end_date": "2026-12-21",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-11",
+   "uid": "09a08e0abaa72b70",
+   "cross_uid": "79eac049195560b2",
+   "d_day": 10,
+   "last_confirmed": "2026-12-11"
+  },
   {
    "source": "incheon",
    "source_label": "인천일자리플랫폼",
