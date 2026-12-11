@@ -1,6 +1,29 @@
 {
- "updated_at": "2026-12-11 16:55",
+ "updated_at": "2026-12-12 08:55",
  "postings": [
+  {
+   "source": "incheon",
+   "source_label": "인천일자리플랫폼",
+   "org": "법무부 인천공항출입국.외국인청새로운 글",
+   "title": "[인천공항출입국.외국인청] 2026년도 제2회 전산직공무원(전산서기보) 경력경쟁채용시험 공고",
+   "url": "https://www.incheon.go.kr/jobs/main/recruit/public/view.do?rcrut_info_sn=146356",
+   "start_date": "",
+   "end_date": "2026-12-21",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "인천",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-12",
+   "uid": "559c65c068526dd9",
+   "cross_uid": "ff73a97711ee21e1",
+   "d_day": 9,
+   "last_confirmed": "2026-12-12"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
@@ -20,8 +43,8 @@
    "first_seen": "2026-12-11",
    "uid": "08cad3ff2f3242bb",
    "cross_uid": "815a594dda621ca2",
-   "d_day": 17,
-   "last_confirmed": "2026-12-11"
+   "d_day": 16,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -41,8 +64,8 @@
    "first_seen": "2026-12-11",
    "uid": "09a08e0abaa72b70",
    "cross_uid": "79eac049195560b2",
-   "d_day": 10,
-   "last_confirmed": "2026-12-11"
+   "d_day": 9,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "incheon",
@@ -63,8 +86,8 @@
    "first_seen": "2026-12-11",
    "uid": "9a039e111dfabf78",
    "cross_uid": "2d2604a40ac5e791",
-   "d_day": 10,
-   "last_confirmed": "2026-12-11"
+   "d_day": 9,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "uman",
@@ -85,8 +108,8 @@
    "first_seen": "2026-12-11",
    "uid": "c0ab867988fca84a",
    "cross_uid": "e458589130d4535f",
-   "d_day": 3,
-   "last_confirmed": "2026-12-11"
+   "d_day": 2,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -106,8 +129,8 @@
    "first_seen": "2026-12-11",
    "uid": "79a05c7a0b570b4a",
    "cross_uid": "7a96423e694496c6",
-   "d_day": 10,
-   "last_confirmed": "2026-12-11"
+   "d_day": 9,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -127,8 +150,8 @@
    "first_seen": "2026-12-10",
    "uid": "019e8375d9c67974",
    "cross_uid": "cff9aac0ab1a448b",
-   "d_day": 7,
-   "last_confirmed": "2026-12-11"
+   "d_day": 6,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "uman",
@@ -149,8 +172,8 @@
    "first_seen": "2026-12-10",
    "uid": "9d5490658c321959",
    "cross_uid": "82b06b773d691125",
-   "d_day": 9,
-   "last_confirmed": "2026-12-11"
+   "d_day": 8,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -172,8 +195,8 @@
    "first_seen": "2026-12-09",
    "uid": "5cf6931e55e6e79e",
    "cross_uid": "de900ceaa0a64fa4",
-   "d_day": 12,
-   "last_confirmed": "2026-12-11"
+   "d_day": 11,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -193,8 +216,8 @@
    "first_seen": "2026-12-09",
    "uid": "188180e71819f334",
    "cross_uid": "fefa733b670195cd",
-   "d_day": 9,
-   "last_confirmed": "2026-12-11"
+   "d_day": 8,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "uman",
@@ -216,8 +239,8 @@
    "first_seen": "2026-12-08",
    "uid": "17acf3e0f38081a1",
    "cross_uid": "535e253d21d0e5cf",
-   "d_day": 6,
-   "last_confirmed": "2026-12-11"
+   "d_day": 5,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "uman",
@@ -239,8 +262,8 @@
    "first_seen": "2026-12-08",
    "uid": "bf9f8edb4c94cfdf",
    "cross_uid": "f63d192b19d75e7d",
-   "d_day": 5,
-   "last_confirmed": "2026-12-11"
+   "d_day": 4,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "seoul_notice",
@@ -260,8 +283,8 @@
    "first_seen": "2026-12-07",
    "uid": "08a6f939bab01da4",
    "cross_uid": "e52051500880594a",
-   "d_day": 20,
-   "last_confirmed": "2026-12-11"
+   "d_day": 19,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -281,8 +304,8 @@
    "first_seen": "2026-12-07",
    "uid": "f31f180db0a145ec",
    "cross_uid": "376e5295cbd96f6a",
-   "d_day": 5,
-   "last_confirmed": "2026-12-11"
+   "d_day": 4,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "gojobs",
@@ -302,8 +325,8 @@
    "first_seen": "2026-12-07",
    "uid": "d15c8812b299c7ae",
    "cross_uid": "3631489fc0988bfb",
-   "d_day": 6,
-   "last_confirmed": "2026-12-11"
+   "d_day": 5,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -324,30 +347,8 @@
    "first_seen": "2026-12-05",
    "uid": "532d77f31bba351f",
    "cross_uid": "3e15136d25e098ef",
-   "d_day": 10,
-   "last_confirmed": "2026-12-11"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "조선대학교",
-   "title": "조선대학교 정규직원 공개채용 공고(~12. 11.(금) 10:00)",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18639",
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-11",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-04",
-   "uid": "541abbb7de1e3871",
-   "cross_uid": "e69e96d1130745ff",
-   "d_day": 0,
-   "last_confirmed": "2026-12-11"
+   "d_day": 9,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -368,30 +369,8 @@
    "first_seen": "2026-12-04",
    "uid": "dba9d7a085915d92",
    "cross_uid": "4d5d710d778d2edb",
-   "d_day": 7,
-   "last_confirmed": "2026-12-11"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "연성대학교",
-   "title": "연성대학교 직원 채용 공고(~12. 11(금))",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18640",
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-11",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-04",
-   "uid": "e3651e937e155e2c",
-   "cross_uid": "48fbfe443e2c6281",
-   "d_day": 0,
-   "last_confirmed": "2026-12-11"
+   "d_day": 6,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -412,8 +391,8 @@
    "first_seen": "2026-12-03",
    "uid": "437f400270765680",
    "cross_uid": "6a60fc406e1d0d5e",
-   "d_day": 6,
-   "last_confirmed": "2026-12-11"
+   "d_day": 5,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "seoul_notice",
@@ -433,8 +412,8 @@
    "first_seen": "2026-12-03",
    "uid": "3fd4cd3e7999c0ac",
    "cross_uid": "a6f2bb8b2b452ded",
-   "d_day": 7,
-   "last_confirmed": "2026-12-11"
+   "d_day": 6,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -455,8 +434,8 @@
    "first_seen": "2026-12-02",
    "uid": "949d43ddf1542e40",
    "cross_uid": "8024297b87ab5420",
-   "d_day": 4,
-   "last_confirmed": "2026-12-11"
+   "d_day": 3,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -479,8 +458,8 @@
    "first_seen": "2026-12-01",
    "uid": "145b1ef739e30ef7",
    "cross_uid": "3993aa6b0437dd5b",
-   "d_day": 5,
-   "last_confirmed": "2026-12-11"
+   "d_day": 4,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -501,52 +480,8 @@
    "first_seen": "2026-11-30",
    "uid": "71706f17499c302c",
    "cross_uid": "aa0c2a23dbc3a4ec",
-   "d_day": 4,
-   "last_confirmed": "2026-12-11"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "한국체육산업개발(주)",
-   "title": "한국체육산업개발(주) 전임직 채용공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=307560",
-   "start_date": "2026-11-27",
-   "end_date": "2026-12-11",
-   "hire_type": "무기계약직",
-   "recruit_type": "",
-   "region": "서울 외 1",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-11-28",
-   "uid": "9e028c5c5af56262",
-   "cross_uid": "d5ae0858febb1202",
-   "d_day": 0,
-   "last_confirmed": "2026-12-11"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "한국자산관리공사",
-   "title": "2026년도 한국자산관리공사 정규직 및 전문계약직 채용공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=307550",
-   "start_date": "2026-11-27",
-   "end_date": "2026-12-11",
-   "hire_type": "비정규직,정규직",
-   "recruit_type": "",
-   "region": "서울 외 1",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-11-27",
-   "uid": "3bbe08adcf8b6e11",
-   "cross_uid": "226e5af4a55fb8a0",
-   "d_day": 0,
-   "last_confirmed": "2026-12-11"
+   "d_day": 3,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "uman",
@@ -568,7 +503,7 @@
    "uid": "3490743388313bb6",
    "cross_uid": "0ed0269dfa5a7cb2",
    "d_day": null,
-   "last_confirmed": "2026-12-11"
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "alio",
@@ -589,8 +524,8 @@
    "first_seen": "2026-11-27",
    "uid": "1398eedab134428f",
    "cross_uid": "9275a15e62dc4629",
-   "d_day": 6,
-   "last_confirmed": "2026-12-11"
+   "d_day": 5,
+   "last_confirmed": "2026-12-12"
   },
   {
    "source": "uman",
@@ -612,9 +547,11 @@
    "uid": "c686fe521c6f5ded",
    "cross_uid": "4973ab3063332a78",
    "d_day": null,
-   "last_confirmed": "2026-12-11"
+   "last_confirmed": "2026-12-12"
   }
  ],
  "failed_sources": [],
- "pending": []
+ "pending": [
+  "559c65c068526dd9"
+ ]
 }
