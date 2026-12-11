@@ -1,6 +1,28 @@
 {
- "updated_at": "2026-12-11 12:55",
+ "updated_at": "2026-12-11 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국수목원정원관리원",
+   "title": "한국수목원정원관리원 2026년 제4차 신규직원 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308024",
+   "start_date": "2026-12-11",
+   "end_date": "2026-12-28",
+   "hire_type": "무기계약직,정규직",
+   "recruit_type": "",
+   "region": "강원 외 4",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-11",
+   "uid": "08cad3ff2f3242bb",
+   "cross_uid": "815a594dda621ca2",
+   "d_day": 17,
+   "last_confirmed": "2026-12-11"
+  },
   {
    "source": "gojobs",
    "source_label": "나라일터",
@@ -64,6 +86,27 @@
    "uid": "c0ab867988fca84a",
    "cross_uid": "e458589130d4535f",
    "d_day": 3,
+   "last_confirmed": "2026-12-11"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "법무부 인천공항출입국.외국인청",
+   "title": "[인천공항출입국.외국인청] 2026년도 제2회 전산직공무원(전산서기보) 경력경쟁채용시험 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401958",
+   "start_date": "2026-12-11",
+   "end_date": "2026-12-21",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-11",
+   "uid": "79a05c7a0b570b4a",
+   "cross_uid": "7a96423e694496c6",
+   "d_day": 10,
    "last_confirmed": "2026-12-11"
   },
   {
