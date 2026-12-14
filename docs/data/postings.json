@@ -1,6 +1,27 @@
 {
- "updated_at": "2026-12-14 08:55",
+ "updated_at": "2026-12-14 12:55",
  "postings": [
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "전남대학교",
+   "title": "2026년도 제2회 전남대학교 국가공무원 경력경쟁채용 공고(사서8급, 공업9급, 전산8급, 해양수산9급)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402036",
+   "start_date": "2026-12-14",
+   "end_date": "2026-12-24",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산"
+   ],
+   "first_seen": "2026-12-14",
+   "uid": "f759d0d0483332d9",
+   "cross_uid": "b17ad15374b69b2a",
+   "d_day": 10,
+   "last_confirmed": "2026-12-14"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
