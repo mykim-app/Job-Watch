@@ -1,6 +1,28 @@
 {
- "updated_at": "2026-12-14 12:55",
+ "updated_at": "2026-12-14 16:55",
  "postings": [
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "전주비전대학교",
+   "title": "전주비전대학교 정규직원 채용공고 (~12. 27.(일) 18:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18685",
+   "start_date": "2026-12-14",
+   "end_date": "2026-12-27",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-14",
+   "uid": "349f205faf62fb79",
+   "cross_uid": "c4902f44a5a1a7fd",
+   "d_day": 13,
+   "last_confirmed": "2026-12-14"
+  },
   {
    "source": "gojobs",
    "source_label": "나라일터",
@@ -42,6 +64,70 @@
    "uid": "2bb2c1552f84274f",
    "cross_uid": "9e61cc7924017c50",
    "d_day": 14,
+   "last_confirmed": "2026-12-14"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "선박해양플랜트연구소",
+   "title": "2026년 하반기 정규직(연구직, 기술직, 행정직) 및 무기계약직(관리원) 공개채용",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308057",
+   "start_date": "2026-12-14",
+   "end_date": "2026-12-28",
+   "hire_type": "무기계약직,정규직",
+   "recruit_type": "",
+   "region": "대전 외 4",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-14",
+   "uid": "c84ac9e0d4c2629f",
+   "cross_uid": "4e7523bf767d845d",
+   "d_day": 14,
+   "last_confirmed": "2026-12-14"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "국가과학기술연구회",
+   "title": "[국가과학기술연구회] 2026년도 정규직(행정전문화) 2-1차 채용(경력-정보보안) 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402074",
+   "start_date": "2026-12-14",
+   "end_date": "2026-12-29",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "정보보안"
+   ],
+   "first_seen": "2026-12-14",
+   "uid": "d1ed4f50c16ab9a6",
+   "cross_uid": "0c03fe54bccab793",
+   "d_day": 15,
+   "last_confirmed": "2026-12-14"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "국가과학기술연구회",
+   "title": "[국가과학기술연구회] 2026년도 정규직(행정전문화) 2-1차 채용(신규-정보보안) 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402071",
+   "start_date": "2026-12-14",
+   "end_date": "2026-12-29",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "정보보안"
+   ],
+   "first_seen": "2026-12-14",
+   "uid": "8bed510a0ed9b512",
+   "cross_uid": "e6f522f4bb172618",
+   "d_day": 15,
    "last_confirmed": "2026-12-14"
   },
   {
