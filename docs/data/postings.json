@@ -1,6 +1,53 @@
 {
- "updated_at": "2026-12-16 12:55",
+ "updated_at": "2026-12-16 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국식품안전관리인증원",
+   "title": "2026년 IT/전산분야 신규직원 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308125",
+   "start_date": "2026-12-16",
+   "end_date": "2026-12-31",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "충북",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신",
+    "IT"
+   ],
+   "first_seen": "2026-12-16",
+   "uid": "5dcfec00ae6e0704",
+   "cross_uid": "4a41d490ef0d1e7d",
+   "d_day": 15,
+   "last_confirmed": "2026-12-16"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "한국식품안전관리인증원",
+   "title": "2026년 IT/전산분야 신규직원 채용 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402273",
+   "start_date": "2026-12-16",
+   "end_date": "2026-12-31",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "전산",
+    "IT"
+   ],
+   "first_seen": "2026-12-16",
+   "uid": "00993e2cfc708e6f",
+   "cross_uid": "4a41d490ef0d1e7d",
+   "d_day": 15,
+   "last_confirmed": "2026-12-16",
+   "duplicate_of_other_source": true
+  },
   {
    "source": "seoul_notice",
    "source_label": "서울시 채용공고",
