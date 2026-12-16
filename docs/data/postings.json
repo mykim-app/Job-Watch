@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 16:55",
+ "updated_at": "2026-12-17 08:55",
  "postings": [
   {
    "source": "alio",
@@ -22,8 +22,8 @@
    "first_seen": "2026-12-16",
    "uid": "5dcfec00ae6e0704",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 15,
-   "last_confirmed": "2026-12-16"
+   "d_day": 14,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -44,8 +44,8 @@
    "first_seen": "2026-12-16",
    "uid": "00993e2cfc708e6f",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 15,
-   "last_confirmed": "2026-12-16",
+   "d_day": 14,
+   "last_confirmed": "2026-12-17",
    "duplicate_of_other_source": true
   },
   {
@@ -66,8 +66,8 @@
    "first_seen": "2026-12-15",
    "uid": "90499ede5c15a42e",
    "cross_uid": "e640f043049339cf",
-   "d_day": 5,
-   "last_confirmed": "2026-12-16"
+   "d_day": 4,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "uman",
@@ -88,8 +88,8 @@
    "first_seen": "2026-12-14",
    "uid": "349f205faf62fb79",
    "cross_uid": "c4902f44a5a1a7fd",
-   "d_day": 11,
-   "last_confirmed": "2026-12-16"
+   "d_day": 10,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -109,8 +109,8 @@
    "first_seen": "2026-12-14",
    "uid": "f759d0d0483332d9",
    "cross_uid": "b17ad15374b69b2a",
-   "d_day": 8,
-   "last_confirmed": "2026-12-16"
+   "d_day": 7,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -131,8 +131,8 @@
    "first_seen": "2026-12-14",
    "uid": "2bb2c1552f84274f",
    "cross_uid": "9e61cc7924017c50",
-   "d_day": 12,
-   "last_confirmed": "2026-12-16"
+   "d_day": 11,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -153,8 +153,8 @@
    "first_seen": "2026-12-14",
    "uid": "c84ac9e0d4c2629f",
    "cross_uid": "4e7523bf767d845d",
-   "d_day": 12,
-   "last_confirmed": "2026-12-16"
+   "d_day": 11,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -174,8 +174,8 @@
    "first_seen": "2026-12-14",
    "uid": "d1ed4f50c16ab9a6",
    "cross_uid": "0c03fe54bccab793",
-   "d_day": 13,
-   "last_confirmed": "2026-12-16"
+   "d_day": 12,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -195,8 +195,8 @@
    "first_seen": "2026-12-14",
    "uid": "8bed510a0ed9b512",
    "cross_uid": "e6f522f4bb172618",
-   "d_day": 13,
-   "last_confirmed": "2026-12-16"
+   "d_day": 12,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "incheon",
@@ -218,8 +218,8 @@
    "first_seen": "2026-12-12",
    "uid": "559c65c068526dd9",
    "cross_uid": "ff73a97711ee21e1",
-   "d_day": 5,
-   "last_confirmed": "2026-12-16"
+   "d_day": 4,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -240,8 +240,8 @@
    "first_seen": "2026-12-11",
    "uid": "08cad3ff2f3242bb",
    "cross_uid": "815a594dda621ca2",
-   "d_day": 12,
-   "last_confirmed": "2026-12-16"
+   "d_day": 11,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -261,8 +261,8 @@
    "first_seen": "2026-12-11",
    "uid": "09a08e0abaa72b70",
    "cross_uid": "79eac049195560b2",
-   "d_day": 5,
-   "last_confirmed": "2026-12-16"
+   "d_day": 4,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "incheon",
@@ -283,8 +283,8 @@
    "first_seen": "2026-12-11",
    "uid": "9a039e111dfabf78",
    "cross_uid": "2d2604a40ac5e791",
-   "d_day": 5,
-   "last_confirmed": "2026-12-16"
+   "d_day": 4,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -304,8 +304,8 @@
    "first_seen": "2026-12-11",
    "uid": "79a05c7a0b570b4a",
    "cross_uid": "7a96423e694496c6",
-   "d_day": 5,
-   "last_confirmed": "2026-12-16"
+   "d_day": 4,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -325,8 +325,8 @@
    "first_seen": "2026-12-10",
    "uid": "019e8375d9c67974",
    "cross_uid": "cff9aac0ab1a448b",
-   "d_day": 2,
-   "last_confirmed": "2026-12-16"
+   "d_day": 1,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "uman",
@@ -347,8 +347,8 @@
    "first_seen": "2026-12-10",
    "uid": "9d5490658c321959",
    "cross_uid": "82b06b773d691125",
-   "d_day": 4,
-   "last_confirmed": "2026-12-16"
+   "d_day": 3,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -370,8 +370,8 @@
    "first_seen": "2026-12-09",
    "uid": "5cf6931e55e6e79e",
    "cross_uid": "de900ceaa0a64fa4",
-   "d_day": 7,
-   "last_confirmed": "2026-12-16"
+   "d_day": 6,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -391,8 +391,8 @@
    "first_seen": "2026-12-09",
    "uid": "188180e71819f334",
    "cross_uid": "fefa733b670195cd",
-   "d_day": 4,
-   "last_confirmed": "2026-12-16"
+   "d_day": 3,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "uman",
@@ -414,31 +414,8 @@
    "first_seen": "2026-12-08",
    "uid": "17acf3e0f38081a1",
    "cross_uid": "535e253d21d0e5cf",
-   "d_day": 1,
-   "last_confirmed": "2026-12-16"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "충북대학교",
-   "title": "충북대학교 국가공무원 경력(전산9급) 공고 (~12. 16.(수) 18:00",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18657",
-   "start_date": "2026-12-07",
-   "end_date": "2026-12-16",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신",
-   "matched": [
-    "전산",
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-08",
-   "uid": "bf9f8edb4c94cfdf",
-   "cross_uid": "f63d192b19d75e7d",
    "d_day": 0,
-   "last_confirmed": "2026-12-16"
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "seoul_notice",
@@ -458,29 +435,8 @@
    "first_seen": "2026-12-07",
    "uid": "08a6f939bab01da4",
    "cross_uid": "e52051500880594a",
-   "d_day": 15,
-   "last_confirmed": "2026-12-16"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "충북대학교",
-   "title": "2026년도 충북대학교 국가공무원 경력경쟁채용(전산9급) 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401379",
-   "start_date": "2026-12-07",
-   "end_date": "2026-12-16",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-12-07",
-   "uid": "f31f180db0a145ec",
-   "cross_uid": "376e5295cbd96f6a",
-   "d_day": 0,
-   "last_confirmed": "2026-12-16"
+   "d_day": 14,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "gojobs",
@@ -500,8 +456,8 @@
    "first_seen": "2026-12-07",
    "uid": "d15c8812b299c7ae",
    "cross_uid": "3631489fc0988bfb",
-   "d_day": 1,
-   "last_confirmed": "2026-12-16"
+   "d_day": 0,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -522,8 +478,8 @@
    "first_seen": "2026-12-05",
    "uid": "532d77f31bba351f",
    "cross_uid": "3e15136d25e098ef",
-   "d_day": 5,
-   "last_confirmed": "2026-12-16"
+   "d_day": 4,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -544,8 +500,8 @@
    "first_seen": "2026-12-04",
    "uid": "dba9d7a085915d92",
    "cross_uid": "4d5d710d778d2edb",
-   "d_day": 2,
-   "last_confirmed": "2026-12-16"
+   "d_day": 1,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -566,8 +522,8 @@
    "first_seen": "2026-12-03",
    "uid": "437f400270765680",
    "cross_uid": "6a60fc406e1d0d5e",
-   "d_day": 1,
-   "last_confirmed": "2026-12-16"
+   "d_day": 0,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "seoul_notice",
@@ -587,32 +543,8 @@
    "first_seen": "2026-12-03",
    "uid": "3fd4cd3e7999c0ac",
    "cross_uid": "a6f2bb8b2b452ded",
-   "d_day": 2,
+   "d_day": 1,
    "last_confirmed": "2026-12-15"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "국립중앙의료원",
-   "title": "기술직 6급 전산행정(정보보호팀) 채용 공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=307675",
-   "start_date": "2026-12-01",
-   "end_date": "2026-12-16",
-   "hire_type": "정규직",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "정보통신",
-   "matched": [
-    "전산",
-    "정보통신",
-    "정보보호",
-    "통신"
-   ],
-   "first_seen": "2026-12-01",
-   "uid": "145b1ef739e30ef7",
-   "cross_uid": "3993aa6b0437dd5b",
-   "d_day": 0,
-   "last_confirmed": "2026-12-16"
   },
   {
    "source": "uman",
@@ -634,7 +566,7 @@
    "uid": "3490743388313bb6",
    "cross_uid": "0ed0269dfa5a7cb2",
    "d_day": null,
-   "last_confirmed": "2026-12-16"
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "alio",
@@ -655,8 +587,8 @@
    "first_seen": "2026-11-27",
    "uid": "1398eedab134428f",
    "cross_uid": "9275a15e62dc4629",
-   "d_day": 1,
-   "last_confirmed": "2026-12-16"
+   "d_day": 0,
+   "last_confirmed": "2026-12-17"
   },
   {
    "source": "uman",
