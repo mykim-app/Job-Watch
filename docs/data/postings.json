@@ -1,6 +1,28 @@
 {
- "updated_at": "2026-12-17 12:55",
+ "updated_at": "2026-12-17 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "국가생명윤리정책원",
+   "title": "제2026-5차 직원 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308156",
+   "start_date": "2026-12-17",
+   "end_date": "2026-12-31",
+   "hire_type": "비정규직,정규직",
+   "recruit_type": "",
+   "region": "서울",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-17",
+   "uid": "3ce3f0ed4d526144",
+   "cross_uid": "6704bb4a5435565b",
+   "d_day": 14,
+   "last_confirmed": "2026-12-17"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
