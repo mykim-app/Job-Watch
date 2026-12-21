@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21 08:55",
+ "updated_at": "2026-12-21 12:55",
  "postings": [
   {
    "source": "uman",
@@ -21,6 +21,29 @@
    "uid": "70d2cc6b0ccc7e66",
    "cross_uid": "ccea1a43dd508e94",
    "d_day": 7,
+   "last_confirmed": "2026-12-21"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "고려대학교",
+   "title": "고려대학교 사무직원(정규직) 채용 공고(행정(전산))(~12, 24,(목) 14:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18704",
+   "start_date": "2026-12-21",
+   "end_date": "",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-21",
+   "uid": "77f1c4ba15054ea9",
+   "cross_uid": "44bccfeea7df046b",
+   "d_day": null,
    "last_confirmed": "2026-12-21"
   },
   {
