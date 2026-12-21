@@ -1,6 +1,28 @@
 {
- "updated_at": "2026-12-21 16:55",
+ "updated_at": "2026-12-22 08:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국교육과정평가원",
+   "title": "2027년 한국교육과정평가원 제1차 전문원 및 사무원(4급) 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308236",
+   "start_date": "2026-12-21",
+   "end_date": "2027-01-05",
+   "hire_type": "무기계약직,정규직",
+   "recruit_type": "",
+   "region": "충북",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "first_seen": "2026-12-22",
+   "uid": "224ef60214c95a2a",
+   "cross_uid": "a765a213153ab1d4",
+   "d_day": 14,
+   "last_confirmed": "2026-12-22"
+  },
   {
    "source": "uman",
    "source_label": "대학교직원신문",
@@ -20,8 +42,8 @@
    "first_seen": "2026-12-21",
    "uid": "70d2cc6b0ccc7e66",
    "cross_uid": "ccea1a43dd508e94",
-   "d_day": 7,
-   "last_confirmed": "2026-12-21"
+   "d_day": 6,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "uman",
@@ -44,7 +66,7 @@
    "uid": "77f1c4ba15054ea9",
    "cross_uid": "44bccfeea7df046b",
    "d_day": null,
-   "last_confirmed": "2026-12-21"
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "uman",
@@ -88,8 +110,8 @@
    "first_seen": "2026-12-17",
    "uid": "3ce3f0ed4d526144",
    "cross_uid": "6704bb4a5435565b",
-   "d_day": 10,
-   "last_confirmed": "2026-12-21"
+   "d_day": 9,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "alio",
@@ -112,8 +134,8 @@
    "first_seen": "2026-12-16",
    "uid": "5dcfec00ae6e0704",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 10,
-   "last_confirmed": "2026-12-21"
+   "d_day": 9,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "gojobs",
@@ -134,30 +156,9 @@
    "first_seen": "2026-12-16",
    "uid": "00993e2cfc708e6f",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 10,
-   "last_confirmed": "2026-12-21",
+   "d_day": 9,
+   "last_confirmed": "2026-12-22",
    "duplicate_of_other_source": true
-  },
-  {
-   "source": "seoul_notice",
-   "source_label": "서울시 채용공고",
-   "org": "장애인복지과",
-   "title": "서울시 어울림플라자 신규 직원 채용공고(변경공고: 채용인원 증원)",
-   "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=471574",
-   "start_date": "2026-12-03",
-   "end_date": "2026-12-21",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "전산",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-12-15",
-   "uid": "90499ede5c15a42e",
-   "cross_uid": "e640f043049339cf",
-   "d_day": 0,
-   "last_confirmed": "2026-12-21"
   },
   {
    "source": "uman",
@@ -178,8 +179,8 @@
    "first_seen": "2026-12-14",
    "uid": "349f205faf62fb79",
    "cross_uid": "c4902f44a5a1a7fd",
-   "d_day": 6,
-   "last_confirmed": "2026-12-21"
+   "d_day": 5,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "gojobs",
@@ -199,8 +200,8 @@
    "first_seen": "2026-12-14",
    "uid": "f759d0d0483332d9",
    "cross_uid": "b17ad15374b69b2a",
-   "d_day": 3,
-   "last_confirmed": "2026-12-21"
+   "d_day": 2,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "alio",
@@ -221,8 +222,8 @@
    "first_seen": "2026-12-14",
    "uid": "2bb2c1552f84274f",
    "cross_uid": "9e61cc7924017c50",
-   "d_day": 7,
-   "last_confirmed": "2026-12-21"
+   "d_day": 6,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "alio",
@@ -243,8 +244,8 @@
    "first_seen": "2026-12-14",
    "uid": "c84ac9e0d4c2629f",
    "cross_uid": "4e7523bf767d845d",
-   "d_day": 7,
-   "last_confirmed": "2026-12-21"
+   "d_day": 6,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "gojobs",
@@ -264,8 +265,8 @@
    "first_seen": "2026-12-14",
    "uid": "d1ed4f50c16ab9a6",
    "cross_uid": "0c03fe54bccab793",
-   "d_day": 8,
-   "last_confirmed": "2026-12-21"
+   "d_day": 7,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "gojobs",
@@ -285,31 +286,8 @@
    "first_seen": "2026-12-14",
    "uid": "8bed510a0ed9b512",
    "cross_uid": "e6f522f4bb172618",
-   "d_day": 8,
-   "last_confirmed": "2026-12-21"
-  },
-  {
-   "source": "incheon",
-   "source_label": "인천일자리플랫폼",
-   "org": "법무부 인천공항출입국.외국인청새로운 글",
-   "title": "[인천공항출입국.외국인청] 2026년도 제2회 전산직공무원(전산서기보) 경력경쟁채용시험 공고",
-   "url": "https://www.incheon.go.kr/jobs/main/recruit/public/view.do?rcrut_info_sn=146356",
-   "start_date": "",
-   "end_date": "2026-12-21",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "인천",
-   "ncs": "정보통신",
-   "matched": [
-    "전산",
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-12",
-   "uid": "559c65c068526dd9",
-   "cross_uid": "ff73a97711ee21e1",
-   "d_day": 0,
-   "last_confirmed": "2026-12-21"
+   "d_day": 7,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "alio",
@@ -330,72 +308,8 @@
    "first_seen": "2026-12-11",
    "uid": "08cad3ff2f3242bb",
    "cross_uid": "815a594dda621ca2",
-   "d_day": 7,
-   "last_confirmed": "2026-12-21"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "한경국립대학교",
-   "title": "한경국립대학교 국가공무원(전산서기) 경력경쟁채용시험 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401905",
-   "start_date": "2026-12-11",
-   "end_date": "2026-12-21",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-12-11",
-   "uid": "09a08e0abaa72b70",
-   "cross_uid": "79eac049195560b2",
-   "d_day": 0,
-   "last_confirmed": "2026-12-21"
-  },
-  {
-   "source": "incheon",
-   "source_label": "인천일자리플랫폼",
-   "org": "인천광역시교육청 인천광역시서부교육지원청 원당중학교새로운 글",
-   "title": "인천 원당중학교 학교운동부지도자(탁구) 채용 공고",
-   "url": "https://www.incheon.go.kr/jobs/main/recruit/public/view.do?rcrut_info_sn=145668",
-   "start_date": "",
-   "end_date": "2026-12-21",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "인천",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-11",
-   "uid": "9a039e111dfabf78",
-   "cross_uid": "2d2604a40ac5e791",
-   "d_day": 0,
-   "last_confirmed": "2026-12-21"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "법무부 인천공항출입국.외국인청",
-   "title": "[인천공항출입국.외국인청] 2026년도 제2회 전산직공무원(전산서기보) 경력경쟁채용시험 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401958",
-   "start_date": "2026-12-11",
-   "end_date": "2026-12-21",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "first_seen": "2026-12-11",
-   "uid": "79a05c7a0b570b4a",
-   "cross_uid": "7a96423e694496c6",
-   "d_day": 0,
-   "last_confirmed": "2026-12-21"
+   "d_day": 6,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "gojobs",
@@ -417,8 +331,8 @@
    "first_seen": "2026-12-09",
    "uid": "5cf6931e55e6e79e",
    "cross_uid": "de900ceaa0a64fa4",
-   "d_day": 2,
-   "last_confirmed": "2026-12-21"
+   "d_day": 1,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "seoul_notice",
@@ -438,30 +352,8 @@
    "first_seen": "2026-12-07",
    "uid": "08a6f939bab01da4",
    "cross_uid": "e52051500880594a",
-   "d_day": 10,
-   "last_confirmed": "2026-12-21"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "국악방송",
-   "title": "국악방송 직원 채용 공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=307853",
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-21",
-   "hire_type": "정규직",
-   "recruit_type": "",
-   "region": "서울 외 1",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-05",
-   "uid": "532d77f31bba351f",
-   "cross_uid": "3e15136d25e098ef",
-   "d_day": 0,
-   "last_confirmed": "2026-12-21"
+   "d_day": 9,
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "uman",
@@ -483,7 +375,7 @@
    "uid": "3490743388313bb6",
    "cross_uid": "0ed0269dfa5a7cb2",
    "d_day": null,
-   "last_confirmed": "2026-12-21"
+   "last_confirmed": "2026-12-22"
   },
   {
    "source": "uman",
