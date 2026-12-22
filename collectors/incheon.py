@@ -56,6 +56,11 @@ DEFAULT_IT_STOP = ["전산접수", "전산등록", "인터넷 접수", "온라�
 BODY_END = ["제 1유형", "이 페이지에서 제공하는", "자료관리담당자", "저작권보호정책"]
 
 
+def _clean(text) -> str:
+    """새 글 표시(화면 낭독용 글자)가 이름 뒤에 붙어 오는 것을 뗀다."""
+    return re.sub(r"\s*새로운 글\s*$", "", squeeze(text))
+
+
 def _load_cache() -> dict:
     try:
         return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
@@ -173,7 +178,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
                 continue
             seen.add(sn)
 
-            title = squeeze(a.get_text())
+            title = _clean(a.get_text())
             if not title:
                 continue
 
@@ -181,7 +186,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
             org, end = "", ""
             if tr:
                 o = tr.select_one(".pubPolicies_org")
-                org = squeeze(o.get_text()) if o else ""
+                org = _clean(o.get_text()) if o else ""
                 d = _YMD.search(tr.get_text(" ", strip=True))
                 if d:
                     end = f"{d.group(1)}-{d.group(2)}-{d.group(3)}"

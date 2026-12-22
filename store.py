@@ -87,14 +87,28 @@ def _is_repost(a: dict, b: dict) -> bool:
 
 
 def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
-          drop_closed: bool = True) -> tuple[dict, dict, int]:
+          drop_closed: bool = True, recheck=None, ended: dict | None = None) -> tuple[dict, dict, int]:
     """기존 데이터에 오늘 수집분을 합치고, (전체, 탭별 신규, 정리된 건수) 를 돌려준다.
 
     탭별 신규는 {탭: [공고 dict …]} 이다.
+    recheck(공고) → 지금 설정으로도 남을 탭 목록. 제외어를 바꾸면 이미 저장된 공고에도 적용된다.
+    ended = {uid: 마감일} 오늘 목록에서 이미 마감된 것으로 확인된 공고.
     """
     old_tabs = {p["uid"]: tabs_of(p) for p in existing.get("postings", [])}
     by_uid = {p["uid"]: p for p in existing.get("postings", [])}
     fresh_uids = {item["uid"] for item in fresh}
+
+    # 마감일을 못 읽어 상시채용으로 저장됐던 공고는, 마감이 확인되면 그 날짜로 바로잡는다
+    for uid, end in (ended or {}).items():
+        if uid in by_uid:
+            by_uid[uid]["end_date"] = end
+
+    # old_tabs 는 위에서 이미 적어 뒀으므로, 여기서 뺀 탭이 나중에 신규로 잡히지 않는다
+    if recheck:
+        for uid, p in list(by_uid.items()):
+            p["tabs"] = recheck(p)
+            if not p["tabs"]:
+                del by_uid[uid]
 
     for item in fresh:
         item["last_confirmed"] = today

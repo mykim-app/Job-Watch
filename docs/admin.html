@@ -199,6 +199,8 @@ function connect() {
 $("#key-save").onclick = () => {
   const v = $("#key").value.trim();
   if (v.length < 30 || /\s/.test(v)) return say("#key-msg", "키가 너무 짧거나 공백이 들어 있습니다. 다시 확인해 주세요.", "err");
+  if (/^sb_secret_/.test(v))
+    return say("#key-msg", "비밀 키(sb_secret_)입니다. 브라우저에는 넣으면 안 됩니다. anon public 또는 publishable 키를 넣어 주세요.", "err");
   let role = "";
   try { role = JSON.parse(atob(v.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role || ""; } catch (e) {}
   if (role === "service_role")

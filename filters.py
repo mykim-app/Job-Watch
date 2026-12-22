@@ -56,7 +56,8 @@ def _strip_org(title: str, org: str) -> str:
     org = squeeze(org)
     if len(org) < 3:
         return title
-    names = {org, _ORG_LEGAL.sub("", org).strip()}
+    # "국회 국회사무처" 처럼 상급기관이 앞에 붙는 곳은 제목에 뒷부분만 나온다
+    names = {org, _ORG_LEGAL.sub("", org).strip(), *org.split()}
     for n in sorted((x for x in names if len(x) >= 3), key=len, reverse=True):
         title = title.replace(n, " ")
     return squeeze(title)
@@ -104,7 +105,13 @@ def excluded_reason(post: Posting, f: dict) -> str | None:
     if post.source in (f.get("strict_employment_sources") or []):
         emp = squeeze(post.hire_type)
         if emp:
-            if not _keep_spans(emp, f.get("keep_employment", [])):
+            # 고용형태를 하나만 적는 수집처는, 제목에 이 말이 있으면 함께 뽑는 공고로 본다
+            also = (f.get("strict_title_ok") or {}).get(post.source) or []
+            # '무기계약직 외 2' 처럼 나머지를 아직 확인하지 못했으면 제목도 함께 본다
+            if _MULTI_EMP.search(emp):
+                also = list(also) + list(f.get("keep_employment", []))
+            if not _keep_spans(emp, f.get("keep_employment", [])) \
+                    and not _keep_spans(squeeze(post.title), also):
                 return f"고용형태 '{emp[:20]}'"
             return None
 

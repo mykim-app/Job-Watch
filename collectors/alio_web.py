@@ -238,7 +238,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
                     resolved += 1
                     got = _detail(session, idx, log, delay)
                     if got:
-                        if need_emp:
+                        if need_emp and got[0]:      # 못 읽은 것은 적지 않고 다음에 다시 본다
                             emp_cache[idx] = got[0]
                         if need_reg:
                             reg_cache[idx] = _real_region(got[1], p.region)

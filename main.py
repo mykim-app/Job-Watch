@@ -135,6 +135,7 @@ def main() -> int:
                            + (f" · 고용형태 {post.hire_type}" if post.hire_type else "")
                            + (f" · 직종 {post.ncs[:18]}" if post.ncs else ""))
     kept_by_tab = {k: 0 for k in tabs}
+    ended = {p.uid: p.end_date for p in raw if p.end_date and p.end_date < today}
 
     for post in raw:
         hits_by_tab: dict[str, list] = {}
@@ -204,8 +205,16 @@ def main() -> int:
     # ── 중복 제거 & 저장
     existing = store.load()
     keep_days = int(os.environ.get("KEEP_DAYS") or cfg.get("retention_days", 365))
+
+    def recheck(p: dict) -> list:
+        """저장된 공고가 지금 설정으로도 남을 탭. 꺼 둔 탭은 건드리지 않는다."""
+        post = Posting(**{k: v for k, v in p.items() if k in Posting.__dataclass_fields__})
+        return [t for t in sorted(store.tabs_of(p))
+                if t not in tab_f or match(post, tab_f[t])[0]
+                or post.source in (tab_f[t].get("open_sources") or {})]
+
     merged, new_by_tab, expired = store.merge(
-        existing, kept, today, keep_days, drop_closed
+        existing, kept, today, keep_days, drop_closed, recheck, ended
     )
     if expired:
         print(f"보관 목록에서 마감된 공고 {expired}건 정리")

@@ -118,7 +118,7 @@ footer{margin-top:34px;font-size:12px;line-height:1.7;color:var(--muted);
 <div class="wrap">
   <div class="eyebrow" id="stamp-date">—</div>
   <h1 id="h1">전산·통신직 채용 정보 모니터링</h1>
-  <p class="sub">공공기관·지방공기업·공무원 채용공고를 하루 세 번 훑습니다. 최근 30일치를 보여 줍니다. 오늘 신규는 게시일순, 이전 공고는 마감임박순으로 정렬합니다.</p>
+  <p class="sub" id="sub">공공기관·지방공기업·공무원 채용공고를 하루 세 번 훑습니다. 최근 30일치를 보여 줍니다. 오늘 신규는 게시일순, 이전 공고는 마감임박순으로 정렬합니다.</p>
 
   <div class="tabs" id="tabs" role="tablist" hidden></div>
 
@@ -144,6 +144,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const DAYS = ["일","월","화","수","목","금","토"];
 const WINDOW_DAYS = 30;          // 화면에 보여줄 기간. 이 숫자만 바꾸면 된다
 const RUN_HOURS = [9, 13, 17];   // NAS 작업 스케줄러에 걸어둔 시각. 바꾸면 여기도 맞출 것
+const DEADLINE_TABS = ["admin"]; // 오늘 신규도 마감 빠른 순으로 보여줄 탭
 const READ_KEY = "jobwatch:read";
 
 let ALL = [], SOURCE = "전체", TODAY = "", CUTOFF = "", ARCHIVE = false;
@@ -235,7 +236,8 @@ function render() {
     .filter(p => !p.duplicate_of_other_source)
     .filter(inWindow);
 
-  const fresh = pool.filter(p => p.first_seen === TODAY).sort(byNewest);
+  const fresh = pool.filter(p => p.first_seen === TODAY)
+    .sort(DEADLINE_TABS.includes(TAB) ? byDeadline : byNewest);
   const rest  = pool.filter(p => p.first_seen !== TODAY).sort(byDeadline);
 
   let html = '<div class="band"><span>오늘 신규</span><span>' + fresh.length + "건</span></div>";
@@ -321,6 +323,9 @@ function drawTabs() {
 function paint() {
   const n = refresh();
   $("#h1").textContent = tabLabel() + " 채용 정보 모니터링";
+  $("#sub").textContent = "공공기관·지방공기업·공무원 채용공고를 하루 세 번 훑습니다. 최근 " + WINDOW_DAYS + "일치를 보여 줍니다. " +
+    (DEADLINE_TABS.includes(TAB) ? "마감이 빠른 순으로 정렬합니다."
+                                 : "오늘 신규는 게시일순, 이전 공고는 마감임박순으로 정렬합니다.");
   document.title = tabLabel() + " 채용 정보 모니터링";
   $("#seal-n").textContent = n;
   $("#seal").classList.toggle("zero", n === 0);
