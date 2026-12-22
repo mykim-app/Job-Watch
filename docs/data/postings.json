@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22 12:55",
+ "updated_at": "2026-12-22 16:55",
  "postings": [
   {
    "source": "alio",
@@ -984,7 +984,9 @@
    "last_confirmed": "2026-12-22"
   }
  ],
- "failed_sources": [],
+ "failed_sources": [
+  "서울일자리포털"
+ ],
  "tabs": [
   {
    "key": "it",
