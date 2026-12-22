@@ -35,7 +35,15 @@ _NTT = re.compile(r"fnTbbsView\(\s*'(\d+)'\s*\)")
 
 
 def fetch(cfg: dict, log) -> list[Posting]:
-    keywords = cfg.get("query_keywords") or ["전산", "정보통신", "정보보안", "정보화", "통신"]
+    base_kws = cfg.get("query_keywords") or ["전산", "정보통신", "정보보안", "정보화", "통신"]
+    # (검색어, 직무 칸에 넣을 값). 기본 검색어는 걸린 낱말을 그대로 넣어 필터를 통과시킨다.
+    # 탭이 더 요청한 검색어는 본문 어딘가에 스친 공고도 딸려 오므로, ncs_pass: true 로
+    # 명시하지 않으면 직무 칸을 비워 제목으로 한 번 더 걸러지게 한다.
+    keywords = [(kw, kw) for kw in base_kws]
+    for h in (cfg.get("_hints") or {}).values():
+        for kw in h.get("query_keywords") or []:
+            if kw not in [k for k, _ in keywords]:
+                keywords.append((kw, kw if h.get("ncs_pass") else ""))
     max_pages = int(cfg.get("max_pages", 2))
     delay = float(cfg.get("delay", 1.2))
     bbs_no = str(cfg.get("bbs_no", BBS_NO))
@@ -44,7 +52,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
     seen: set[str] = set()
     out: list[Posting] = []
 
-    for kw in keywords:
+    for kw, ncs_value in keywords:
         for page in range(1, max_pages + 1):
             params = {"srchText": kw, "curPage": page}
             try:
@@ -91,7 +99,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
                         start_date=parse_ymd(tds[3].get_text()),
                         end_date=parse_ymd(tds[4].get_text()),
                         region="서울",
-                        ncs=kw,          # 검색으로 걸린 낱말을 직무 칸에 넣는다
+                        ncs=ncs_value,   # 검색으로 걸린 낱말을 직무 칸에 넣는다(탭 요청분은 비움)
                     )
                 )
                 added += 1

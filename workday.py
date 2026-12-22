@@ -65,6 +65,9 @@ def _from_api(year: int, key: str, log) -> set[str] | None:
             d = str(it.get("locdate", ""))
             if len(d) == 8:
                 got.add(f"{d[:4]}-{d[4:6]}-{d[6:]}")
+    if not got:                 # 한도 초과 등은 정상 응답처럼 오면서 목록만 비어 있다
+        log("  공휴일 API 가 빈 목록을 돌려줌 — 다른 방법으로 확인")
+        return None
     return got
 
 

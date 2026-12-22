@@ -46,6 +46,21 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(23px,6.2vw,32px);
     to{transform:rotate(-4deg) scale(1);opacity:1}}
 }
 
+.tabs{display:flex;margin:22px 0 0;border-bottom:1.5px solid var(--ink)}
+.tabs[hidden]{display:none}
+.tab{flex:1 1 0;font-family:var(--body);font-size:14.5px;font-weight:600;line-height:1.3;
+  padding:12px 8px 11px;background:transparent;color:var(--muted);cursor:pointer;
+  border:1px solid transparent;border-bottom:none;margin-bottom:-1.5px;word-break:keep-all}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);border-color:var(--ink);
+  border-bottom:1.5px solid var(--card)}
+.tab .cnt{font-family:var(--data);font-size:11px;font-weight:500;margin-left:6px;
+  color:var(--seal)}
+.tab .cnt.zero{color:#98A2B3}
+.tab:focus-visible{outline:2px solid var(--seal);outline-offset:-3px}
+.admin-dot{position:fixed;right:9px;bottom:9px;width:9px;height:9px;border-radius:50%;
+  background:var(--rule);display:block}
+.admin-dot:hover,.admin-dot:focus-visible{background:var(--seal)}
+
 .range{font-family:var(--data);font-size:11.5px;color:var(--muted);margin-top:24px;
   letter-spacing:.02em}
 
@@ -102,8 +117,10 @@ footer{margin-top:34px;font-size:12px;line-height:1.7;color:var(--muted);
 <body>
 <div class="wrap">
   <div class="eyebrow" id="stamp-date">—</div>
-  <h1>전산·통신직 채용 정보 모니터링</h1>
+  <h1 id="h1">전산·통신직 채용 정보 모니터링</h1>
   <p class="sub">공공기관·지방공기업·공무원 채용공고를 하루 세 번 훑습니다. 최근 30일치를 보여 줍니다. 오늘 신규는 게시일순, 이전 공고는 마감임박순으로 정렬합니다.</p>
+
+  <div class="tabs" id="tabs" role="tablist" hidden></div>
 
   <div class="seal-row">
     <div class="seal zero" id="seal"><div><div class="n" id="seal-n">–</div><div class="lbl">신규</div></div></div>
@@ -119,6 +136,7 @@ footer{margin-top:34px;font-size:12px;line-height:1.7;color:var(--muted);
   <footer id="foot"></footer>
   <div id="reset"></div>
 </div>
+<a class="admin-dot" href="admin.html" aria-label="관리자" title="관리자"></a>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -129,6 +147,12 @@ const RUN_HOURS = [9, 13, 17];   // NAS 작업 스케줄러에 걸어둔 시각.
 const READ_KEY = "jobwatch:read";
 
 let ALL = [], SOURCE = "전체", TODAY = "", CUTOFF = "", ARCHIVE = false;
+let TABS = [{key: "it", label: "전산·통신직"}], TAB = "it";
+const TAB_KEY = "jobwatch:tab";
+
+// 탭 정보가 없는 옛 기록은 전산·통신직(it) 으로 본다
+const inTab = p => ((p.tabs && p.tabs.length) ? p.tabs : ["it"]).includes(TAB);
+const tabLabel = () => (TABS.find(t => t.key === TAB) || TABS[0]).label;
 
 // 읽은 공고는 이 브라우저에만 기록된다. 휴대폰과 PC는 따로 관리된다.
 function readSet() {
@@ -151,7 +175,9 @@ const fmt = iso => {
 function backDays(iso, n) {
   const d = new Date(iso + "T00:00:00");
   d.setDate(d.getDate() - (n - 1));
-  return d.toISOString().slice(0, 10);
+  // toISOString 은 세계표준시라 한국에서는 하루 앞당겨진다. 현지 날짜로 만든다
+  const two = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
 }
 
 // 지금 시각 기준으로 다음 수집이 언제인지 문장으로 만든다
@@ -204,7 +230,8 @@ function inWindow(p) {
 }
 
 function render() {
-  const pool = (SOURCE === "전체" ? ALL : ALL.filter(p => p.source_label === SOURCE))
+  const inThisTab = ALL.filter(inTab);
+  const pool = (SOURCE === "전체" ? inThisTab : inThisTab.filter(p => p.source_label === SOURCE))
     .filter(p => !p.duplicate_of_other_source)
     .filter(inWindow);
 
@@ -214,7 +241,7 @@ function render() {
   let html = '<div class="band"><span>오늘 신규</span><span>' + fresh.length + "건</span></div>";
   html += fresh.length
     ? fresh.map(p => card(p, true)).join("")
-    : '<div class="empty">오늘 새로 올라온 전산·통신직 공고가 없습니다.<br>' +
+    : '<div class="empty">오늘 새로 올라온 ' + esc(tabLabel()) + ' 공고가 없습니다.<br>' +
       nextRunText() + "에 다시 확인합니다.</div>";
 
   if (rest.length) {
@@ -223,8 +250,8 @@ function render() {
     html += rest.map(p => card(p, false)).join("");
   }
 
-  const archived = ALL.filter(p => !p.duplicate_of_other_source &&
-                                   (p.first_seen || "") < CUTOFF).length;
+  const archived = inThisTab.filter(p => !p.duplicate_of_other_source &&
+                                         (p.first_seen || "") < CUTOFF).length;
   if (ARCHIVE) {
     html += '<button class="more on" id="toggle">최근 ' + WINDOW_DAYS + '일만 보기</button>';
   } else if (archived) {
@@ -274,8 +301,50 @@ function updateReset() {
   };
 }
 
+// 탭별 '오늘 신규' 건수
+function newCount(key) {
+  return ALL.filter(p => !p.duplicate_of_other_source && p.first_seen === TODAY &&
+    ((p.tabs && p.tabs.length) ? p.tabs : ["it"]).includes(key)).length;
+}
+
+function drawTabs() {
+  const box = $("#tabs");
+  box.hidden = TABS.length < 2;                 // 탭이 하나뿐이면 감춘다
+  box.innerHTML = TABS.map(t => {
+    const n = newCount(t.key);
+    return '<button class="tab" role="tab" data-key="' + esc(t.key) + '" aria-selected="' + (t.key === TAB) + '">' +
+      esc(t.label) + '<span class="cnt' + (n ? "" : " zero") + '">' + (n ? "신규 " + n : "0") + "</span></button>";
+  }).join("");
+  box.querySelectorAll(".tab").forEach(b => b.onclick = () => selectTab(b.dataset.key));
+}
+
+function paint() {
+  const n = refresh();
+  $("#h1").textContent = tabLabel() + " 채용 정보 모니터링";
+  document.title = tabLabel() + " 채용 정보 모니터링";
+  $("#seal-n").textContent = n;
+  $("#seal").classList.toggle("zero", n === 0);
+  $("#seal-title").textContent = n ? "새 공고 " + n + "건" : "새 공고 없음";
+  $("#seal-note").textContent = n
+    ? "아래 목록에서 확인하세요. 같은 공고는 다시 올라오지 않습니다."
+    : "최근 " + WINDOW_DAYS + "일 안에 올라온 공고는 아래에 남아 있습니다.";
+  drawTabs();
+}
+
+function selectTab(key, silent) {
+  if (!TABS.some(t => t.key === key)) key = TABS[0].key;
+  TAB = key; SOURCE = "전체"; ARCHIVE = false;
+  try { localStorage.setItem(TAB_KEY, key); } catch (e) {}
+  if (!silent && location.hash !== "#" + key) history.replaceState(null, "", "#" + key);
+  paint();
+}
+window.addEventListener("hashchange", () => {
+  const k = location.hash.slice(1);
+  if (k !== TAB && TABS.some(t => t.key === k)) selectTab(k, true);
+});
+
 function refresh() {
-  const labels = [...new Set(ALL.filter(inWindow).map(p => p.source_label))].sort();
+  const labels = [...new Set(ALL.filter(inTab).filter(inWindow).map(p => p.source_label))].sort();
   if (!labels.includes(SOURCE)) SOURCE = "전체";
   chips(labels);
   const n = render();
@@ -299,18 +368,19 @@ fetch("data/postings.json?v=" + Date.now())
       saveRead(READ);
     }
 
-    const n = refresh();
+    if (Array.isArray(d.tabs) && d.tabs.length) TABS = d.tabs;
+    let first = location.hash.slice(1);
+    if (!TABS.some(t => t.key === first)) {
+      try { first = localStorage.getItem(TAB_KEY) || ""; } catch (e) { first = ""; }
+    }
+    if (!TABS.some(t => t.key === first)) first = TABS[0].key;
+    TAB = first;
+    paint();
 
     $("#stamp-date").textContent = (d.updated_at || TODAY || "").replace(/-/g, ".");
-    $("#seal-n").textContent = n;
-    $("#seal").classList.toggle("zero", n === 0);
-    $("#seal-title").textContent = n ? "새 공고 " + n + "건" : "새 공고 없음";
-    $("#seal-note").textContent = n
-      ? "아래 목록에서 확인하세요. 같은 공고는 다시 올라오지 않습니다."
-      : "최근 " + WINDOW_DAYS + "일 안에 올라온 공고는 아래에 남아 있습니다.";
 
     $("#foot").innerHTML = "마지막 확인 " + esc(d.updated_at || "—") +
-      " · 보관 중 " + ALL.length + "건<br>" +
+      " · 보관 중 " + ALL.filter(p => !p.duplicate_of_other_source).length + "건<br>" +
       "매일 " + RUN_HOURS.map(h => h + "시").join("·") + " 확인 · 접수가 끝난 공고는 자동으로 빠집니다." +
       ((d.failed_sources && d.failed_sources.length)
         ? '<div class="warn">마지막 확인 때 <b>' + d.failed_sources.map(esc).join(", ") +

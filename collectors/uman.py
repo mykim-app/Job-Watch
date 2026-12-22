@@ -4,8 +4,11 @@
 해외 IP 는 서버가 403 으로 막으므로 국내(NAS)에서만 동작한다.
 
 제목에 직종이 안 드러나는 공고가 많다("○○대학교 정규직원 채용 공고").
-그래서 제목에 전산 관련 말이 없으면 상세 본문을 열어 모집분야를 확인한다.
+그래서 제목에 직무 관련 말이 없으면 상세 본문을 열어 모집분야를 확인한다.
 한 번 확인한 글은 .cache 에 적어두고 다시 열지 않는다.
+
+확인하는 분야는 기본이 '정보통신'이고, 탭(일반 행정직 등)이 자기 낱말을 요청하면
+(cfg["_hints"]) 그 분야도 같은 본문에서 한꺼번에 확인한다. 본문은 한 번만 연다.
 
 목록에 마감일 칸이 없는 대신 제목 끝에 "(~09. 13(일) 17:00)" 처럼 적혀 있어서
 거기서 마감일을 뽑아 쓴다. 못 뽑으면 상시로 취급해 화면 정렬에서 맨 뒤로 간다.
@@ -39,7 +42,8 @@ _NO = re.compile(r"[?&]no=(\d+)")
 # "~09. 13(일)" / "~26.09.02" / "~.08.31.(월)" / "~ 9. 3.(목)" / "~09.. 28.(월)" 등
 # 구분자(점·하이픈·공백)가 한 개든 여러 개든, 순서만 맞으면 마감일로 인정한다.
 # (일부 공고는 "~09.. 28." 처럼 점이 두 번 찍히는 등 표기가 일정하지 않다)
-_DEADLINE = re.compile(r"~[.\-\s]*(?:(\d{2})[.\-\s]+)?(\d{1,2})[.\-\s]+(\d{1,2})")
+# "~12, 24,(목)" / "~11/26" 처럼 쉼표나 빗금을 쓰는 곳도 있다.
+_DEADLINE = re.compile(r"~[.,/\-\s]*((?:\d{1,4}[.,/\-\s]+){0,2}\d{1,2})")
 
 # 목록 등록일 칸: "2026-08-25" 또는 당일이면 "16:56:22"
 _YMD = re.compile(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})")
@@ -79,11 +83,16 @@ def _deadline(title: str, today: date) -> str:
     m = _DEADLINE.search(title)
     if not m:
         return ""
-    yy, mo, dd = m.groups()
+    nums = [int(x) for x in re.findall(r"\d+", m.group(1))]
     try:
-        mo, dd = int(mo), int(dd)
-        if yy:
-            return date(2000 + int(yy), mo, dd).isoformat()
+        # 맨 앞이 올해 전후의 연도일 때만 연도로 본다.
+        # "~12. 24. 14:00" 의 12 를 2012년으로 읽지 않기 위해서다.
+        if len(nums) == 3 and nums[0] % 100 in range(today.year % 100 - 1, today.year % 100 + 2) \
+                and nums[0] > 12:
+            return date(2000 + nums[0] % 100, nums[1], nums[2]).isoformat()
+        if len(nums) < 2:
+            return ""
+        mo, dd = nums[0], nums[1]
         d = date(today.year, mo, dd)
         # 12월 공고에 1월 마감이 적힌 경우를 넘겨 준다
         if (d - today).days < -120:
@@ -110,9 +119,9 @@ def _save_cache(cache: dict) -> None:
         pass
 
 
-def _has_it(text: str, words, stops) -> bool:
-    for s in stops:
-        text = text.replace(s, "")
+def _has_any(text: str, words, stops) -> bool:
+    for w in stops:
+        text = text.replace(w, "")
     for w in words:
         if w.lower() in ("it", "ict"):
             if re.search(rf"(?<![A-Za-z]){w}(?![A-Za-z])", text, re.I):
@@ -122,8 +131,8 @@ def _has_it(text: str, words, stops) -> bool:
     return False
 
 
-def _body_is_it(session, no: str, title: str, words, stops, log, delay) -> bool:
-    """상세 본문에 전산 관련 모집분야가 있는지 본다."""
+def _body_text(session, no: str, title: str, log, delay) -> str | None:
+    """상세 본문(앞부분)을 읽는다. 읽지 못하면 None."""
     try:
         r = request(session, "GET", LIST_URL, log, f"대학교직원신문 상세 {no}",
                     delay=delay, params={"id": BOARD_ID, "no": no},
@@ -132,7 +141,7 @@ def _body_is_it(session, no: str, title: str, words, stops, log, delay) -> bool:
         text = BeautifulSoup(r.text, "lxml").get_text(" ", strip=True)
     except Exception as e:  # noqa: BLE001
         log(f"  상세 {no} 못 읽음: {type(e).__name__}")
-        return False
+        return None
 
     # 좌측 메뉴·머리말을 피해 본문 시작점부터 본다.
     # 목록 제목에는 마감일이 붙어 있어 본문과 다르므로 떼어내고 찾는다.
@@ -140,9 +149,38 @@ def _body_is_it(session, no: str, title: str, words, stops, log, delay) -> bool:
     i = text.find(anchor) if anchor else -1
     if i < 0:
         i = text.rfind("[직원]채용")        # 게시판 제목줄 = 본문 영역 시작
-    body = text[i:i + 4000] if i > 0 else text[:4000]
+    return text[i:i + 4000] if i > 0 else text[:4000]
 
-    return _has_it(body, words, stops)
+
+def _groups(cfg: dict) -> list[dict]:
+    """확인할 분야 목록. 기본은 정보통신, 탭이 요청하면 그 분야가 더해진다."""
+    groups = [{
+        "label": "정보통신",
+        "title_words": cfg.get("it_words") or DEFAULT_IT_WORDS,
+        "words": cfg.get("it_words") or DEFAULT_IT_WORDS,
+        "stops": cfg.get("it_stop_words") or DEFAULT_IT_STOP,
+    }]
+    for tab, h in (cfg.get("_hints") or {}).items():
+        words = h.get("words")
+        if not words:
+            continue
+        groups.append({
+            "label": h.get("ncs_label") or tab,
+            "title_words": h.get("title_words") or words,
+            "words": words,
+            "stops": h.get("stop_words") or [],
+        })
+    return groups
+
+
+def _cached(cache: dict, no: str) -> dict:
+    """캐시 값을 {분야: bool} 로 읽는다. 옛 형식(bool)은 정보통신 결과로 본다."""
+    v = cache.get(no)
+    if isinstance(v, dict):
+        return v
+    if isinstance(v, bool):
+        return {"정보통신": v}
+    return {}
 
 
 def fetch(cfg: dict, log) -> list[Posting]:
@@ -152,8 +190,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
     check_detail = bool(cfg.get("check_detail", True))
     detail_days = int(cfg.get("detail_days", 45))
     max_detail = int(cfg.get("max_detail", 40))
-    words = cfg.get("it_words") or DEFAULT_IT_WORDS
-    stops = cfg.get("it_stop_words") or DEFAULT_IT_STOP
+    groups = _groups(cfg)
     today = date.today()
 
     session = requests.Session()
@@ -194,7 +231,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
             seen.add(no)
 
             title = squeeze(a.get_text())
-            if not title:
+            if not title or title.startswith("삭제된 게시물"):
                 continue
 
             tr = a.find_parent("tr")
@@ -222,39 +259,39 @@ def fetch(cfg: dict, log) -> list[Posting]:
         if added == 0:
             break
 
+    if not out:
+        raise RuntimeError("목록에서 공고를 하나도 읽지 못함")
+
     if not check_detail:
         log(f"대학교직원신문: {len(out)}건 수집 (본문 확인 안 함)")
         return out
 
-    # 제목에 전산 관련 말이 이미 있으면 본문을 열 필요가 없다
+    # 제목에 직무 관련 말이 이미 있으면 그 분야는 본문을 열 필요가 없다
     cache = _load_cache()
     cutoff = (today - timedelta(days=detail_days)).isoformat()
-    looked = hit = 0
+    looked = 0
+    counts = {g["label"]: 0 for g in groups}
 
     for p in out:
-        if any(w.lower() in p.title.lower() for w in words):
-            p.ncs = "정보통신"
-            hit += 1
-            continue
-        if p.start_date and p.start_date < cutoff:
-            continue
+        labels = [g["label"] for g in groups if _has_any(p.title, g["title_words"], [])]
+        todo = [g for g in groups if g["label"] not in labels]
 
-        no = p.url.rsplit("no=", 1)[-1]
-        if no in cache:
-            if cache[no]:
-                p.ncs = "정보통신"
-                hit += 1
-            continue
-        if looked >= max_detail:
-            continue
+        if todo and not (p.start_date and p.start_date < cutoff):
+            no = p.url.rsplit("no=", 1)[-1]
+            known = _cached(cache, no)
+            if any(g["label"] not in known for g in todo) and looked < max_detail:
+                text = _body_text(session, no, p.title, log, delay)
+                looked += 1
+                if text is not None:          # 읽지 못한 글은 기록하지 않고 다음에 다시 본다
+                    known = {g["label"]: _has_any(text, g["words"], g["stops"]) for g in groups}
+                    cache[no] = known
+            labels += [g["label"] for g in todo if known.get(g["label"])]
 
-        looked += 1
-        found = _body_is_it(session, no, p.title, words, stops, log, delay)
-        cache[no] = found
-        if found:
-            p.ncs = "정보통신"
-            hit += 1
+        p.ncs = ", ".join(labels)
+        for lb in labels:
+            counts[lb] += 1
 
     _save_cache(cache)
-    log(f"대학교직원신문: {len(out)}건 중 전산 관련 {hit}건 (본문 확인 {looked}건)")
-    return [p for p in out if p.ncs == "정보통신"]
+    detail = " · ".join(f"{k} {v}건" for k, v in counts.items())
+    log(f"대학교직원신문: {len(out)}건 중 분야 일치 ({detail}) (본문 확인 {looked}건)")
+    return [p for p in out if p.ncs]

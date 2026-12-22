@@ -20,15 +20,46 @@ exec >> "$LOG" 2>&1
 echo ""
 echo "═════════ $(date '+%Y-%m-%d %H:%M:%S') 시작 ═════════"
 
-git config --global --add safe.directory /app
-
-if [ ! -d .venv ]; then
-  echo "가상환경을 처음 만드는 중 (1~2분)"
-  python -m venv .venv
-  .venv/bin/pip install -q -r requirements.txt
+# 수동 실행과 예약 실행이 겹치면 메일이 두 번 갈 수 있어 하나만 돌게 한다
+mkdir -p .cache
+exec 9> .cache/run.lock
+if ! flock -n 9; then
+  echo "다른 실행이 진행 중이라 이번에는 건너뜁니다"
+  exit 0
 fi
 
-git pull --rebase -q
+# 실행할 때마다 설정 줄이 늘어나지 않게 한 번만 넣는다
+git config --global --get-all safe.directory | grep -qx /app || git config --global --add safe.directory /app
+
+DATA=docs/data/postings.json
+
+# GitHub 의 최신 코드로 맞춘다. 'git pull --rebase' 는 양쪽에서 같은 파일이 바뀌면
+# 충돌 상태로 멈춰 그 뒤 모든 실행이 막히므로 쓰지 않는다.
+# 아직 못 올린 공고 데이터가 있으면 그것만 지켜서 다시 얹는다.
+sync_code() {
+  git fetch -q origin main || { echo "GitHub 에서 최신 코드를 못 받음 (기존 코드로 계속)"; return 1; }
+  local keep=""
+  if [ -n "$(git status --porcelain -- $DATA)" ] || ! git diff --quiet "$(git merge-base HEAD origin/main)" HEAD -- $DATA; then
+    if python -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" $DATA 2>/dev/null; then
+      keep=.cache/postings.keep
+      cp $DATA $keep
+    fi
+  fi
+  git rebase --abort 2>/dev/null
+  git checkout -q -f -B main origin/main || { echo "코드 맞추기 실패"; return 1; }
+  if [ -n "$keep" ]; then
+    cp $keep $DATA
+    echo "지난번에 못 올린 공고 데이터를 이어서 사용합니다"
+  fi
+}
+sync_code
+
+# 처음이거나 필요한 패키지 목록이 바뀌었을 때만 설치한다
+if [ ! -x .venv/bin/python ] || ! cmp -s requirements.txt .venv/installed.txt; then
+  echo "필요한 패키지를 설치하는 중 (1~2분)"
+  [ -x .venv/bin/python ] || python -m venv .venv
+  .venv/bin/pip install -q -r requirements.txt && cp requirements.txt .venv/installed.txt
+fi
 
 .venv/bin/python main.py
 RC=$?
@@ -40,8 +71,12 @@ if git diff --staged --quiet; then
 else
   git -c user.name=job-watch -c user.email=job-watch@nas \
       commit -q -m "공고 갱신 $(date '+%Y-%m-%d %H:%M')"
-  if git push -q; then
+  # 도는 몇 분 사이 GitHub 에서 파일을 고쳤으면 거절되므로, 최신으로 맞춘 뒤 한 번 더 올린다
+  if git push -q origin HEAD:main 2>/dev/null; then
     echo "GitHub 반영 완료"
+  elif sync_code && git add $DATA && git -c user.name=job-watch -c user.email=job-watch@nas \
+         commit -q -m "공고 갱신 $(date '+%Y-%m-%d %H:%M')" && git push -q origin HEAD:main; then
+    echo "GitHub 반영 완료 (실행 중 바뀐 코드와 합침)"
   else
     echo "GitHub 반영 실패 (다음 실행 때 다시 시도)"
   fi

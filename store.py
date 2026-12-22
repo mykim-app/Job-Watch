@@ -18,6 +18,12 @@ NAS 가 매일 이 파일을 갱신해서 GitHub 에 커밋한다.
  3) 화면에 보이는 D-day 는 저장 당시 값이 아니라, 매번 오늘 날짜
     기준으로 다시 계산해서 저장한다. 며칠째 재수집이 안 된 공고라도
     D-day 표시는 항상 정확하다.
+
+탭(전산·통신직 / 일반 행정직 …):
+ - 공고마다 tabs 목록("it", "admin" …)을 달아 둔다. 탭 정보가 없는 옛 기록은 ["it"] 로 본다.
+ - "신규" 는 탭마다 따로 센다. 이미 있던 공고가 새 탭에도 해당하게 되면
+   (예: 전산 공고로 저장돼 있던 것이 행정 탭에도 걸림) 그 탭에서는 신규다.
+ - 메일 대기 목록(pending)도 탭별이다. 옛 형식(목록)은 it 탭으로 읽는다.
 """
 
 from __future__ import annotations
@@ -40,8 +46,10 @@ def load() -> dict:
         return {"updated_at": "", "postings": []}
     try:
         return json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {"updated_at": "", "postings": []}
+    except json.JSONDecodeError as e:
+        # 빈 것으로 치고 넘어가면 모든 공고가 신규가 되어 메일이 몰려 나간다. 여기서 멈춘다.
+        raise SystemExit(f"{DATA_FILE} 이 손상되어 중단합니다 ({e}). "
+                         "GitHub 에서 이 파일의 History 를 열어 직전 내용으로 되돌리세요.")
 
 
 def _recalc_dday(p: dict, today_d: date) -> None:
@@ -55,16 +63,43 @@ def _recalc_dday(p: dict, today_d: date) -> None:
         p["d_day"] = None
 
 
+DEFAULT_TAB = "it"
+
+
+def tabs_of(p: dict) -> set:
+    return set(p.get("tabs") or [DEFAULT_TAB])
+
+
+def pending_by_tab(existing: dict) -> dict:
+    """저장된 메일 대기 목록을 {탭: [uid …]} 로 돌려준다 (옛 형식은 it 탭)."""
+    raw = existing.get("pending")
+    if isinstance(raw, dict):
+        return {k: list(v or []) for k, v in raw.items()}
+    if isinstance(raw, list):
+        return {DEFAULT_TAB: list(raw)}
+    return {}
+
+
+def _is_repost(a: dict, b: dict) -> bool:
+    """기관·제목이 같아도 같은 수집처에서 마감일이 다르면 재공고(다른 공고)다."""
+    return bool(a.get("source") == b.get("source") and a.get("end_date") and b.get("end_date")
+                and a["end_date"] != b["end_date"])
+
+
 def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
-          drop_closed: bool = True) -> tuple[dict, list[dict], int]:
-    """기존 데이터에 오늘 수집분을 합치고, (전체, 오늘 신규, 정리된 건수) 를 돌려준다."""
+          drop_closed: bool = True) -> tuple[dict, dict, int]:
+    """기존 데이터에 오늘 수집분을 합치고, (전체, 탭별 신규, 정리된 건수) 를 돌려준다.
+
+    탭별 신규는 {탭: [공고 dict …]} 이다.
+    """
+    old_tabs = {p["uid"]: tabs_of(p) for p in existing.get("postings", [])}
     by_uid = {p["uid"]: p for p in existing.get("postings", [])}
-    known_cross = {p.get("cross_uid") for p in by_uid.values()}
     fresh_uids = {item["uid"] for item in fresh}
 
-    new_items: list[dict] = []
     for item in fresh:
         item["last_confirmed"] = today
+        if not item.get("tabs"):
+            item["tabs"] = [DEFAULT_TAB]
 
         if item["uid"] in by_uid:
             # 이미 아는 공고 — 필드를 통째로 새 값으로 덮어쓴다.
@@ -74,17 +109,8 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
             by_uid[item["uid"]] = item
             continue
 
-        if item.get("cross_uid") in known_cross:
-            # 다른 출처에서 이미 본 같은 공고 (예: 잡알리오 + 나라일터 동시 게재)
-            item["first_seen"] = today
-            item["duplicate_of_other_source"] = True
-            by_uid[item["uid"]] = item
-            continue
-
         item["first_seen"] = today
         by_uid[item["uid"]] = item
-        known_cross.add(item.get("cross_uid"))
-        new_items.append(item)
 
     # 오늘 재수집되지 않은 기존 기록은 last_confirmed 를 그대로 둔다
     # (한 번도 기록된 적 없으면 first_seen 으로 채워 넣는다 — 옛 데이터 호환용)
@@ -98,15 +124,22 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     # 여러 수집처에서 들어온 같은 공고는 하나만 남긴다.
     # 먼저 발견한 쪽을 본체로 두고 나머지는 표시만 해서 화면에서 뺀다
     # (기록은 남겨야 나중에 다시 신규로 잡히지 않는다).
-    primary: dict[str, dict] = {}
+    # 겹치는 공고가 서로 다른 탭에 걸렸다면 본체가 두 탭에 모두 나오도록 합쳐 준다.
+    # 같은 제목의 재공고는 본체를 따로 둔다. 안 그러면 앞 공고에 가려 알림이 안 간다.
+    primary: dict[str, list] = {}
     for p in sorted(postings, key=lambda x: (x.get("first_seen", ""), x.get("source", ""))):
         c = p.get("cross_uid")
         if not c:
             continue
-        if c in primary and primary[c] is not p:
+        heads = primary.setdefault(c, [])
+        same = [h for h in heads if not _is_repost(h, p)]
+        if same:
+            # 재공고가 여럿이면 마감일이 같은 쪽에 붙인다
+            head = next((h for h in same if h.get("end_date") == p.get("end_date")), same[0])
             p["duplicate_of_other_source"] = True
+            head["tabs"] = sorted(tabs_of(head) | tabs_of(p))
         else:
-            primary[c] = p
+            heads.append(p)
             p.pop("duplicate_of_other_source", None)
 
     today_d = date.fromisoformat(today)
@@ -136,15 +169,28 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
 
     for p in postings:
         _recalc_dday(p, today_d)
+        if not p.get("tabs"):
+            p["tabs"] = [DEFAULT_TAB]
+
+    # 탭별 신규: 처음 보는 공고이거나, 이미 있던 공고가 새 탭에 해당하게 된 경우
+    new_by_tab: dict[str, list[dict]] = {}
+    for p in postings:
+        if p.get("duplicate_of_other_source"):
+            continue
+        prev = old_tabs.get(p["uid"])
+        added = tabs_of(p) if prev is None else (tabs_of(p) - prev)
+        for t in sorted(added):
+            new_by_tab.setdefault(t, []).append(p)
 
     postings.sort(key=lambda p: (p.get("first_seen", ""), p.get("org", "")), reverse=True)
 
-    return {"updated_at": "", "postings": postings}, new_items, removed
+    return {"updated_at": "", "postings": postings}, new_by_tab, removed
 
 
 def save(payload: dict, updated_at: str) -> None:
     payload["updated_at"] = updated_at
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    DATA_FILE.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+    # 쓰다가 전원이 꺼져도 파일이 반쪽이 되지 않게, 다 쓴 뒤 이름을 바꾼다
+    tmp = DATA_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(DATA_FILE)

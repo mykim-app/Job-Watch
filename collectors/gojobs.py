@@ -40,7 +40,11 @@ def _list_table(soup: BeautifulSoup):
 def fetch(cfg: dict, log) -> list[Posting]:
     max_pages = int(cfg.get("max_pages", 3))
     delay = float(cfg.get("delay", 1.2))
-    keywords = cfg.get("query_keywords") or [""]
+    keywords = list(cfg.get("query_keywords") or [""])
+    for h in (cfg.get("_hints") or {}).values():          # 탭이 더 요청한 검색어
+        for kw in h.get("query_keywords") or []:
+            if kw not in keywords:
+                keywords.append(kw)
     session = requests.Session()
 
     seen: set[str] = set()

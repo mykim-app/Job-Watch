@@ -8,7 +8,8 @@
 .env 항목
   SUPABASE_ANON_KEY=...        (필수. 없으면 이 단계는 건너뜀)
   SUPABASE_URL=...             (선택. 기본값: 아래 DEFAULT_URL)
-  SUPABASE_PING_TABLE=...      (선택. 읽기 권한이 있는 테이블 이름. 지정하면 실제 DB 조회를 한다)
+  MAIL_CONFIG_TOKEN=...        (관리자 기능 토큰. 있으면 수신 주소 표를 읽어 실제 DB 조회를 한다)
+  SUPABASE_PING_TABLE=...      (선택. 위 토큰이 없을 때만 씀. 읽기 권한이 있는 테이블 이름. 지정하면 실제 DB 조회를 한다)
 """
 from __future__ import annotations
 
@@ -39,8 +40,10 @@ def _load_dotenv(path: str = ".env") -> None:
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def _get(url: str, key: str, timeout: int = 20) -> tuple[int, str]:
-    req = urllib.request.Request(url, headers={"apikey": key, "Accept": "application/json"})
+def _get(url: str, key: str, timeout: int = 20, body: dict | None = None) -> tuple[int, str]:
+    data = json.dumps(body).encode() if body is not None else None      # body 가 있으면 POST
+    req = urllib.request.Request(url, data=data, headers={
+        "apikey": key, "Accept": "application/json", "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read(300).decode("utf-8", "ignore")
@@ -80,14 +83,17 @@ def run() -> bool:
 
     base = (os.environ.get("SUPABASE_URL") or DEFAULT_URL).rstrip("/")
     table = os.environ.get("SUPABASE_PING_TABLE", "").strip()
-    if table:
+    token = os.environ.get("MAIL_CONFIG_TOKEN", "").strip()
+    if token:                     # 관리자 기능의 수신 주소 표를 읽는다 (실제 DB 조회)
+        targets = [f"{base}/rest/v1/rpc/jw_get_recipients"]
+    elif table:
         targets = [f"{base}/rest/v1/{urllib.parse.quote(table)}?select=*&limit=1"]
     else:
         targets = [f"{base}/auth/v1/health", f"{base}/rest/v1/"]
 
     ok, last = False, (0, "")
     for url in targets:
-        code, body = _get(url, key)
+        code, body = _get(url, key, body={"p_token": token} if token else None)
         last = (code, body)
         path = url.replace(base, "")
         if 200 <= code < 300:
@@ -97,12 +103,12 @@ def run() -> bool:
         print(f"  Supabase 확인: 응답 HTTP {code} ({path.split('?')[0]}) {body[:120]!r}")
 
     if not ok:
-        if last[0] == 404 and table:
+        if last[0] == 404 and table and not token:
             print("  → 테이블 이름(SUPABASE_PING_TABLE)을 다시 확인해 주세요.")
         elif last[0] in (401, 403):
             print("  → SUPABASE_ANON_KEY 가 올바른지 확인해 주세요.")
         print("  → 다음 실행 때 다시 시도합니다.")
-    elif not table:
+    elif not table and not token:
         print("  (참고) SUPABASE_PING_TABLE 을 지정하면 실제 DB 조회로 더 확실히 유지됩니다.")
 
     _write_state({"date": today, "ok": ok, "status": last[0],

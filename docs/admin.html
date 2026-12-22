@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 · 메일 수신 주소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F7; --card:#FFFFFF; --ink:#10233A; --muted:#6B7789;
+  --rule:#DFE3EA; --seal:#0E7C6B; --alert:#B4331F; --seal-soft:#E8F3F0;
+  --display:"Nanum Myeongjo",serif;
+  --body:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:22px 16px 64px}
+.eyebrow{font-family:var(--data);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.eyebrow a{color:inherit}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(23px,6.2vw,30px);
+  line-height:1.26;margin:8px 0 6px;word-break:keep-all}
+.sub{font-size:13.5px;line-height:1.65;color:var(--muted);margin:0;word-break:keep-all}
+
+.panel{background:var(--card);border:1px solid var(--rule);padding:18px 16px 18px;margin-top:22px}
+.panel h2{font-size:15px;margin:0 0 4px;font-weight:700}
+.panel p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 12px;word-break:keep-all}
+label{display:block;font-size:12.5px;font-weight:600;margin:12px 0 5px}
+input[type=email],input[type=text],input[type=password],select{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;
+  border:1px solid #B9C1CE;border-radius:2px;padding:10px 11px}
+input:focus-visible,select:focus-visible,button:focus-visible{
+  outline:2px solid var(--seal);outline-offset:1px}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:2px;cursor:pointer;
+  border:1px solid var(--ink);background:var(--ink);color:#fff;margin-top:12px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{font-family:var(--data);font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.msg{margin-top:12px;font-size:13px;line-height:1.6;padding:9px 11px;border:1px solid var(--rule);
+  background:#FAFBFC;word-break:keep-all}
+.msg.ok{border-color:#B8CFC9;background:var(--seal-soft);color:#0B5E51}
+.msg.err{border-color:#E4C7C0;background:#FCF6F4;color:var(--alert)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:22px;font-family:var(--data);font-size:12px;color:var(--muted)}
+.linkbtn{background:none;border:none;padding:0;font:inherit;color:var(--ink);cursor:pointer;
+  text-decoration:underline}
+.tabcard{background:var(--card);border:1px solid var(--rule);border-top:1.5px solid var(--ink);
+  padding:16px;margin-top:16px}
+.tabcard h2{font-size:17px;margin:0;font-weight:700}
+.tabcard .meta{font-family:var(--data);font-size:11.5px;color:var(--muted);margin:3px 0 0}
+.count{font-family:var(--data);font-size:11.5px;color:var(--seal);margin-top:5px}
+.person{border:1px solid var(--rule);border-radius:2px;padding:11px 12px;margin-top:8px}
+.person .top{display:flex;align-items:center;gap:10px}
+.person .addr{flex:1 1 auto;min-width:0;font-family:var(--data);font-size:13.5px;overflow-wrap:anywhere}
+.person .sum{font-size:12.5px;color:var(--seal);margin-top:4px;word-break:keep-all}
+.small{flex:0 0 auto;font:inherit;font-size:12.5px;padding:6px 10px;border:1px solid #B9C1CE;
+  border-radius:2px;background:#fff;color:var(--ink);cursor:pointer}
+.small.del{color:var(--alert)}
+.regions{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.rg{font:inherit;font-size:13px;padding:8px 11px;border:1px solid #B9C1CE;border-radius:2px;
+  background:#fff;color:var(--ink);cursor:pointer}
+.rg[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff;font-weight:600}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12.5px;line-height:1.55;
+  color:var(--muted);margin:11px 0 0;word-break:keep-all;cursor:pointer}
+.chk input{margin:3px 0 0;accent-color:var(--seal)}
+.addrow{display:flex;gap:8px;margin-top:8px}
+.addrow input{flex:1 1 auto;min-width:0}
+.dirty{font-size:12.5px;color:var(--alert);margin-top:12px}
+.note{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:22px;word-break:keep-all;
+  border-top:1px solid var(--rule);padding-top:14px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><a href="index.html">← 채용 정보 모니터링</a></div>
+  <h1>메일 수신 주소 관리</h1>
+  <p class="sub">탭마다 신규 공고 메일을 받을 주소와, 주소별로 받을 지역을 정합니다. 저장하면 NAS의 다음 확인(9시·13시·17시)부터 적용됩니다.</p>
+
+  <!-- 1) 처음 한 번: 이 브라우저에 Supabase 키 저장 -->
+  <section class="panel" id="p-key" hidden>
+    <h2>연결 키 입력 (처음 한 번)</h2>
+    <p>Supabase 대시보드 → Project Settings → API 의 <b>anon public</b> 키(긴 <code>eyJ…</code> 문자열)를 붙여 넣으세요.
+      이 브라우저에만 저장되며 저장소에는 올라가지 않습니다. <b>service_role 키는 넣지 마세요.</b></p>
+    <label for="key">anon public 키</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <button class="btn" id="key-save">저장</button>
+    <div class="msg err" id="key-msg" hidden></div>
+  </section>
+
+  <!-- 2) 로그인 (이메일로 받은 인증번호) -->
+  <section class="panel" id="p-login" hidden>
+    <h2>관리자 로그인</h2>
+    <p>관리자 이메일로 인증번호를 보냅니다. 메일에 온 번호를 아래에 입력하세요.</p>
+    <label for="email">이메일</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email">
+    <div class="row"><button class="btn" id="send">인증번호 받기</button></div>
+    <div id="code-box" hidden>
+      <label for="code">인증번호</label>
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+      <div class="row"><button class="btn" id="verify">로그인</button>
+        <button class="btn ghost" id="resend">다시 받기</button></div>
+    </div>
+    <div class="msg" id="login-msg" hidden></div>
+    <div class="hint"><button class="linkbtn" id="key-reset">연결 키 다시 입력</button></div>
+  </section>
+
+  <!-- 3) 관리 화면 -->
+  <section id="p-admin" hidden>
+    <div class="who"><span id="who"></span><button class="linkbtn" id="logout">로그아웃</button></div>
+    <div id="tabs"></div>
+    <p class="note">
+      · 주소를 추가하면 처음에는 <b>전국</b>입니다. '지역 선택'에서 여러 지역을 고를 수 있습니다.<br>
+      · 전국 단위 공고처럼 근무지가 여러 곳이면, 고른 지역이 하나라도 들어 있으면 보냅니다.<br>
+      · 고른 지역에 새 공고가 없는 날은 그 주소로 메일이 가지 않습니다.<br>
+      · 지역 설정은 메일에만 적용됩니다. 웹페이지에는 전국 공고가 모두 나옵니다.<br>
+      · <b>발송 중지</b>로 저장하면 그 탭의 메일은 오지 않습니다. 웹페이지에는 계속 올라옵니다.<br>
+      · 주소가 하나도 없는 채 '발송 중'으로 저장하면 NAS <code>.env</code> 의 기본 주소를 씁니다(전산·통신직 탭: <code>MAIL_TO</code>).
+        일반 행정직 탭은 <code>MAIL_TO_ADMIN</code> 이 없으면 보내지 않습니다.<br>
+      · 근무일이 아닌 날(주말·공휴일)에는 메일이 가지 않고 다음 근무일에 합쳐서 갑니다.
+    </p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://vewmmndhipvazzmttzzr.supabase.co";
+const KEY_STORE = "jobwatch:sbkey";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// regions.py 의 ALL 과 같은 이름·순서여야 한다
+const REGIONS = ["서울","인천","경기","강원","대전","세종","충북","충남",
+                 "전북","전남·광주","부산","대구","울산","경북","경남","제주"];
+const EMAIL = /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/;
+
+let sb = null, ME = "", PENDING_EMAIL = "";
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+
+function show(id) {
+  for (const x of ["p-key", "p-login", "p-admin"]) $("#" + x).hidden = (x !== id);
+}
+function say(sel, text, kind) {
+  const el = $(sel);
+  el.hidden = !text;
+  el.textContent = text || "";
+  el.className = "msg" + (kind ? " " + kind : "");
+}
+
+// 주소 문자열 → 올바른 주소 목록 / 잘못된 것
+function parseAddrs(text) {
+  const good = [], bad = [];
+  for (const raw of String(text || "").split(/[\s,;]+/)) {
+    const a = raw.trim();
+    if (!a) continue;
+    if (!EMAIL.test(a)) { bad.push(a); continue; }
+    if (!good.some(x => x.toLowerCase() === a.toLowerCase())) good.push(a);
+  }
+  return { good, bad };
+}
+
+function friendly(err) {
+  const m = String((err && err.message) || err || "");
+  if (/prefs/i.test(m))
+    return "지역 설정을 저장할 칸이 아직 없습니다. Supabase SQL Editor 에서 v2.1 설정 SQL 을 한 번 실행해 주세요.";
+  if (/signups? not allowed|user not found/i.test(m))
+    return "이 이메일은 등록된 관리자 계정이 아닙니다. Supabase 의 Authentication → Users 에 계정이 있어야 합니다.";
+  if (/rate limit|too many|only request this after/i.test(m))
+    return "요청이 너무 잦습니다. 잠시(1분 정도) 뒤에 다시 시도해 주세요.";
+  if (/expired|invalid.*(token|otp)|token.*invalid/i.test(m))
+    return "인증번호가 맞지 않거나 시간이 지났습니다. '다시 받기'로 새 번호를 받아 주세요.";
+  if (/Invalid API key|apikey/i.test(m))
+    return "연결 키가 올바르지 않습니다. '연결 키 다시 입력'으로 anon public 키를 다시 넣어 주세요.";
+  if (/Failed to fetch|NetworkError|network/i.test(m))
+    return "서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.";
+  return m || "알 수 없는 오류가 발생했습니다.";
+}
+
+function connect() {
+  const key = store.get(KEY_STORE);
+  if (!key) { show("p-key"); return false; }
+  if (!window.supabase) {
+    show("p-key"); say("#key-msg", "Supabase 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.", "err");
+    return false;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, key, { auth: { persistSession: true, autoRefreshToken: true } });
+  return true;
+}
+
+// ── 1) 키 저장
+$("#key-save").onclick = () => {
+  const v = $("#key").value.trim();
+  if (v.length < 30 || /\s/.test(v)) return say("#key-msg", "키가 너무 짧거나 공백이 들어 있습니다. 다시 확인해 주세요.", "err");
+  let role = "";
+  try { role = JSON.parse(atob(v.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role || ""; } catch (e) {}
+  if (role === "service_role")
+    return say("#key-msg", "service_role 키입니다. 브라우저에는 넣으면 안 됩니다. anon public 키를 넣어 주세요.", "err");
+  store.set(KEY_STORE, v);
+  $("#key").value = "";
+  start();
+};
+$("#key-reset").onclick = () => { store.del(KEY_STORE); sb = null; start(); };
+
+// ── 2) 로그인
+$("#send").onclick = $("#resend").onclick = async () => {
+  const email = $("#email").value.trim();
+  if (!EMAIL.test(email)) return say("#login-msg", "이메일 주소를 확인해 주세요.", "err");
+  say("#login-msg", "인증번호를 보내는 중입니다…");
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  if (error) return say("#login-msg", friendly(error), "err");
+  PENDING_EMAIL = email;
+  $("#code-box").hidden = false;
+  $("#code").focus();
+  say("#login-msg", email + " 로 인증번호를 보냈습니다. 메일에 온 번호를 입력하세요.", "ok");
+};
+$("#verify").onclick = async () => {
+  const token = $("#code").value.trim();
+  const email = PENDING_EMAIL || $("#email").value.trim();
+  if (!token) return say("#login-msg", "인증번호를 입력해 주세요.", "err");
+  say("#login-msg", "확인하는 중입니다…");
+  const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
+  if (error) return say("#login-msg", friendly(error), "err");
+  $("#code").value = "";
+  say("#login-msg", "");
+  openAdmin();
+};
+$("#code").addEventListener("keydown", e => { if (e.key === "Enter") $("#verify").click(); });
+$("#email").addEventListener("keydown", e => { if (e.key === "Enter") $("#send").click(); });
+$("#logout").onclick = async () => { await sb.auth.signOut(); ME = ""; start(); };
+
+// ── 3) 관리 화면
+async function tabList() {
+  // 웹페이지가 쓰는 탭 목록(data/postings.json)을 기준으로 한다. 못 읽으면 기본 두 개.
+  try {
+    const r = await fetch("data/postings.json?v=" + Date.now());
+    const d = await r.json();
+    if (Array.isArray(d.tabs) && d.tabs.length) return d.tabs;
+  } catch (e) {}
+  return [{ key: "it", label: "전산·통신직" }, { key: "admin", label: "일반 행정직" }];
+}
+
+async function openAdmin() {
+  const { data: u } = await sb.auth.getUser();
+  ME = (u && u.user && u.user.email) || "";
+  if (!ME) return start();
+
+  const { data: isAdmin, error: e1 } = await sb.rpc("jw_is_admin");
+  if (e1) {
+    show("p-login");
+    return say("#login-msg", /function .* does not exist|jw_is_admin/i.test(e1.message)
+      ? "관리 기능 설정(SQL)이 아직 Supabase 에 적용되지 않았습니다."
+      : friendly(e1), "err");
+  }
+  if (!isAdmin) {
+    await sb.auth.signOut();
+    show("p-login");
+    return say("#login-msg", ME + " 은(는) 관리자로 등록되어 있지 않습니다.", "err");
+  }
+
+  const [tabs, res] = await Promise.all([tabList(), sb.from("jw_mail_recipients").select("*")]);
+  if (res.error) { show("p-login"); return say("#login-msg", friendly(res.error), "err"); }
+  const rows = Object.fromEntries((res.data || []).map(r => [r.tab, r]));
+
+  $("#who").textContent = ME + " 로 로그인됨";
+  $("#tabs").innerHTML = tabs.map(t => cardHtml(t, rows[t.key])).join("");
+  document.querySelectorAll(".tabcard").forEach(c => wire(c, rows[c.dataset.tab]));
+  show("p-admin");
+}
+
+function cardHtml(t, row) {
+  const r = row || { emails: [], enabled: true };
+  return '<div class="tabcard" data-tab="' + esc(t.key) + '" data-label="' + esc(t.label) + '">' +
+    "<h2>" + esc(t.label) + "</h2>" +
+    '<div class="meta"></div>' +
+    '<label>발송 상태 <select class="en" style="margin-top:5px;font-weight:400">' +
+    '<option value="1"' + (r.enabled ? " selected" : "") + '>발송 중</option>' +
+    '<option value="0"' + (r.enabled ? "" : " selected") + '>발송 중지</option></select></label>' +
+    '<label>받는 주소</label><div class="people"></div>' +
+    '<div class="addrow"><input type="text" class="new" inputmode="email" autocapitalize="off" spellcheck="false" ' +
+    'aria-label="추가할 이메일 주소" placeholder="추가할 주소 (여러 개는 쉼표로)">' +
+    '<button class="small add">추가</button></div>' +
+    '<div class="count"></div>' +
+    '<div class="dirty" hidden>아직 저장하지 않은 변경이 있습니다.</div>' +
+    '<button class="btn save">저장</button>' +
+    '<div class="msg" hidden></div></div>';
+}
+
+const summary = p => p.regions.length ? p.regions.join(", ") : "전국";
+
+function wire(card, row) {
+  const q = x => card.querySelector(x);
+  // 화면에서 고치는 목록: {email, regions(빈 배열 = 전국), unknown}
+  const prefs = (row && row.prefs) || {};
+  const toPerson = email => {
+    const v = prefs[email.toLowerCase()] || {};
+    const picked = Array.isArray(v.regions) ? REGIONS.filter(x => v.regions.includes(x)) : [];
+    return { email, regions: picked.length === REGIONS.length ? [] : picked, unknown: v.unknown !== false };
+  };
+  let people = ((row && row.emails) || []).map(toPerson), open = "";
+
+  const setMsg = (t, k) => { const m = q(".msg"); m.hidden = !t; m.textContent = t || ""; m.className = "msg" + (k ? " " + k : ""); };
+  const dirty = on => { q(".dirty").hidden = !on; if (on) setMsg(""); };
+  const meta = r => {
+    q(".meta").textContent = r && r.updated_by
+      ? "마지막 저장 " + new Date(r.updated_at).toLocaleString("ko-KR") + " (" + r.updated_by + ")"
+      : "아직 저장한 적 없음";
+  };
+
+  function draw() {
+    q(".people").innerHTML = people.map((p, i) => {
+      const isOpen = open === p.email;
+      return '<div class="person" data-i="' + i + '"><div class="top"><span class="addr">' + esc(p.email) + "</span>" +
+        '<button class="small pick" aria-expanded="' + isOpen + '">' + (isOpen ? "닫기" : "지역 선택") + "</button>" +
+        '<button class="small del" aria-label="' + esc(p.email) + ' 삭제">삭제</button></div>' +
+        '<div class="sum">받을 지역: ' + esc(summary(p)) + "</div>" +
+        (isOpen
+          ? '<div class="regions"><button class="rg" data-r="" aria-pressed="' + !p.regions.length + '">전국</button>' +
+            REGIONS.map(x => '<button class="rg" data-r="' + x + '" aria-pressed="' + p.regions.includes(x) + '">' + x + "</button>").join("") +
+            "</div>" + (p.regions.length
+              ? '<label class="chk"><input type="checkbox" class="unk"' + (p.unknown ? " checked" : "") + ">" +
+                "<span>지역이 분명하지 않은 공고도 받기 (중앙부처·전국 단위 기관 등 공고에 근무지가 안 나온 경우)</span></label>" : "")
+          : "") + "</div>";
+    }).join("");
+    q(".count").textContent = people.length ? "받는 사람 " + people.length + "명" : "주소 없음 (.env 기본 주소를 사용)";
+  }
+
+  // 다시 그려도 키보드 위치를 잃지 않게 같은 버튼으로 초점을 돌려준다
+  const redraw = sel => { draw(); const el = sel && q(sel); if (el) el.focus(); };
+
+  q(".people").addEventListener("click", e => {
+    const box = e.target.closest(".person"), btn = e.target.closest("button");
+    if (!box || !btn) return;
+    const i = +box.dataset.i, p = people[i], at = '.person[data-i="' + i + '"] ';
+    if (btn.classList.contains("pick")) { open = open === p.email ? "" : p.email; return redraw(at + ".pick"); }
+    if (btn.classList.contains("del")) { people.splice(i, 1); dirty(true); return redraw(".new"); }
+    const name = btn.dataset.r;
+    if (!name) p.regions = [];
+    else p.regions = REGIONS.filter(x => (x === name) !== p.regions.includes(x));
+    if (p.regions.length === REGIONS.length) p.regions = [];      // 전부 고르면 전국과 같다
+    dirty(true);
+    redraw(at + '.rg[data-r="' + name + '"]');
+  });
+  q(".people").addEventListener("change", e => {
+    if (!e.target.classList.contains("unk")) return;
+    people[+e.target.closest(".person").dataset.i].unknown = e.target.checked;
+    dirty(true);
+  });
+  q(".en").addEventListener("change", () => dirty(true));
+
+  // 입력칸의 주소를 목록에 넣는다. 형식이 틀리면 false
+  function addTyped() {
+    const { good, bad } = parseAddrs(q(".new").value);
+    if (bad.length) { setMsg("형식이 맞지 않는 주소가 있습니다: " + bad.join(", "), "err"); return false; }
+    let n = 0;
+    for (const a of good)
+      if (!people.some(p => p.email.toLowerCase() === a.toLowerCase())) {
+        people.push({ email: a, regions: [], unknown: true }); n++;
+      }
+    q(".new").value = "";
+    if (n) dirty(true);
+    draw();
+    return true;
+  }
+  q(".add").onclick = () => { addTyped(); q(".new").focus(); };
+  q(".new").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addTyped(); } });
+
+  q(".save").onclick = async () => {
+    if (!addTyped()) return;                 // '추가'를 안 누르고 바로 저장해도 빠지지 않게
+    const enabled = q(".en").value === "1", out = {};
+    for (const p of people) if (p.regions.length) out[p.email.toLowerCase()] = { regions: p.regions, unknown: p.unknown };
+    setMsg("저장하는 중입니다…");
+    q(".save").disabled = true;
+    const { data, error } = await sb.from("jw_mail_recipients").upsert({
+      tab: card.dataset.tab, label: card.dataset.label, emails: people.map(p => p.email), prefs: out, enabled,
+      updated_at: new Date().toISOString(), updated_by: ME,
+    }, { onConflict: "tab" }).select().single();
+    q(".save").disabled = false;
+    if (error) return setMsg("저장하지 못했습니다. " + friendly(error), "err");
+    meta(data); dirty(false);
+    setMsg(enabled
+      ? "저장했습니다. 다음 확인(9시·13시·17시)부터 " + (people.length ? people.length + "명에게" : ".env 기본 주소로") + " 보냅니다."
+      : "저장했습니다. 이 탭의 메일은 보내지 않습니다.", "ok");
+  };
+
+  meta(row); draw();
+}
+
+// ── 시작
+async function start() {
+  if (!connect()) return;
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) return openAdmin();
+  show("p-login");
+}
+start();
+</script>
+</body>
+</html>

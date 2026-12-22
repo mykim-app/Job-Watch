@@ -116,6 +116,7 @@ class Posting:
     region: str = ""
     ncs: str = ""
     matched: list = field(default_factory=list)   # 걸린 키워드
+    tabs: list = field(default_factory=list)      # 이 공고가 속한 탭 (예: ["it", "admin"])
     first_seen: str = ""   # 우리 시스템이 처음 발견한 날
 
     @property
@@ -135,6 +136,11 @@ class Posting:
         d["cross_uid"] = self.cross_uid
         d["d_day"] = days_left(self.end_date)
         return d
+
+
+# 끝내 실패한 요청의 이름표. main.py 가 수집처마다 비우고 확인해 화면에 경고를 띄운다.
+# 수집기들은 한 쪽이 실패해도 계속하려고 예외를 삼키므로, 여기 남기지 않으면 아무도 모른다.
+FAILED_REQUESTS: list[str] = []
 
 
 def request(session, method: str, url: str, log, tag: str = "", tries: int = 3,
@@ -158,4 +164,5 @@ def request(session, method: str, url: str, log, tag: str = "", tries: int = 3,
                 if log and tag:
                     log(f"  {tag} 재시도 {attempt}/{tries - 1} ({type(e).__name__}, {wait:.0f}초 후)")
                 time.sleep(wait)
+    FAILED_REQUESTS.append(tag or url)
     raise last

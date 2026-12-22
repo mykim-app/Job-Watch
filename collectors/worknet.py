@@ -72,7 +72,9 @@ def fetch(cfg: dict, log) -> list[Posting]:
     display = int(cfg.get("display", 100))
     max_pages = int(cfg.get("max_pages", 2))
     delay = float(cfg.get("delay", 1.2))
-    keywords = cfg.get("query_keywords") or [""]
+    keywords = list(cfg.get("query_keywords") or [""])
+    for h in (cfg.get("_hints") or {}).values():          # 탭이 더 요청한 검색어
+        keywords += [k for k in h.get("query_keywords") or [] if k not in keywords]
 
     session = requests.Session()
     seen: set[str] = set()

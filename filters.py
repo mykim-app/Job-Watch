@@ -1,4 +1,4 @@
-"""전산·통신직 공고만 골라내는 필터.
+"""탭별로 공고를 골라내는 필터 (전산·통신직 / 일반 행정직 …).
 
 직종코드는 기관마다 붙이는 기준이 제각각이라 누락이 크다.
 그래서 제목·직무분류 텍스트 매칭을 주로 쓰고, NCS 분류는 보조로만 쓴다.
@@ -9,6 +9,12 @@
                         (정규직·무기계약직 등)가 함께 있으면 살린다.
                         "기간제 및 정규직 채용" 처럼 여러 형태를 한 공고에서
                         같이 뽑는 경우가 많기 때문이다.
+
+탭마다 쓰는 설정은 config.yaml 의 filters(공통)에 tabs.<탭>.filters 를 덮어써서 만든다.
+ - 그냥 적으면 통째로 바꾼다            예) include
+ - 이름 뒤에 _add 를 붙이면 공통 목록에 더한다  예) exclude_add
+ - strip_org: true 면 제목에서 기관명을 지우고 직무 글자를 찾는다
+   ("한국행정연구원 연구직 채용" 이 '행정' 에 걸리는 것을 막는다)
 """
 
 from __future__ import annotations
@@ -30,10 +36,37 @@ def _hit(haystack: str, needle: str) -> bool:
     return n.lower() in haystack.lower()
 
 
-def _blob(post: Posting) -> str:
-    return " ".join(
-        squeeze(x) for x in (post.title, post.ncs, post.recruit_type, post.hire_type)
-    )
+def tab_filters(base: dict, tab_cfg: dict | None) -> dict:
+    """공통 filters 에 탭 전용 설정을 덮어써서 그 탭의 필터를 만든다."""
+    f = dict(base or {})
+    for key, val in ((tab_cfg or {}).get("filters") or {}).items():
+        if key.endswith("_add"):
+            name = key[:-4]
+            f[name] = list((base or {}).get(name) or []) + list(val or [])
+        else:
+            f[key] = val
+    return f
+
+
+_ORG_LEGAL = re.compile(r"^\s*(주식회사|유한회사|재단법인|사단법인|학교법인|특수법인|㈜"
+                        r"|\(\s*[주재사학]\s*\))\s*")
+
+
+def _strip_org(title: str, org: str) -> str:
+    org = squeeze(org)
+    if len(org) < 3:
+        return title
+    names = {org, _ORG_LEGAL.sub("", org).strip()}
+    for n in sorted((x for x in names if len(x) >= 3), key=len, reverse=True):
+        title = title.replace(n, " ")
+    return squeeze(title)
+
+
+def _blob(post: Posting, f: dict | None = None) -> str:
+    title = squeeze(post.title)
+    if f and f.get("strip_org"):
+        title = _strip_org(title, post.org)
+    return " ".join(squeeze(x) for x in (title, post.ncs, post.recruit_type, post.hire_type))
 
 
 # 잡알리오는 여러 고용형태를 뽑는 공고를 '비정규직 외 1' 처럼 줄여 보여준다.
@@ -59,7 +92,7 @@ def _keep_spans(blob: str, keeps: list) -> list:
 
 def excluded_reason(post: Posting, f: dict) -> str | None:
     """제외 사유. 제외 대상이 아니면 None."""
-    blob = _blob(post)
+    blob = _blob(post, f)
 
     for bad in f.get("exclude", []):
         if _hit(blob, bad):
@@ -102,7 +135,7 @@ def match(post: Posting, f: dict) -> tuple[bool, list[str]]:
     if excluded_reason(post, f):
         return False, []
 
-    blob = _blob(post)
+    blob = _blob(post, f)
     hits = [kw for kw in f.get("include", []) if _hit(blob, kw)]
     for ncs_kw in f.get("ncs_keywords", []):
         if post.ncs and _hit(post.ncs, ncs_kw) and ncs_kw not in hits:
@@ -118,7 +151,7 @@ def match_open(post: Posting, f: dict, keywords: list) -> tuple[bool, list[str]]
     """
     if excluded_reason(post, f):
         return False, []
-    blob = _blob(post)
+    blob = _blob(post, f)
     hits = [kw for kw in keywords if _hit(blob, kw)]
     return bool(hits), hits
 

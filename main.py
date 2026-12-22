@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""매일 09:00 실행 — 수집 → 필터 → 중복 제거 → 저장 → 메일."""
+"""하루 세 번 실행 — 수집 → 탭별 필터 → 중복 제거 → 저장 → 탭별 메일."""
 
 from __future__ import annotations
 
@@ -11,10 +11,13 @@ from datetime import datetime, timedelta, timezone
 import yaml
 
 import notify
+import recipients
+import regions
+import retry
 import store
 import workday
-from collectors.base import Posting
-from filters import excluded_reason, is_public_org, match, match_open
+from collectors.base import FAILED_REQUESTS, Posting
+from filters import excluded_reason, is_public_org, match, match_open, tab_filters
 
 KST = timezone(timedelta(hours=9))
 
@@ -34,6 +37,9 @@ COLLECTORS = [
     ("worknet", "worknet", "고용24"),
 ]
 
+# 거르지 않은 목록을 통째로 돌려주는 곳. 0건이면 사이트 구조가 바뀐 것으로 본다.
+NEVER_EMPTY = {"alio_web", "cleaneye", "gojobs", "procollege"}
+
 
 def log(msg: str) -> None:
     print(f"  {msg}", flush=True)
@@ -43,6 +49,22 @@ def main() -> int:
     cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
     f = cfg.get("filters", {})
     sources = cfg.get("sources", {})
+
+    # 탭: 설정에 없으면 예전처럼 전산·통신직 한 개만 쓴다
+    tabs_cfg = cfg.get("tabs") or {"it": {"label": "전산·통신직"}}
+    tabs = {k: (v or {}) for k, v in tabs_cfg.items() if (v or {}).get("enabled", True)}
+    tab_f = {k: tab_filters(f, v) for k, v in tabs.items()}
+    label_of = {k: v.get("label", k) for k, v in tabs.items()}
+
+    def hints_for(source_key: str) -> dict:
+        """탭이 이 수집처에 따로 요청한 조회 조건 {탭: {...}}"""
+        got = {}
+        for tk, tc in tabs.items():
+            h = (tc.get("source_hints") or {}).get(source_key)
+            if isinstance(h, dict) and h:
+                got[tk] = h
+        return got
+
     now = datetime.now(KST)
     today = now.date().isoformat()
     cutoff = (now.date() - timedelta(days=int(cfg.get("lookback_days", 5)))).isoformat()
@@ -63,7 +85,14 @@ def main() -> int:
             failed.append(label)
             continue
         try:
-            raw += mod.fetch(conf, log)
+            FAILED_REQUESTS.clear()
+            got = mod.fetch(dict(conf, _hints=hints_for(key)), log)
+            raw += got
+            # 상세 한두 건은 다음 실행에서 다시 보므로 목록 실패만 센다
+            lost = [t for t in FAILED_REQUESTS if "상세" not in t]
+            if lost or (key in NEVER_EMPTY and not got):
+                log(f"{label}: 일부를 읽지 못함 — " + (", ".join(lost[:3]) or "목록이 비어 있음"))
+                failed.append(label)
         except Exception as e:  # noqa: BLE001
             log(f"{label}: 수집 중 오류로 건너뜀 — {type(e).__name__}: {e}")
             failed.append(label)
@@ -105,16 +134,23 @@ def main() -> int:
                 box.append(f"[{post.org[:18]}] {post.title[:40]}"
                            + (f" · 고용형태 {post.hire_type}" if post.hire_type else "")
                            + (f" · 직종 {post.ncs[:18]}" if post.ncs else ""))
-    open_sources = f.get("open_sources") or {}
+    kept_by_tab = {k: 0 for k in tabs}
 
     for post in raw:
-        ok, hits = match(post, f)
-        rule = open_sources.get(post.source)
-        if rule and not ok:
-            # 전산·통신직이 아니어도 지정한 고용형태면 담는다 (대학교직원신문 등)
-            ok, hits = match_open(post, f, rule)
-        if not ok:
-            note(post.source, excluded_reason(post, f) or "직무 키워드 없음", post)
+        hits_by_tab: dict[str, list] = {}
+        first_reason = None
+        for tk, tf in tab_f.items():
+            ok, hits = match(post, tf)
+            rule = (tf.get("open_sources") or {}).get(post.source)
+            if rule and not ok:
+                # 전산·통신직이 아니어도 지정한 고용형태면 담는다 (대학교직원신문 등)
+                ok, hits = match_open(post, tf, rule)
+            if ok:
+                hits_by_tab[tk] = hits
+            elif first_reason is None:
+                first_reason = excluded_reason(post, tf) or "직무 키워드 없음"
+        if not hits_by_tab:
+            note(post.source, first_reason or "직무 키워드 없음", post)
             continue
         # 사람인·고용24·서울일자리포털은 민간이 대부분이라 기관명으로 한 번 더 거른다
         if post.source in ("saramin", "worknet", "seoul") and not is_public_org(post, f):
@@ -129,7 +165,10 @@ def main() -> int:
             closed += 1
             note(post.source, "접수 마감됨", post)
             continue
-        post.matched = hits
+        post.tabs = list(hits_by_tab)
+        post.matched = list(dict.fromkeys(h for hs in hits_by_tab.values() for h in hs))
+        for tk in post.tabs:
+            kept_by_tab[tk] += 1
         note(post.source, "통과", post)
         kept.append(post.to_dict())
 
@@ -156,53 +195,108 @@ def main() -> int:
                            sorted(by_source.items(), key=lambda x: -x[1]))
         print(f"  출처별 통과: {detail}")
 
-    print(f"전산·통신직 필터 통과: {len(kept)}건" + (f" (마감 지난 공고 {closed}건 제외)" if closed else ""))
+    first = True
+    for tk in tabs:
+        print(f"{label_of[tk]} 필터 통과: {kept_by_tab[tk]}건"
+              + (f" (마감 지난 공고 {closed}건 제외)" if closed and first else ""))
+        first = False
 
     # ── 중복 제거 & 저장
     existing = store.load()
     keep_days = int(os.environ.get("KEEP_DAYS") or cfg.get("retention_days", 365))
-    merged, new_items, expired = store.merge(
+    merged, new_by_tab, expired = store.merge(
         existing, kept, today, keep_days, drop_closed
     )
     if expired:
         print(f"보관 목록에서 마감된 공고 {expired}건 정리")
     merged["failed_sources"] = failed
+    merged["tabs"] = [{"key": k, "label": label_of[k]} for k in tabs]
 
-    print(f"신규 공고: {len(new_items)}건 / 보관 중: {len(merged['postings'])}건 "
+    new_total = {p["uid"] for lst in new_by_tab.values() for p in lst}
+    print(f"신규 공고: {len(new_total)}건 / 보관 중: {len(merged['postings'])}건 "
           f"(보관 {keep_days}일)")
-    for p in new_items:
-        print(f"  + [{p.get('source_label')}] {p.get('org')} — {p.get('title')}")
+    for tk in tabs:
+        for p in new_by_tab.get(tk, []):
+            print(f"  + [{label_of[tk]}] [{p.get('source_label')}] {p.get('org')} — {p.get('title')}")
 
     if failed:
         print(f"⚠ 수집 실패한 곳: {', '.join(failed)} (나머지는 정상 수집됨)")
 
-    # ── 메일: 근무일에만 보낸다. 주말·공휴일에 찾은 공고는 다음 근무일로 넘긴다
+    # ── 메일: 근무일에만 보낸다. 주말·공휴일에 찾은 공고는 다음 근무일로 넘긴다.
+    #    탭마다 따로 센다. 수신 주소도 탭마다 다르다(관리자 페이지에서 바꾼다).
     workdays_only = bool((cfg.get("mail") or {}).get("workdays_only", True))
-    pending = list(dict.fromkeys(
-        (existing.get("pending") or []) + [p["uid"] for p in new_items]
-    ))
+    old_pending = store.pending_by_tab(existing)
+    pending = {
+        tk: list(dict.fromkeys(old_pending.get(tk, []) + [p["uid"] for p in new_by_tab.get(tk, [])]))
+        for tk in tabs
+    }
     by_uid = {p["uid"]: p for p in merged["postings"]}
 
     ok_day, reason = (True, "")
     if workdays_only:
         ok_day, reason = workday.is_workday(now.date(), log)
 
+    merged["pending"] = {}
     if not ok_day:
         merged["pending"] = pending
-        print(f"오늘은 {reason}이라 발송하지 않습니다. 대기 {len(pending)}건 "
-              f"→ 다음 근무일에 함께 보냅니다.")
+        print(f"오늘은 {reason}이라 발송하지 않습니다. 대기 "
+              + ", ".join(f"{label_of[t]} {len(u)}건" for t, u in pending.items())
+              + " → 다음 근무일에 함께 보냅니다.")
     else:
-        to_send = [by_uid[u] for u in pending
-                   if u in by_uid and not by_uid[u].get("duplicate_of_other_source")]
-        if not to_send:
-            merged["pending"] = []
-            print("[mail] 보낼 신규 공고가 없습니다")
-        else:
-            carried = len(to_send) - len(new_items)
+        to_send_by_tab = {
+            tk: [by_uid[u] for u in uids
+                 if u in by_uid and not by_uid[u].get("duplicate_of_other_source")
+                 and tk in store.tabs_of(by_uid[u])]
+            for tk, uids in pending.items()
+        }
+        # 지난번 발송에 실패한 사람 몫 {탭: {주소: [uid …]}} — NAS 의 .cache 에만 둔다
+        failed_before = retry.load()
+        need = [t for t in tabs if to_send_by_tab.get(t) or failed_before.get(t)]
+        who = recipients.load(need, log) if need else {}
+
+        # 같은 공고가 다른 수집처에도 있으면 그쪽 지역 칸을 빌려 쓴다 (나라일터는 지역이 없다)
+        lent = {}
+        for p in merged["postings"]:
+            if p.get("region") and p.get("cross_uid"):
+                lent.setdefault(p["cross_uid"], p["region"])
+
+        def with_region(p):
+            return p if p.get("region") else dict(p, region=lent.get(p.get("cross_uid"), ""))
+
+        failed_now: dict = {}
+        for tk in tabs:
+            items = to_send_by_tab.get(tk, [])
+            name = label_of[tk]
+            old_fail = failed_before.get(tk, {})
+            if not items and not old_fail:
+                print(f"[mail:{name}] 보낼 신규 공고가 없습니다")
+                continue
+            carried = len(items) - len(new_by_tab.get(tk, []))
             if carried > 0:
-                print(f"지난 휴일에 밀린 {carried}건을 함께 보냅니다")
-            sent = notify.send(to_send, today, os.environ.get("SITE_URL", ""))
-            merged["pending"] = [] if sent else [p["uid"] for p in to_send]
+                print(f"[mail:{name}] 지난 휴일에 밀린 {carried}건을 함께 보냅니다")
+            conf = who.get(tk, {})
+            addrs, prefs = conf.get("emails", []), conf.get("prefs") or {}
+            if not addrs:
+                print(f"[mail:{name}] 수신 주소가 없어 발송하지 않습니다 "
+                      f"({conf.get('from', '')}) — 관리자 페이지에서 주소를 넣으세요")
+                continue
+            print(f"[mail:{name}] 수신 설정: {conf['from']} · {len(addrs)}명")
+
+            # 한 사람씩 따로 보낸다. 서로 주소가 보이지 않고, 한 명이 실패해도 나머지는 간다
+            for addr in addrs:
+                pr = prefs.get(addr.lower()) or {}
+                pick, unk = pr.get("regions") or [], pr.get("unknown", True)
+                redo = [by_uid[u] for u in old_fail.get(addr.lower(), [])
+                        if u in by_uid and by_uid[u] not in items]
+                mine = [p for p in redo + items if regions.wanted(with_region(p), pick, unk)]
+                if not mine:
+                    print(f"[mail:{name}] {addr}: 선택 지역({regions.label(pick)}) 신규 없음 — 보내지 않음")
+                    continue
+                sent = notify.send(mine, today, os.environ.get("SITE_URL", ""), label=name,
+                                   to_addrs=[addr], tab=tk, area=regions.label(pick) if pick else "")
+                if not sent:
+                    failed_now.setdefault(tk, {})[addr.lower()] = [p["uid"] for p in mine]
+        retry.save(failed_now)
 
     store.save(merged, now.strftime("%Y-%m-%d %H:%M"))
     return 0

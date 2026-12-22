@@ -5,6 +5,7 @@
 이 게시판 검색은 제목·기관명만 훑어서, 제목에 직렬이 없으면 검색으로 못 찾는다.
 대신 상세 페이지에 공고 본문 전문이 실려 있어서, 대학교직원신문과 같은 방식으로
 본문을 열어 전산 관련 모집분야인지 확인한다. 한 번 확인한 글은 .cache 에 남긴다.
+탭(일반 행정직 등)이 자기 낱말을 요청하면(cfg["_hints"]) 같은 본문에서 그 분야도 확인한다.
 
 정보제공처가 나라일터·잡알리오인 공고가 많아 다른 수집처와 겹친다.
 겹치는 건 교차 중복 제거로 한쪽만 남는다.
@@ -72,9 +73,9 @@ def _save_cache(cache: dict) -> None:
         pass
 
 
-def _has_it(text: str, words, stops) -> bool:
-    for s in stops:
-        text = text.replace(s, "")
+def _has_any(text: str, words, stops) -> bool:
+    for w in stops:
+        text = text.replace(w, "")
     for w in words:
         if w.lower() in ("it", "ict"):
             if re.search(rf"(?<![A-Za-z]){w}(?![A-Za-z])", text, re.I):
@@ -84,7 +85,8 @@ def _has_it(text: str, words, stops) -> bool:
     return False
 
 
-def _body_is_it(session, sn, title, words, stops, log, delay) -> bool:
+def _body_text(session, sn, title, log, delay) -> str | None:
+    """공고 본문(하단 링크 앞까지)을 읽는다. 읽지 못하면 None."""
     try:
         r = request(session, "GET", VIEW_URL, log, f"인천 상세 {sn}", tries=2,
                     delay=delay, params={"rcrut_info_sn": sn},
@@ -92,7 +94,7 @@ def _body_is_it(session, sn, title, words, stops, log, delay) -> bool:
         text = BeautifulSoup(r.text, "lxml").get_text(" ", strip=True)
     except Exception as e:  # noqa: BLE001
         log(f"  인천 상세 {sn} 못 읽음: {type(e).__name__}")
-        return False
+        return None
 
     anchor = squeeze(title)[:14]
     i = text.find(anchor) if anchor else -1
@@ -101,7 +103,38 @@ def _body_is_it(session, sn, title, words, stops, log, delay) -> bool:
     ends = [text.find(m, i) for m in BODY_END]
     ends = [e for e in ends if e > i]
     j = min(ends) if ends else i + 5000
-    return _has_it(text[i:j], words, stops)
+    return text[i:j]
+
+
+def _groups(cfg: dict) -> list[dict]:
+    """확인할 분야 목록. 기본은 정보통신, 탭이 요청하면 그 분야가 더해진다."""
+    groups = [{
+        "label": "정보통신",
+        "title_words": cfg.get("it_words") or DEFAULT_IT_WORDS,
+        "words": cfg.get("it_words") or DEFAULT_IT_WORDS,
+        "stops": cfg.get("it_stop_words") or DEFAULT_IT_STOP,
+    }]
+    for tab, h in (cfg.get("_hints") or {}).items():
+        words = h.get("words")
+        if not words:
+            continue
+        groups.append({
+            "label": h.get("ncs_label") or tab,
+            "title_words": h.get("title_words") or words,
+            "words": words,
+            "stops": h.get("stop_words") or [],
+        })
+    return groups
+
+
+def _cached(cache: dict, sn: str) -> dict:
+    """캐시 값을 {분야: bool} 로 읽는다. 옛 형식(bool)은 정보통신 결과로 본다."""
+    v = cache.get(sn)
+    if isinstance(v, dict):
+        return v
+    if isinstance(v, bool):
+        return {"정보통신": v}
+    return {}
 
 
 def fetch(cfg: dict, log) -> list[Posting]:
@@ -109,8 +142,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
     delay = float(cfg.get("delay", 1.2))
     check_detail = bool(cfg.get("check_detail", True))
     max_detail = int(cfg.get("max_detail", 40))
-    words = cfg.get("it_words") or DEFAULT_IT_WORDS
-    stops = cfg.get("it_stop_words") or DEFAULT_IT_STOP
+    groups = _groups(cfg)
     today = date.today().isoformat()
 
     session = requests.Session()
@@ -160,24 +192,34 @@ def fetch(cfg: dict, log) -> list[Posting]:
         if added == 0:
             break
 
+    if not rows:
+        raise RuntimeError("목록에서 공고를 하나도 읽지 못함")
+
     # 접수가 끝난 공고는 본문을 열 필요가 없다
     rows = [r for r in rows if not r["end"] or r["end"] >= today]
 
     cache = _load_cache()
     looked = 0
     out: list[Posting] = []
+    counts = {g["label"]: 0 for g in groups}
 
     for r in rows:
-        is_it = _has_it(r["title"], words, stops)
-        if not is_it and check_detail:
-            if r["sn"] in cache:
-                is_it = bool(cache[r["sn"]])
-            elif looked < max_detail:
+        labels = [g["label"] for g in groups if _has_any(r["title"], g["title_words"], [])]
+        todo = [g for g in groups if g["label"] not in labels]
+
+        if todo and check_detail:
+            known = _cached(cache, r["sn"])
+            if any(g["label"] not in known for g in todo) and looked < max_detail:
+                text = _body_text(session, r["sn"], r["title"], log, delay)
                 looked += 1
-                is_it = _body_is_it(session, r["sn"], r["title"], words, stops, log, delay)
-                cache[r["sn"]] = is_it
-        if not is_it:
+                if text is not None:          # 읽지 못한 글은 기록하지 않고 다음에 다시 본다
+                    known = {g["label"]: _has_any(text, g["words"], g["stops"]) for g in groups}
+                    cache[r["sn"]] = known
+            labels += [g["label"] for g in todo if known.get(g["label"])]
+        if not labels:
             continue
+        for lb in labels:
+            counts[lb] += 1
 
         out.append(
             Posting(
@@ -189,10 +231,11 @@ def fetch(cfg: dict, log) -> list[Posting]:
                 start_date="",              # 목록·상세에 시작일이 없다
                 end_date=r["end"],
                 region="인천",
-                ncs="정보통신",
+                ncs=", ".join(labels),
             )
         )
 
     _save_cache(cache)
-    log(f"인천일자리플랫폼: 진행중 {len(rows)}건 중 전산 관련 {len(out)}건 (본문 확인 {looked}건)")
+    detail = " · ".join(f"{k} {v}건" for k, v in counts.items())
+    log(f"인천일자리플랫폼: 진행중 {len(rows)}건 중 분야 일치 ({detail}) (본문 확인 {looked}건)")
     return out

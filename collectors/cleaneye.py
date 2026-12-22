@@ -115,37 +115,54 @@ def _pages(session, log, extra: dict, max_pages: int, code: dict, ncs: str, tag:
     return got
 
 
+def _add_label(p: Posting, label: str) -> None:
+    if label and label not in p.ncs:
+        p.ncs = f"{p.ncs}, {label}" if p.ncs else label
+
+
 def fetch(cfg: dict, log) -> list[Posting]:
     delay = float(cfg.get("delay", 1.2))
     session = requests.Session()
     code = _codes(session)
 
-    # 1) 모집분야 = 정보통신(700020) 으로 지정해 조회
-    field_codes = cfg.get("recruit_field_codes") or ["700020"]
+    # 1) 모집분야 코드로 지정해 조회 — 기본은 정보통신(700020), 탭이 요청하면 그 분야도 조회
     field_pages = int(cfg.get("field_pages", 4))
+    fields = [(fc, "정보통신", field_pages)
+              for fc in (cfg.get("recruit_field_codes") or ["700020"])]
+    for tab, h in (cfg.get("_hints") or {}).items():
+        for fc in h.get("recruit_field_codes") or []:
+            fields.append((fc, h.get("ncs_label") or tab, int(h.get("field_pages", field_pages))))
     # 709001 모집중 / 709002 모집예정 / 709003 모집마감
     statuses = cfg.get("statuses") or ["709001", "709002"]
 
-    picked = []
-    for fc in field_codes:
+    merged: dict[str, Posting] = {}
+
+    def put(p: Posting) -> None:
+        key = p.url or (p.org + p.title)
+        old = merged.get(key)
+        if old is None:
+            merged[key] = p
+        else:
+            _add_label(old, p.ncs)      # 같은 공고가 다른 분야로도 잡혔으면 분야 이름을 합친다
+
+    picked = 0
+    for fc, label, pages in fields:
         for st in statuses:
-            picked += _pages(session, log,
-                             {"entRecruitList[]": fc, "status": st},
-                             field_pages, code, "정보통신", f"분야{fc}/{st}")
+            got = _pages(session, log,
+                         {"entRecruitList[]": fc, "status": st},
+                         pages, code, label, f"분야{fc}/{st}", delay)
+            picked += len(got)
+            for p in got:
+                put(p)
 
     # 2) 전체 목록도 최근 몇 페이지 훑기
     scan_pages = int(cfg.get("scan_pages", 5))
-    scanned = []
     if scan_pages:
         for st in statuses:
-            scanned += _pages(session, log, {"status": st}, scan_pages, code, "",
-                              f"전체/{st}", delay)
-
-    merged: dict[str, Posting] = {}
-    for p in picked + scanned:
-        key = p.url or (p.org + p.title)
-        merged.setdefault(key, p)
+            for p in _pages(session, log, {"status": st}, scan_pages, code, "",
+                            f"전체/{st}", delay):
+                put(p)
 
     out = list(merged.values())
-    log(f"클린아이: {len(out)}건 수집 (정보통신 분야 {len(picked)}건 포함)")
+    log(f"클린아이: {len(out)}건 수집 (분야 지정 조회 {picked}건 포함)")
     return out

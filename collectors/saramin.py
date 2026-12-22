@@ -82,7 +82,11 @@ def fetch(cfg: dict, log) -> list[Posting]:
     seen: set[str] = set()
     out: list[Posting] = []
 
-    for kw in cfg.get("query_keywords", []):
+    keywords = list(cfg.get("query_keywords", []))
+    for h in (cfg.get("_hints") or {}).values():          # 탭이 더 요청한 검색어
+        keywords += [k for k in h.get("query_keywords") or [] if k not in keywords]
+
+    for kw in keywords:
         for page in range(max_pages):
             params = {
                 "access-key": key,
