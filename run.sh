@@ -54,12 +54,44 @@ sync_code() {
 }
 sync_code
 
-# 처음이거나 필요한 패키지 목록이 바뀌었을 때만 설치한다
-if [ ! -x .venv/bin/python ] || ! cmp -s requirements.txt .venv/installed.txt; then
-  echo "필요한 패키지를 설치하는 중 (1~2분)"
-  [ -x .venv/bin/python ] || python -m venv .venv
-  .venv/bin/pip install -q -r requirements.txt && cp requirements.txt .venv/installed.txt
-fi
+# 실행할 때마다 모든 패키지(딸려 오는 것과 pip 포함)를 최신으로 맞춘다.
+#  - 업데이트를 못 해도(인터넷 문제 등) 설치돼 있는 버전으로 계속한다
+#  - 업데이트 뒤 selfcheck.py 가 실패하면 이전 버전으로 되돌린다
+#  - 미리 만들어진 파일(wheel)만 받는다. 설치 중에 남의 스크립트가 실행되지 않는다
+update_packages() {
+  local pip=".venv/bin/python -m pip --disable-pip-version-check"
+  local opt="-q --only-binary :all: --timeout 20 --retries 1 --root-user-action=ignore"
+  local before=.cache/pkg_before.txt after=.cache/pkg_after.txt out=.cache/pip.txt fail=""
+
+  if ! .venv/bin/python -c "" 2>/dev/null; then
+    echo "가상환경을 처음 만드는 중 (1~2분)"
+    rm -rf .venv
+    python -m venv .venv
+  fi
+  $pip freeze --all 2>/dev/null | sort > $before
+
+  if ! timeout 600 $pip install $opt --upgrade --upgrade-strategy eager pip -r requirements.txt > $out 2>&1 \
+     || grep -q "Retrying" $out; then      # pip 은 접속이 안 돼도 성공으로 끝날 때가 있다
+    fail=1
+    echo "패키지 업데이트를 확인하지 못함 (설치된 버전으로 계속): $(tail -1 $out | cut -c1-160)"
+  fi
+  $pip freeze --all 2>/dev/null | sort > $after
+
+  if cmp -s $before $after; then
+    [ -n "$fail" ] || echo "패키지: 모두 최신"
+    return
+  fi
+  echo "패키지 업데이트: $(comm -13 $before $after | tr '\n' ' ')"
+  if ! .venv/bin/python selfcheck.py; then
+    echo "⚠ 업데이트한 패키지에 문제가 있어 이전 버전으로 되돌립니다"
+    if timeout 600 $pip install $opt -r $before && .venv/bin/python selfcheck.py; then
+      echo "이전 버전으로 되돌림 완료"
+    else
+      echo "⚠ 되돌리지 못함 — 로그를 확인하세요"
+    fi
+  fi
+}
+update_packages
 
 .venv/bin/python main.py
 RC=$?

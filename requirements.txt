@@ -1,5 +1,7 @@
-requests>=2.31
-PyYAML>=6.0
-beautifulsoup4>=4.12
-lxml>=5.0
-holidays>=0.60
+# 실행할 때마다 이 범위 안의 최신 버전으로 자동 업데이트된다 (run.sh).
+# 위쪽 한도는 사용법이 크게 바뀔 수 있는 다음 대(大)버전을 막기 위한 것이다.
+requests>=2.31,<3
+PyYAML>=6.0,<7
+beautifulsoup4>=4.12,<5
+lxml>=5.0,<7
+holidays>=0.60,<1
