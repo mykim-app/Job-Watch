@@ -995,5 +995,5 @@
    "label": "일반 행정직"
   }
  ],
- "pending": {}
+ "pending": {"admin": ["fafdee8ff59c88fc", "77f1c4ba15054ea9", "efc13881cbee3323", "3a8f6b2383b4e717", "6738d94145d9ae62", "349f205faf62fb79", "6017dfb9dca077e5", "2133d402d5599a2b", "3c8254366dafd327", "8df5c3029b7dea4e", "7abc94aced4ec7da", "ca6235bd69cbfcef", "0a7fbd4551b2d5d8", "688f67750e4e9873", "70d2cc6b0ccc7e66", "2bb2c1552f84274f", "c84ac9e0d4c2629f", "08cad3ff2f3242bb", "d1ed4f50c16ab9a6", "8bed510a0ed9b512", "c928dda794504748", "3ce3f0ed4d526144", "08a6f939bab01da4", "016cb1eb7dedba64", "3069e9a341663a13", "224ef60214c95a2a", "53e1d50548ae1e51", "834c6331099cb889", "ba8c8fd2de0df8c4", "6efadf44f27f2f74", "47da686a8be4903c", "e19d50f5ac074567"]}
 }
