@@ -1,6 +1,31 @@
 {
- "updated_at": "2026-12-23 13:43",
+ "updated_at": "2026-12-23 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국원자력통제기술원",
+   "title": "2027년도 한국원자력통제기술원 정규직 채용(연구직)",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308316",
+   "start_date": "2026-12-23",
+   "end_date": "2027-01-06",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "대전",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "c389715a25f4dc1c",
+   "cross_uid": "ecc0ba2fe19d13dd",
+   "d_day": 14,
+   "last_confirmed": "2026-12-23"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
@@ -77,6 +102,32 @@
    "uid": "7bfbb5420fbaf26c",
    "cross_uid": "f59782b1cdc9dc0d",
    "d_day": 16,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "cleaneye",
+   "source_label": "클린아이",
+   "org": "재단법인 전주시정연구원",
+   "title": "2026년 제4회 전주시정연구원 직원(일반직)채용 변경 공고",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000981&entSeq=000003",
+   "start_date": "2026-12-23",
+   "end_date": "2027-01-04",
+   "hire_type": "일반정규직",
+   "recruit_type": "신입+경력",
+   "region": "전북특별자치도",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "일반직",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "621b2345dc3d3dc5",
+   "cross_uid": "c21988213b45c4d0",
+   "d_day": 12,
    "last_confirmed": "2026-12-23"
   },
   {
@@ -359,6 +410,31 @@
    "cross_uid": "0c8a4a9876f85251",
    "d_day": 1,
    "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "(재)한국장애인문화예술원",
+   "title": "한국장애인문화예술원 채용(계약시설, 대관운영, 공연기획, 전시기획, 일반행정)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402829",
+   "start_date": "2026-12-23",
+   "end_date": "2027-01-04",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "064b66a120e1d33f",
+   "cross_uid": "002647fcb8b3cdb1",
+   "d_day": 12,
+   "last_confirmed": "2026-12-23",
+   "duplicate_of_other_source": true
   },
   {
    "source": "alio",
