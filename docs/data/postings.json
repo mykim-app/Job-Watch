@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23 08:55",
+ "updated_at": "2026-12-23 12:55",
  "postings": [
   {
    "source": "alio",
@@ -27,6 +27,56 @@
    "uid": "53467bf58eeef2d5",
    "cross_uid": "44107cc609c5c712",
    "d_day": 14,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "충북연구원",
+   "title": "2026 연구직(행정,경제) 경력경쟁채용시험 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402807",
+   "start_date": "2026-12-23",
+   "end_date": "2027-01-06",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "8d61f3a891229fc0",
+   "cross_uid": "9e7883022d73127e",
+   "d_day": 14,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "cleaneye",
+   "source_label": "클린아이",
+   "org": "재단법인 화성산업진흥원",
+   "title": "2027년 상반기 화성산업진흥원 공개채용 공고(일반직)",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=B000869&entSeq=000002",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-08",
+   "hire_type": "일반정규직",
+   "recruit_type": "신입",
+   "region": "경기도",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "일반직",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "7bfbb5420fbaf26c",
+   "cross_uid": "f59782b1cdc9dc0d",
+   "d_day": 16,
    "last_confirmed": "2026-12-23"
   },
   {
@@ -103,6 +153,108 @@
    "uid": "14c565ea64de0912",
    "cross_uid": "419e71f28e147aa2",
    "d_day": 13,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "서일대학교",
+   "title": "서일대학교 직원 채용 공고 ( ~12. 30.(수) 15:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18715",
+   "start_date": "2026-12-23",
+   "end_date": "2026-12-30",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "b4de3b14f509e66b",
+   "cross_uid": "be14954f67d7051d",
+   "d_day": 7,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "cleaneye",
+   "source_label": "클린아이",
+   "org": "부산광역시남구시설관리공단",
+   "title": "2026년 제2차 남구시설관리공단 일반직 채용 공고",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2022000003&entSeq=000018",
+   "start_date": "2026-12-23",
+   "end_date": "2027-01-06",
+   "hire_type": "일반정규직",
+   "recruit_type": "경력",
+   "region": "부산광역시",
+   "ncs": "",
+   "matched": [
+    "일반직"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "84a6dcadc9b3284d",
+   "cross_uid": "ce3da1bf375c46c7",
+   "d_day": 14,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "법무부",
+   "title": "법무부 국제법무정책과 사무원(국제법무) 채용 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402794",
+   "start_date": "2026-12-23",
+   "end_date": "2026-12-30",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "b195d7f7e5380183",
+   "cross_uid": "1ced148fbff61b5f",
+   "d_day": 7,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "마산대학교",
+   "title": "마산대학교 (학과행정)직원 채용 공고(~ 12. 29(화) 17:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18713",
+   "start_date": "2026-12-23",
+   "end_date": "2026-12-29",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "행정",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "e79cb2fea919e27d",
+   "cross_uid": "aaf05c56fe30a14e",
+   "d_day": 6,
    "last_confirmed": "2026-12-23"
   },
   {
