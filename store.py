@@ -29,6 +29,7 @@ NAS 가 매일 이 파일을 갱신해서 GitHub 에 커밋한다.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -102,6 +103,21 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     for uid, end in (ended or {}).items():
         if uid in by_uid:
             by_uid[uid]["end_date"] = end
+
+    # 올린 곳에서 제목을 고치면 식별값이 달라져 같은 글이 두 건이 된다. 주소(글번호)로 알아보고
+    # 옛 기록을 새 기록으로 잇는다. 처음 본 날짜와 탭을 물려받아 다시 신규로 잡히지 않는다.
+    by_url = {}
+    for uid, p in by_uid.items():
+        if uid not in fresh_uids and re.search(r"\d{3,}", p.get("url") or ""):
+            by_url[p["url"]] = uid
+    for item in fresh:
+        old = by_url.pop(item.get("url"), None)
+        if old is None:
+            continue
+        prev = by_uid.pop(old)
+        if item["uid"] not in by_uid:
+            by_uid[item["uid"]] = dict(prev, uid=item["uid"])
+            old_tabs[item["uid"]] = tabs_of(prev)
 
     # old_tabs 는 위에서 이미 적어 뒀으므로, 여기서 뺀 탭이 나중에 신규로 잡히지 않는다
     if recheck:

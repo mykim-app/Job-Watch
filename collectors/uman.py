@@ -43,13 +43,13 @@ _NO = re.compile(r"[?&]no=(\d+)")
 # 구분자(점·하이픈·공백)가 한 개든 여러 개든, 순서만 맞으면 마감일로 인정한다.
 # (일부 공고는 "~09.. 28." 처럼 점이 두 번 찍히는 등 표기가 일정하지 않다)
 # "~12, 24,(목)" / "~11/26" 처럼 쉼표나 빗금을 쓰는 곳도 있다.
-_DEADLINE = re.compile(r"~[.,/\-\s]*((?:\d{1,4}[.,/\-\s]+){0,2}\d{1,2})")
+_DEADLINE = re.compile(r"~[.,/\-\s'’‘!]*((?:\d{1,4}[.,/\-\s]+){0,2}\d{1,2})")
 
 # 목록 등록일 칸: "2026-08-25" 또는 당일이면 "16:56:22"
 _YMD = re.compile(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})")
 _HMS = re.compile(r"^\d{1,2}:\d{2}(:\d{2})?$")
 
-CACHE_FILE = Path(".cache/uman_detail.json")
+CACHE_FILE = Path(".cache/uman_detail2.json")
 
 # 상세 본문에서 찾을 전산 관련 말.
 # '홈페이지'·'정보처리' 는 "홈페이지 참조", "개인정보처리방침" 같은 안내문에도
@@ -63,6 +63,7 @@ DEFAULT_IT_STOP = [
     "전산접수", "전산등록", "인터넷 접수", "온라인 접수",
     "개인정보처리방침", "개인정보 처리방침", "개인정보처리", "개인정보 처리",
     "개인정보보호법", "개인정보 보호법", "개인정보보호", "개인정보 보호",
+    "전산회계", "전산관련 자격", "전산 관련 자격", "IT 관련 자격", "IT관련 자격",
 ]
 
 
@@ -120,36 +121,58 @@ def _save_cache(cache: dict) -> None:
 
 
 def _has_any(text: str, words, stops) -> bool:
+    # 본문에는 '행정 일반', '( 행정 )' 처럼 칸이 벌어진 글자가 많아 붙여 놓고 찾는다
+    tight = re.sub(r"\s+", "", text)
     for w in stops:
         text = text.replace(w, "")
+        tight = tight.replace(re.sub(r"\s+", "", w), "")
     for w in words:
         if w.lower() in ("it", "ict"):
             if re.search(rf"(?<![A-Za-z]){w}(?![A-Za-z])", text, re.I):
                 return True
-        elif w in text:
+        elif re.sub(r"\s+", "", w) in tight:
             return True
     return False
 
 
-def _body_text(session, no: str, title: str, log, delay) -> str | None:
-    """상세 본문(앞부분)을 읽는다. 읽지 못하면 None."""
+# 이 말부터는 모집분야가 아니라 접수 안내다 (우대 자격증·서류 이름에 직무 낱말이 섞인다)
+_AFTER = re.compile(r"제출\s*서류|전형\s*(?:방법|절차|일정)|접수\s*방법|근무\s*조건")
+
+
+def _article(html_text: str) -> tuple[str, bool]:
+    """상세 페이지에서 (모집분야가 적힌 앞부분, 본문이 그림뿐인지).
+
+    본문은 화면에 안 보이는 <textarea id="tmp_content"> 안에 HTML 글자로 들어 있다.
+    페이지 글자를 통째로 읽으면 태그만 읽다 끝나거나, 아래쪽의 다른 학교 공고 목록까지
+    읽게 되므로 반드시 이 칸만 꺼내 한 번 더 풀어서 읽는다.
+    """
+    soup = BeautifulSoup(html_text, "lxml")
+    box = soup.select_one("#tmp_content")
+    if box is None:
+        raise ValueError("본문 칸을 찾지 못함")
+    inner = BeautifulSoup(box.get_text(), "lxml")
+    text = squeeze(inner.get_text(" ", strip=True).replace("\xa0", " "))
+    image_only = len(text) < 100 and bool(
+        inner.select("img") or re.search(r"\.(?:png|jpe?g|gif)", _files(soup), re.I))
+    m = _AFTER.search(text, 1500)
+    return text[:m.start() if m else 6000], image_only
+
+
+def _files(soup) -> str:
+    return " ".join(x.get_text(" ", strip=True) for x in soup.select("#div_download"))
+
+
+def _body_text(session, no: str, title: str, log, delay) -> tuple[str, bool] | None:
+    """(본문 앞부분, 그림뿐인지). 읽지 못하면 None."""
     try:
         r = request(session, "GET", LIST_URL, log, f"대학교직원신문 상세 {no}",
                     delay=delay, params={"id": BOARD_ID, "no": no},
                     headers=HEADERS, timeout=40, tries=2)
         r.encoding = "euc-kr"
-        text = BeautifulSoup(r.text, "lxml").get_text(" ", strip=True)
+        return _article(r.text)
     except Exception as e:  # noqa: BLE001
-        log(f"  상세 {no} 못 읽음: {type(e).__name__}")
+        log(f"  상세 {no} 못 읽음: {type(e).__name__} {e}"[:160])
         return None
-
-    # 좌측 메뉴·머리말을 피해 본문 시작점부터 본다.
-    # 목록 제목에는 마감일이 붙어 있어 본문과 다르므로 떼어내고 찾는다.
-    anchor = squeeze(dedupe_title(title))[:14]
-    i = text.find(anchor) if anchor else -1
-    if i < 0:
-        i = text.rfind("[직원]채용")        # 게시판 제목줄 = 본문 영역 시작
-    return text[i:i + 4000] if i > 0 else text[:4000]
 
 
 def _groups(cfg: dict) -> list[dict]:
@@ -276,16 +299,24 @@ def fetch(cfg: dict, log) -> list[Posting]:
         labels = [g["label"] for g in groups if _has_any(p.title, g["title_words"], [])]
         todo = [g for g in groups if g["label"] not in labels]
 
-        if todo and not (p.start_date and p.start_date < cutoff):
+        # 이미 마감된 글은 어차피 빠지므로 본문을 열지 않는다
+        over = bool(p.end_date and p.end_date < today.isoformat())
+        if todo and not over and not (p.start_date and p.start_date < cutoff):
             no = p.url.rsplit("no=", 1)[-1]
             known = _cached(cache, no)
             if any(g["label"] not in known for g in todo) and looked < max_detail:
-                text = _body_text(session, no, p.title, log, delay)
+                got = _body_text(session, no, p.title, log, delay)
                 looked += 1
-                if text is not None:          # 읽지 못한 글은 기록하지 않고 다음에 다시 본다
-                    known = {g["label"]: _has_any(text, g["words"], g["stops"]) for g in groups}
+                if got is not None:           # 읽지 못한 글은 기록하지 않고 다음에 다시 본다
+                    text, image_only = got
+                    # 본문이 그림뿐이면 직무를 알 수 없다. 놓치지 않게 모든 분야로 보여 준다
+                    known = {g["label"]: image_only or _has_any(text, g["words"], g["stops"])
+                             for g in groups}
+                    known["그림"] = image_only
                     cache[no] = known
             labels += [g["label"] for g in todo if known.get(g["label"])]
+            if known.get("그림"):
+                p.hire_type = "본문이 그림 — 직무 확인 필요"
 
         p.ncs = ", ".join(labels)
         for lb in labels:
@@ -294,4 +325,5 @@ def fetch(cfg: dict, log) -> list[Posting]:
     _save_cache(cache)
     detail = " · ".join(f"{k} {v}건" for k, v in counts.items())
     log(f"대학교직원신문: {len(out)}건 중 분야 일치 ({detail}) (본문 확인 {looked}건)")
-    return [p for p in out if p.ncs]
+    # 마감된 글도 돌려준다 (저장된 공고의 마감일을 바로잡는 데 쓰고, 화면에는 안 나온다)
+    return [p for p in out if p.ncs or (p.end_date and p.end_date < today.isoformat())]
