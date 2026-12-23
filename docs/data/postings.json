@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23 12:55",
+ "updated_at": "2026-12-23 13:43",
  "postings": [
   {
    "source": "alio",
@@ -163,7 +163,7 @@
    "url": "https://www.uman.kr/board/index.html?id=talk4&no=18715",
    "start_date": "2026-12-23",
    "end_date": "2026-12-30",
-   "hire_type": "",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
    "recruit_type": "",
    "region": "",
    "ncs": "정보통신, 경영·회계·사무",
@@ -181,6 +181,31 @@
    "uid": "b4de3b14f509e66b",
    "cross_uid": "be14954f67d7051d",
    "d_day": 7,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "서강대학교",
+   "title": "서강대학교 정규직 신입직원 채용 공고( ~12. 31(목) 17:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18716",
+   "start_date": "2026-12-23",
+   "end_date": "2026-12-31",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "6511c5b8c9b57dac",
+   "cross_uid": "7aa7dfa2a1d37179",
+   "d_day": 8,
    "last_confirmed": "2026-12-23"
   },
   {
@@ -234,6 +259,31 @@
   {
    "source": "uman",
    "source_label": "대학교직원신문",
+   "org": "목원대학교",
+   "title": "목원대학교 신규직원 채용 공고(~12. 30.(수). 11:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18698",
+   "start_date": "2026-12-18",
+   "end_date": "2026-12-30",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "2fc1fef46713619e",
+   "cross_uid": "80feeaab8823dc21",
+   "d_day": 7,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
    "org": "마산대학교",
    "title": "마산대학교 (학과행정)직원 채용 공고(~ 12. 29(화) 17:00)",
    "url": "https://www.uman.kr/board/index.html?id=talk4&no=18713",
@@ -255,6 +305,59 @@
    "uid": "e79cb2fea919e27d",
    "cross_uid": "aaf05c56fe30a14e",
    "d_day": 6,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "동명대학교",
+   "title": "동명대학교 신규직원(정규직) 채용 공고(~12.23.(수) 15:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18677",
+   "start_date": "2026-12-12",
+   "end_date": "2026-12-23",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "55edb2d8a2c0aa5d",
+   "cross_uid": "3e4129cc1a63ae94",
+   "d_day": 0,
+   "last_confirmed": "2026-12-23"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "광운대학교",
+   "title": "광운대학교 정규직원 채용 공고 (~12. 24.(목) 14시까지)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18707",
+   "start_date": "2026-12-21",
+   "end_date": "2026-12-24",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-23",
+   "uid": "9139f2c6d754f3f2",
+   "cross_uid": "0c8a4a9876f85251",
+   "d_day": 1,
    "last_confirmed": "2026-12-23"
   },
   {
@@ -892,32 +995,6 @@
    "last_confirmed": "2026-12-23"
   },
   {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "한남대학교",
-   "title": "2027. 03. 01.부 한남대학교 정규직원(일반행정,전산,안전) 신입 채용 공고",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18701",
-   "start_date": "2026-12-18",
-   "end_date": "",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신",
-   "matched": [
-    "전산",
-    "정보통신",
-    "통신"
-   ],
-   "first_seen": "2026-12-19",
-   "uid": "6c5d9ca2615bf565",
-   "cross_uid": "66872f9f9e769b8a",
-   "d_day": null,
-   "last_confirmed": "2026-12-20",
-   "tabs": [
-    "it"
-   ]
-  },
-  {
    "source": "alio",
    "source_label": "잡알리오",
    "org": "국가생명윤리정책원",
@@ -1006,7 +1083,7 @@
    "url": "https://www.uman.kr/board/index.html?id=talk4&no=18685",
    "start_date": "2026-12-14",
    "end_date": "2026-12-27",
-   "hire_type": "",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
    "recruit_type": "",
    "region": "",
    "ncs": "정보통신, 경영·회계·사무",
