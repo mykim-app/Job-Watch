@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24 08:55",
+ "updated_at": "2026-12-24 12:55",
  "postings": [
   {
    "source": "cleaneye",
@@ -48,6 +48,59 @@
    "first_seen": "2026-12-24",
    "uid": "66288654f5fe1b59",
    "cross_uid": "28bf82868694744b",
+   "d_day": 7,
+   "last_confirmed": "2026-12-24"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "건국대학교",
+   "title": "건국대학교 일반직원 채용 공고 (~'27. 01. 04 (월) 12:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18718",
+   "start_date": "2026-12-24",
+   "end_date": "2027-01-04",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무, 정보통신",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "일반직",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-24",
+   "uid": "c59d759b08705444",
+   "cross_uid": "de3e091f8d0b79de",
+   "d_day": 11,
+   "last_confirmed": "2026-12-24"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "강원특별자치도 강릉시",
+   "title": "2026년 강릉시 개방형직위 공개모집 공고(시립미술관장 및 서울사무소장)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402947",
+   "start_date": "2026-12-24",
+   "end_date": "2026-12-31",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-24",
+   "uid": "b31e70e4ff5b2712",
+   "cross_uid": "546fa002fecbe875",
    "d_day": 7,
    "last_confirmed": "2026-12-24"
   },
