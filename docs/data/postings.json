@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24 16:55",
+ "updated_at": "2026-12-25 08:55",
  "postings": [
   {
    "source": "uman",
@@ -26,8 +26,8 @@
    "first_seen": "2026-12-24",
    "uid": "1595fd3f6d0a2fe8",
    "cross_uid": "3c6fef08a27386ff",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -50,8 +50,8 @@
    "first_seen": "2026-12-24",
    "uid": "a018d4058389ec5e",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 13,
-   "last_confirmed": "2026-12-24",
+   "d_day": 12,
+   "last_confirmed": "2026-12-25",
    "duplicate_of_other_source": true
   },
   {
@@ -75,8 +75,8 @@
    "first_seen": "2026-12-24",
    "uid": "90345f6942914d8c",
    "cross_uid": "afa5859d94fc1bf0",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "incheon",
@@ -100,8 +100,8 @@
    "first_seen": "2026-12-24",
    "uid": "66288654f5fe1b59",
    "cross_uid": "28bf82868694744b",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -125,8 +125,8 @@
    "first_seen": "2026-12-24",
    "uid": "81ec3fed917e35bd",
    "cross_uid": "4e4b3ae0fb5fc9b7",
-   "d_day": 12,
-   "last_confirmed": "2026-12-24"
+   "d_day": 11,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -150,8 +150,8 @@
    "first_seen": "2026-12-24",
    "uid": "24f70cd54b0a64ea",
    "cross_uid": "e3581561ece9cb39",
-   "d_day": 9,
-   "last_confirmed": "2026-12-24"
+   "d_day": 8,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -179,8 +179,8 @@
    "first_seen": "2026-12-24",
    "uid": "c59d759b08705444",
    "cross_uid": "de3e091f8d0b79de",
-   "d_day": 11,
-   "last_confirmed": "2026-12-24"
+   "d_day": 10,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -203,8 +203,8 @@
    "first_seen": "2026-12-24",
    "uid": "b31e70e4ff5b2712",
    "cross_uid": "546fa002fecbe875",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -228,8 +228,8 @@
    "first_seen": "2026-12-23",
    "uid": "c389715a25f4dc1c",
    "cross_uid": "ecc0ba2fe19d13dd",
-   "d_day": 13,
-   "last_confirmed": "2026-12-24"
+   "d_day": 12,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -256,8 +256,8 @@
    "first_seen": "2026-12-23",
    "uid": "53467bf58eeef2d5",
    "cross_uid": "44107cc609c5c712",
-   "d_day": 13,
-   "last_confirmed": "2026-12-24"
+   "d_day": 12,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -280,8 +280,8 @@
    "first_seen": "2026-12-23",
    "uid": "8d61f3a891229fc0",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 13,
-   "last_confirmed": "2026-12-24"
+   "d_day": 12,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -306,8 +306,8 @@
    "first_seen": "2026-12-23",
    "uid": "7bfbb5420fbaf26c",
    "cross_uid": "f59782b1cdc9dc0d",
-   "d_day": 15,
-   "last_confirmed": "2026-12-24"
+   "d_day": 14,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -332,8 +332,8 @@
    "first_seen": "2026-12-23",
    "uid": "621b2345dc3d3dc5",
    "cross_uid": "c21988213b45c4d0",
-   "d_day": 11,
-   "last_confirmed": "2026-12-24"
+   "d_day": 10,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -358,8 +358,8 @@
    "first_seen": "2026-12-23",
    "uid": "60bebb991897bd56",
    "cross_uid": "000d688e387536f9",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "seoul_notice",
@@ -383,8 +383,8 @@
    "first_seen": "2026-12-23",
    "uid": "373f8113a05b70e6",
    "cross_uid": "1229adac45d07325",
-   "d_day": 12,
-   "last_confirmed": "2026-12-24"
+   "d_day": 11,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "seoul_notice",
@@ -408,8 +408,8 @@
    "first_seen": "2026-12-23",
    "uid": "14c565ea64de0912",
    "cross_uid": "419e71f28e147aa2",
-   "d_day": 12,
-   "last_confirmed": "2026-12-24"
+   "d_day": 11,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -436,8 +436,8 @@
    "first_seen": "2026-12-23",
    "uid": "b4de3b14f509e66b",
    "cross_uid": "be14954f67d7051d",
-   "d_day": 6,
-   "last_confirmed": "2026-12-24"
+   "d_day": 5,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -461,8 +461,8 @@
    "first_seen": "2026-12-23",
    "uid": "6511c5b8c9b57dac",
    "cross_uid": "7aa7dfa2a1d37179",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -485,8 +485,8 @@
    "first_seen": "2026-12-23",
    "uid": "84a6dcadc9b3284d",
    "cross_uid": "ce3da1bf375c46c7",
-   "d_day": 13,
-   "last_confirmed": "2026-12-24"
+   "d_day": 12,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -509,8 +509,8 @@
    "first_seen": "2026-12-23",
    "uid": "b195d7f7e5380183",
    "cross_uid": "1ced148fbff61b5f",
-   "d_day": 6,
-   "last_confirmed": "2026-12-24"
+   "d_day": 5,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -534,8 +534,8 @@
    "first_seen": "2026-12-23",
    "uid": "2fc1fef46713619e",
    "cross_uid": "80feeaab8823dc21",
-   "d_day": 6,
-   "last_confirmed": "2026-12-24"
+   "d_day": 5,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -560,33 +560,8 @@
    "first_seen": "2026-12-23",
    "uid": "e79cb2fea919e27d",
    "cross_uid": "aaf05c56fe30a14e",
-   "d_day": 5,
-   "last_confirmed": "2026-12-24"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "광운대학교",
-   "title": "광운대학교 정규직원 채용 공고 (~12. 24.(목) 14시까지)",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18707",
-   "start_date": "2026-12-21",
-   "end_date": "2026-12-24",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-23",
-   "uid": "9139f2c6d754f3f2",
-   "cross_uid": "0c8a4a9876f85251",
-   "d_day": 0,
-   "last_confirmed": "2026-12-24"
+   "d_day": 4,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -609,8 +584,8 @@
    "first_seen": "2026-12-23",
    "uid": "064b66a120e1d33f",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 11,
-   "last_confirmed": "2026-12-24",
+   "d_day": 10,
+   "last_confirmed": "2026-12-25",
    "duplicate_of_other_source": true
   },
   {
@@ -636,8 +611,8 @@
    "first_seen": "2026-12-22",
    "uid": "6efadf44f27f2f74",
    "cross_uid": "150a857917809bf0",
-   "d_day": 14,
-   "last_confirmed": "2026-12-24"
+   "d_day": 13,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -661,8 +636,8 @@
    "first_seen": "2026-12-22",
    "uid": "016cb1eb7dedba64",
    "cross_uid": "49c8d2e8999e7efd",
-   "d_day": 11,
-   "last_confirmed": "2026-12-24"
+   "d_day": 10,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -689,8 +664,8 @@
    "first_seen": "2026-12-22",
    "uid": "224ef60214c95a2a",
    "cross_uid": "a765a213153ab1d4",
-   "d_day": 12,
-   "last_confirmed": "2026-12-24"
+   "d_day": 11,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -713,8 +688,8 @@
    "first_seen": "2026-12-22",
    "uid": "c928dda794504748",
    "cross_uid": "d2c1eab1b3ff2baf",
-   "d_day": 6,
-   "last_confirmed": "2026-12-24"
+   "d_day": 5,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -737,8 +712,8 @@
    "first_seen": "2026-12-22",
    "uid": "ba8c8fd2de0df8c4",
    "cross_uid": "62bf622aa79fcff4",
-   "d_day": 13,
-   "last_confirmed": "2026-12-24"
+   "d_day": 12,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -762,8 +737,8 @@
    "first_seen": "2026-12-22",
    "uid": "6017dfb9dca077e5",
    "cross_uid": "01bf941e9b197e05",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -787,8 +762,8 @@
    "first_seen": "2026-12-22",
    "uid": "2133d402d5599a2b",
    "cross_uid": "f27c9c4d587dd522",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -812,8 +787,8 @@
    "first_seen": "2026-12-22",
    "uid": "6738d94145d9ae62",
    "cross_uid": "29c1c7b7a6ee10db",
-   "d_day": 2,
-   "last_confirmed": "2026-12-24"
+   "d_day": 1,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -838,8 +813,8 @@
    "first_seen": "2026-12-22",
    "uid": "3c8254366dafd327",
    "cross_uid": "f27ca9dd66147537",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -863,8 +838,8 @@
    "first_seen": "2026-12-22",
    "uid": "8df5c3029b7dea4e",
    "cross_uid": "5dd7b193c9bfaa49",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -888,8 +863,8 @@
    "first_seen": "2026-12-22",
    "uid": "7abc94aced4ec7da",
    "cross_uid": "856fec5447a02e28",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -913,8 +888,8 @@
    "first_seen": "2026-12-22",
    "uid": "ca6235bd69cbfcef",
    "cross_uid": "e5b6335bda948460",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -939,8 +914,8 @@
    "first_seen": "2026-12-22",
    "uid": "efc13881cbee3323",
    "cross_uid": "6a714f6c49f1a4b4",
-   "d_day": 1,
-   "last_confirmed": "2026-12-24"
+   "d_day": 0,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -964,8 +939,8 @@
    "first_seen": "2026-12-22",
    "uid": "3a8f6b2383b4e717",
    "cross_uid": "d6c809955dff21ff",
-   "d_day": 1,
-   "last_confirmed": "2026-12-24"
+   "d_day": 0,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "procollege",
@@ -989,7 +964,7 @@
    "uid": "e19d50f5ac074567",
    "cross_uid": "c9bbe1b382e92fc6",
    "d_day": null,
-   "last_confirmed": "2026-12-24"
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "cleaneye",
@@ -1013,8 +988,8 @@
    "first_seen": "2026-12-22",
    "uid": "0a7fbd4551b2d5d8",
    "cross_uid": "0a5022275e1a6bfa",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -1037,8 +1012,8 @@
    "first_seen": "2026-12-22",
    "uid": "47da686a8be4903c",
    "cross_uid": "129295a7a88ba7fe",
-   "d_day": 15,
-   "last_confirmed": "2026-12-24"
+   "d_day": 14,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -1063,8 +1038,8 @@
    "first_seen": "2026-12-22",
    "uid": "53e1d50548ae1e51",
    "cross_uid": "619f7f7e1f05ddb7",
-   "d_day": 12,
-   "last_confirmed": "2026-12-24"
+   "d_day": 11,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -1087,7 +1062,7 @@
    "first_seen": "2026-12-22",
    "uid": "834c6331099cb889",
    "cross_uid": "c0d0deb78ca7df50",
-   "d_day": 12,
+   "d_day": 11,
    "last_confirmed": "2026-12-24"
   },
   {
@@ -1111,8 +1086,8 @@
    "first_seen": "2026-12-22",
    "uid": "688f67750e4e9873",
    "cross_uid": "55944b451885d1a1",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -1135,8 +1110,8 @@
    "first_seen": "2026-12-22",
    "uid": "3069e9a341663a13",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 11,
-   "last_confirmed": "2026-12-24"
+   "d_day": 10,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "uman",
@@ -1163,38 +1138,8 @@
    "first_seen": "2026-12-21",
    "uid": "70d2cc6b0ccc7e66",
    "cross_uid": "ccea1a43dd508e94",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "고려대학교",
-   "title": "고려대학교 사무직원(정규직) 채용 공고(행정(전산))(~12, 24,(목) 14:00)",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18704",
-   "start_date": "2026-12-21",
-   "end_date": "2026-12-24",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "전산",
-    "정보통신",
-    "통신",
-    "행정",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-21",
-   "uid": "77f1c4ba15054ea9",
-   "cross_uid": "44bccfeea7df046b",
-   "d_day": 0,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -1221,8 +1166,8 @@
    "first_seen": "2026-12-17",
    "uid": "3ce3f0ed4d526144",
    "cross_uid": "6704bb4a5435565b",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -1248,8 +1193,8 @@
    "first_seen": "2026-12-16",
    "uid": "5dcfec00ae6e0704",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -1273,8 +1218,8 @@
    "first_seen": "2026-12-16",
    "uid": "00993e2cfc708e6f",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24",
+   "d_day": 6,
+   "last_confirmed": "2026-12-25",
    "duplicate_of_other_source": true
   },
   {
@@ -1302,32 +1247,8 @@
    "first_seen": "2026-12-14",
    "uid": "349f205faf62fb79",
    "cross_uid": "c4902f44a5a1a7fd",
-   "d_day": 3,
-   "last_confirmed": "2026-12-24"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "전남대학교",
-   "title": "2026년도 제2회 전남대학교 국가공무원 경력경쟁채용 공고(사서8급, 공업9급, 전산8급, 해양수산9급)",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402036",
-   "start_date": "2026-12-14",
-   "end_date": "2026-12-24",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "전산"
-   ],
-   "tabs": [
-    "it"
-   ],
-   "first_seen": "2026-12-14",
-   "uid": "f759d0d0483332d9",
-   "cross_uid": "b17ad15374b69b2a",
-   "d_day": 0,
-   "last_confirmed": "2026-12-24"
+   "d_day": 2,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -1354,8 +1275,8 @@
    "first_seen": "2026-12-14",
    "uid": "2bb2c1552f84274f",
    "cross_uid": "9e61cc7924017c50",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -1383,8 +1304,8 @@
    "first_seen": "2026-12-14",
    "uid": "c84ac9e0d4c2629f",
    "cross_uid": "4e7523bf767d845d",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -1409,8 +1330,8 @@
    "first_seen": "2026-12-14",
    "uid": "d1ed4f50c16ab9a6",
    "cross_uid": "0c03fe54bccab793",
-   "d_day": 5,
-   "last_confirmed": "2026-12-24"
+   "d_day": 4,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "gojobs",
@@ -1435,8 +1356,8 @@
    "first_seen": "2026-12-14",
    "uid": "8bed510a0ed9b512",
    "cross_uid": "e6f522f4bb172618",
-   "d_day": 5,
-   "last_confirmed": "2026-12-24"
+   "d_day": 4,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "alio",
@@ -1463,8 +1384,8 @@
    "first_seen": "2026-12-11",
    "uid": "08cad3ff2f3242bb",
    "cross_uid": "815a594dda621ca2",
-   "d_day": 4,
-   "last_confirmed": "2026-12-24"
+   "d_day": 3,
+   "last_confirmed": "2026-12-25"
   },
   {
    "source": "seoul_notice",
@@ -1489,8 +1410,8 @@
    "first_seen": "2026-12-07",
    "uid": "08a6f939bab01da4",
    "cross_uid": "e52051500880594a",
-   "d_day": 7,
-   "last_confirmed": "2026-12-24"
+   "d_day": 6,
+   "last_confirmed": "2026-12-25"
   }
  ],
  "failed_sources": [],
@@ -1504,5 +1425,8 @@
    "label": "일반 행정직"
   }
  ],
- "pending": {}
+ "pending": {
+  "it": [],
+  "admin": []
+ }
 }
