@@ -1,6 +1,54 @@
 {
- "updated_at": "2026-12-28 08:55",
+ "updated_at": "2026-12-28 12:55",
  "postings": [
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "공정거래위원회",
+   "title": "공정거래위원회 행정 8급 공무원 경력경쟁채용시험 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403103",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-07",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-28",
+   "uid": "4058450ca18e04f5",
+   "cross_uid": "6d3f57a520cbe151",
+   "d_day": 10,
+   "last_confirmed": "2026-12-28"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "공정거래위원회",
+   "title": "공정거래위원회 행정 6급 공무원 경력경쟁채용시험 공고(자격증)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403101",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-07",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-28",
+   "uid": "763c17be4b91a72e",
+   "cross_uid": "287230df446af816",
+   "d_day": 10,
+   "last_confirmed": "2026-12-28"
+  },
   {
    "source": "uman",
    "source_label": "대학교직원신문",
