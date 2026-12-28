@@ -1,6 +1,86 @@
 {
- "updated_at": "2026-12-28 12:55",
+ "updated_at": "2026-12-28 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "국토연구원",
+   "title": "2026년 3급행정원(정보보안·개인정보보호) 공개채용",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308404",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-11",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "세종",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "정보보안",
+    "정보보호",
+    "개인정보",
+    "통신",
+    "행정"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-28",
+   "uid": "9f77d217a27c0d55",
+   "cross_uid": "fdefa0a6400ace6f",
+   "d_day": 14,
+   "last_confirmed": "2026-12-28"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "국토연구원",
+   "title": "2026년 3급행정원(일반행정) 공개채용",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308401",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-11",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "세종",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "행정",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-28",
+   "uid": "af5dd7065d459ea1",
+   "cross_uid": "c80dd2631c833a26",
+   "d_day": 14,
+   "last_confirmed": "2026-12-28"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "국립군산대학교",
+   "title": "2026년도 제4회 국립군산대학교 국가공무원(행정, 공업) 전입 희망자 모집 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403165",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-07",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-28",
+   "uid": "f2cd2d43e96ba69a",
+   "cross_uid": "7aeabb0b80077324",
+   "d_day": 10,
+   "last_confirmed": "2026-12-28"
+  },
   {
    "source": "gojobs",
    "source_label": "나라일터",
@@ -47,6 +127,30 @@
    "uid": "763c17be4b91a72e",
    "cross_uid": "287230df446af816",
    "d_day": 10,
+   "last_confirmed": "2026-12-28"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "경상국립대학교",
+   "title": "경상국립대학교 5극3특공유대학사업단 자체직원(사무원급) 채용 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403221",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-04",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-28",
+   "uid": "48186a919c4241c0",
+   "cross_uid": "046d2b0deed607af",
+   "d_day": 7,
    "last_confirmed": "2026-12-28"
   },
   {
