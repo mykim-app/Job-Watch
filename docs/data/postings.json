@@ -1,6 +1,56 @@
 {
- "updated_at": "2026-12-28 16:55",
+ "updated_at": "2026-12-29 08:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국의약품안전관리원",
+   "title": "한국의약품안전관리원 마약류통합정보관리본부장 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308430",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-11",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "경기",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2026-12-29",
+   "uid": "8c530f856a5dcc82",
+   "cross_uid": "ce637b10dac52197",
+   "d_day": 13,
+   "last_confirmed": "2026-12-29"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국의약품안전관리원",
+   "title": "한국의약품안전관리원 2027년 1차 채용 공고(정규직)",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308431",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-11",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "경기",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2026-12-29",
+   "uid": "0875722912ca03f5",
+   "cross_uid": "ebf5beddda183b9f",
+   "d_day": 13,
+   "last_confirmed": "2026-12-29"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
@@ -28,8 +78,8 @@
    "first_seen": "2026-12-28",
    "uid": "9f77d217a27c0d55",
    "cross_uid": "fdefa0a6400ace6f",
-   "d_day": 14,
-   "last_confirmed": "2026-12-28"
+   "d_day": 13,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -54,8 +104,8 @@
    "first_seen": "2026-12-28",
    "uid": "af5dd7065d459ea1",
    "cross_uid": "c80dd2631c833a26",
-   "d_day": 14,
-   "last_confirmed": "2026-12-28"
+   "d_day": 13,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -78,8 +128,8 @@
    "first_seen": "2026-12-28",
    "uid": "f2cd2d43e96ba69a",
    "cross_uid": "7aeabb0b80077324",
-   "d_day": 10,
-   "last_confirmed": "2026-12-28"
+   "d_day": 9,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -102,8 +152,8 @@
    "first_seen": "2026-12-28",
    "uid": "4058450ca18e04f5",
    "cross_uid": "6d3f57a520cbe151",
-   "d_day": 10,
-   "last_confirmed": "2026-12-28"
+   "d_day": 9,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -126,8 +176,8 @@
    "first_seen": "2026-12-28",
    "uid": "763c17be4b91a72e",
    "cross_uid": "287230df446af816",
-   "d_day": 10,
-   "last_confirmed": "2026-12-28"
+   "d_day": 9,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -150,35 +200,7 @@
    "first_seen": "2026-12-28",
    "uid": "48186a919c4241c0",
    "cross_uid": "046d2b0deed607af",
-   "d_day": 7,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "한동대학교",
-   "title": "한동대학교 정규직원 채용공고 (~12. 28.(월) 18:00)",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18724",
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-28",
-   "hire_type": "본문이 그림 — 직무 확인 필요",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "정보통신",
-    "통신",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-24",
-   "uid": "1595fd3f6d0a2fe8",
-   "cross_uid": "3c6fef08a27386ff",
-   "d_day": 0,
+   "d_day": 6,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -202,8 +224,8 @@
    "first_seen": "2026-12-24",
    "uid": "a018d4058389ec5e",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 9,
-   "last_confirmed": "2026-12-28",
+   "d_day": 8,
+   "last_confirmed": "2026-12-29",
    "duplicate_of_other_source": true
   },
   {
@@ -227,7 +249,7 @@
    "first_seen": "2026-12-24",
    "uid": "90345f6942914d8c",
    "cross_uid": "afa5859d94fc1bf0",
-   "d_day": 3,
+   "d_day": 2,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -252,8 +274,8 @@
    "first_seen": "2026-12-24",
    "uid": "66288654f5fe1b59",
    "cross_uid": "28bf82868694744b",
-   "d_day": 3,
-   "last_confirmed": "2026-12-28"
+   "d_day": 2,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -277,8 +299,8 @@
    "first_seen": "2026-12-24",
    "uid": "81ec3fed917e35bd",
    "cross_uid": "4e4b3ae0fb5fc9b7",
-   "d_day": 8,
-   "last_confirmed": "2026-12-28"
+   "d_day": 7,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -302,8 +324,8 @@
    "first_seen": "2026-12-24",
    "uid": "24f70cd54b0a64ea",
    "cross_uid": "e3581561ece9cb39",
-   "d_day": 5,
-   "last_confirmed": "2026-12-28"
+   "d_day": 4,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -331,8 +353,8 @@
    "first_seen": "2026-12-24",
    "uid": "c59d759b08705444",
    "cross_uid": "de3e091f8d0b79de",
-   "d_day": 7,
-   "last_confirmed": "2026-12-28"
+   "d_day": 6,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -355,7 +377,7 @@
    "first_seen": "2026-12-24",
    "uid": "b31e70e4ff5b2712",
    "cross_uid": "546fa002fecbe875",
-   "d_day": 3,
+   "d_day": 2,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -380,8 +402,8 @@
    "first_seen": "2026-12-23",
    "uid": "c389715a25f4dc1c",
    "cross_uid": "ecc0ba2fe19d13dd",
-   "d_day": 9,
-   "last_confirmed": "2026-12-28"
+   "d_day": 8,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -408,8 +430,8 @@
    "first_seen": "2026-12-23",
    "uid": "53467bf58eeef2d5",
    "cross_uid": "44107cc609c5c712",
-   "d_day": 9,
-   "last_confirmed": "2026-12-28"
+   "d_day": 8,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -432,8 +454,8 @@
    "first_seen": "2026-12-23",
    "uid": "8d61f3a891229fc0",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 9,
-   "last_confirmed": "2026-12-28"
+   "d_day": 8,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "cleaneye",
@@ -458,8 +480,8 @@
    "first_seen": "2026-12-23",
    "uid": "7bfbb5420fbaf26c",
    "cross_uid": "f59782b1cdc9dc0d",
-   "d_day": 11,
-   "last_confirmed": "2026-12-28"
+   "d_day": 10,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "cleaneye",
@@ -484,34 +506,8 @@
    "first_seen": "2026-12-23",
    "uid": "621b2345dc3d3dc5",
    "cross_uid": "c21988213b45c4d0",
-   "d_day": 7,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "재단법인 부산연구원",
-   "title": "제65회 (재)부산연구원 관리직 직원 채용(일반행정 3명, 청사관리 1명)",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000230&entSeq=000018",
-   "start_date": "2026-12-21",
-   "end_date": "2026-12-28",
-   "hire_type": "일반정규직",
-   "recruit_type": "신입+경력",
-   "region": "부산광역시",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "행정",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-23",
-   "uid": "60bebb991897bd56",
-   "cross_uid": "000d688e387536f9",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
+   "d_day": 6,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "seoul_notice",
@@ -535,8 +531,8 @@
    "first_seen": "2026-12-23",
    "uid": "373f8113a05b70e6",
    "cross_uid": "1229adac45d07325",
-   "d_day": 8,
-   "last_confirmed": "2026-12-28"
+   "d_day": 7,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "seoul_notice",
@@ -560,8 +556,8 @@
    "first_seen": "2026-12-23",
    "uid": "14c565ea64de0912",
    "cross_uid": "419e71f28e147aa2",
-   "d_day": 8,
-   "last_confirmed": "2026-12-28"
+   "d_day": 7,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -588,8 +584,8 @@
    "first_seen": "2026-12-23",
    "uid": "b4de3b14f509e66b",
    "cross_uid": "be14954f67d7051d",
-   "d_day": 2,
-   "last_confirmed": "2026-12-28"
+   "d_day": 1,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -613,23 +609,25 @@
    "first_seen": "2026-12-23",
    "uid": "6511c5b8c9b57dac",
    "cross_uid": "7aa7dfa2a1d37179",
-   "d_day": 3,
-   "last_confirmed": "2026-12-28"
+   "d_day": 2,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "cleaneye",
    "source_label": "클린아이",
    "org": "부산광역시남구시설관리공단",
    "title": "2026년 제2차 남구시설관리공단 일반직 채용 공고",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2022000003&entSeq=000018",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2022000003&entSeq=000017",
    "start_date": "2026-12-23",
    "end_date": "2027-01-06",
    "hire_type": "일반정규직",
    "recruit_type": "경력",
    "region": "부산광역시",
-   "ncs": "",
+   "ncs": "경영·회계·사무",
    "matched": [
-    "일반직"
+    "사무",
+    "일반직",
+    "경영·회계·사무"
    ],
    "tabs": [
     "admin"
@@ -637,8 +635,8 @@
    "first_seen": "2026-12-23",
    "uid": "84a6dcadc9b3284d",
    "cross_uid": "ce3da1bf375c46c7",
-   "d_day": 9,
-   "last_confirmed": "2026-12-28"
+   "d_day": 8,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -661,7 +659,7 @@
    "first_seen": "2026-12-23",
    "uid": "b195d7f7e5380183",
    "cross_uid": "1ced148fbff61b5f",
-   "d_day": 2,
+   "d_day": 1,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -686,8 +684,8 @@
    "first_seen": "2026-12-23",
    "uid": "2fc1fef46713619e",
    "cross_uid": "80feeaab8823dc21",
-   "d_day": 2,
-   "last_confirmed": "2026-12-28"
+   "d_day": 1,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -712,8 +710,8 @@
    "first_seen": "2026-12-23",
    "uid": "e79cb2fea919e27d",
    "cross_uid": "aaf05c56fe30a14e",
-   "d_day": 1,
-   "last_confirmed": "2026-12-28"
+   "d_day": 0,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -736,8 +734,8 @@
    "first_seen": "2026-12-23",
    "uid": "064b66a120e1d33f",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 7,
-   "last_confirmed": "2026-12-28",
+   "d_day": 6,
+   "last_confirmed": "2026-12-29",
    "duplicate_of_other_source": true
   },
   {
@@ -763,8 +761,8 @@
    "first_seen": "2026-12-22",
    "uid": "6efadf44f27f2f74",
    "cross_uid": "150a857917809bf0",
-   "d_day": 10,
-   "last_confirmed": "2026-12-28"
+   "d_day": 9,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -788,8 +786,8 @@
    "first_seen": "2026-12-22",
    "uid": "016cb1eb7dedba64",
    "cross_uid": "49c8d2e8999e7efd",
-   "d_day": 7,
-   "last_confirmed": "2026-12-28"
+   "d_day": 6,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -816,8 +814,8 @@
    "first_seen": "2026-12-22",
    "uid": "224ef60214c95a2a",
    "cross_uid": "a765a213153ab1d4",
-   "d_day": 8,
-   "last_confirmed": "2026-12-28"
+   "d_day": 7,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -840,7 +838,7 @@
    "first_seen": "2026-12-22",
    "uid": "c928dda794504748",
    "cross_uid": "d2c1eab1b3ff2baf",
-   "d_day": 2,
+   "d_day": 1,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -864,158 +862,7 @@
    "first_seen": "2026-12-22",
    "uid": "ba8c8fd2de0df8c4",
    "cross_uid": "62bf622aa79fcff4",
-   "d_day": 9,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "학교법인 서울과학종합대학교",
-   "title": "학교법인 서울과학종합대학교 법인사무국장 채용(~12/28까지)",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18706",
-   "start_date": "2026-12-21",
-   "end_date": "2026-12-28",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "6017dfb9dca077e5",
-   "cross_uid": "01bf941e9b197e05",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "조달청",
-   "title": "조달청 일반직공무원[행정6급(법률)] 경력경쟁채용시험 재공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401944",
-   "start_date": "2026-12-11",
-   "end_date": "2026-12-28",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "행정",
-    "일반직"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "2133d402d5599a2b",
-   "cross_uid": "f27c9c4d587dd522",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "재단법인 전주시정연구원",
-   "title": "2026년 제4회 전주시정연구원 직원(일반직)채용 공고",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000981&entSeq=000001",
-   "start_date": "2026-12-21",
-   "end_date": "2026-12-28",
-   "hire_type": "일반정규직",
-   "recruit_type": "신입+경력",
-   "region": "전북특별자치도",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "일반직",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "3c8254366dafd327",
-   "cross_uid": "f27ca9dd66147537",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "재단법인 원주의료기기산업진흥원",
-   "title": "2026년 제9회 신규직원 채용 재공고(재무회계)",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000511&entSeq=000029",
-   "start_date": "2026-12-22",
-   "end_date": "2026-12-28",
-   "hire_type": "일반정규직",
-   "recruit_type": "경력",
-   "region": "강원특별자치도",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "8df5c3029b7dea4e",
-   "cross_uid": "5dd7b193c9bfaa49",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "재단법인 새마을재단",
-   "title": "2026년도 제8회 새마을재단 직원(사무2급) 채용 공고",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000419&entSeq=000009",
-   "start_date": "2026-12-15",
-   "end_date": "2026-12-28",
-   "hire_type": "일반정규직",
-   "recruit_type": "경력",
-   "region": "경상북도",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "7abc94aced4ec7da",
-   "cross_uid": "856fec5447a02e28",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "재단법인 경산문화관광재단",
-   "title": "2026년 경산문화관광재단 직원 채용 공고",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000995&entSeq=000001",
-   "start_date": "2026-12-18",
-   "end_date": "2026-12-28",
-   "hire_type": "일반정규직",
-   "recruit_type": "경력",
-   "region": "경상북도",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "ca6235bd69cbfcef",
-   "cross_uid": "e5b6335bda948460",
-   "d_day": 0,
+   "d_day": 8,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -1043,31 +890,6 @@
    "last_confirmed": "2026-12-27"
   },
   {
-   "source": "cleaneye",
-   "source_label": "클린아이",
-   "org": "성북구도시관리공단",
-   "title": "[채용공고] 정규직(일반8급_회원관리업무 외) 4명 채용 공고",
-   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2007100278&entSeq=000033",
-   "start_date": "2026-12-18",
-   "end_date": "2026-12-28",
-   "hire_type": "일반정규직",
-   "recruit_type": "신입+경력",
-   "region": "서울특별시",
-   "ncs": "경영·회계·사무",
-   "matched": [
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "0a7fbd4551b2d5d8",
-   "cross_uid": "0a5022275e1a6bfa",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
    "source": "gojobs",
    "source_label": "나라일터",
    "org": "부산광역시교육청 부산동고등학교",
@@ -1088,7 +910,7 @@
    "first_seen": "2026-12-22",
    "uid": "47da686a8be4903c",
    "cross_uid": "129295a7a88ba7fe",
-   "d_day": 11,
+   "d_day": 10,
    "last_confirmed": "2026-12-28"
   },
   {
@@ -1114,8 +936,8 @@
    "first_seen": "2026-12-22",
    "uid": "53e1d50548ae1e51",
    "cross_uid": "619f7f7e1f05ddb7",
-   "d_day": 8,
-   "last_confirmed": "2026-12-28"
+   "d_day": 7,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -1138,32 +960,8 @@
    "first_seen": "2026-12-22",
    "uid": "834c6331099cb889",
    "cross_uid": "c0d0deb78ca7df50",
-   "d_day": 8,
+   "d_day": 7,
    "last_confirmed": "2026-12-24"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "감사원",
-   "title": "감사원 전입희망자[행정 5급] 모집 재공고[접수기간 : 2026. 12. 16.(수) ~ 2026. 12. 28.(월)]",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402303",
-   "start_date": "2026-12-16",
-   "end_date": "2026-12-28",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "행정"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-22",
-   "uid": "688f67750e4e9873",
-   "cross_uid": "55944b451885d1a1",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
   },
   {
    "source": "gojobs",
@@ -1186,36 +984,8 @@
    "first_seen": "2026-12-22",
    "uid": "3069e9a341663a13",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 7,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "uman",
-   "source_label": "대학교직원신문",
-   "org": "한남대학교",
-   "title": "한남대학교 정규직원 신입 채용 공고(~12.28.(월) 오전 11시)",
-   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18701",
-   "start_date": "2026-12-18",
-   "end_date": "2026-12-28",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "정보통신",
-    "통신",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-21",
-   "uid": "70d2cc6b0ccc7e66",
-   "cross_uid": "ccea1a43dd508e94",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
+   "d_day": 6,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -1242,8 +1012,8 @@
    "first_seen": "2026-12-17",
    "uid": "3ce3f0ed4d526144",
    "cross_uid": "6704bb4a5435565b",
-   "d_day": 3,
-   "last_confirmed": "2026-12-28"
+   "d_day": 2,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -1269,8 +1039,8 @@
    "first_seen": "2026-12-16",
    "uid": "5dcfec00ae6e0704",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 3,
-   "last_confirmed": "2026-12-28"
+   "d_day": 2,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -1294,66 +1064,9 @@
    "first_seen": "2026-12-16",
    "uid": "00993e2cfc708e6f",
    "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 3,
-   "last_confirmed": "2026-12-28",
+   "d_day": 2,
+   "last_confirmed": "2026-12-29",
    "duplicate_of_other_source": true
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "재단법인 한국장기조직기증원",
-   "title": "(재)한국장기조직기증원 2026년 제5차 공개채용",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=308017",
-   "start_date": "2026-12-14",
-   "end_date": "2026-12-28",
-   "hire_type": "비정규직,정규직",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "정보통신",
-    "통신",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-14",
-   "uid": "2bb2c1552f84274f",
-   "cross_uid": "9e61cc7924017c50",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "선박해양플랜트연구소",
-   "title": "2026년 하반기 정규직(연구직, 기술직, 행정직) 및 무기계약직(관리원) 공개채용",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=308057",
-   "start_date": "2026-12-14",
-   "end_date": "2026-12-28",
-   "hire_type": "무기계약직,정규직",
-   "recruit_type": "",
-   "region": "대전,전남·광주,부산,울산,경남",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "정보통신",
-    "통신",
-    "행정",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-14",
-   "uid": "c84ac9e0d4c2629f",
-   "cross_uid": "4e7523bf767d845d",
-   "d_day": 0,
-   "last_confirmed": "2026-12-28"
   },
   {
    "source": "gojobs",
@@ -1378,8 +1091,8 @@
    "first_seen": "2026-12-14",
    "uid": "d1ed4f50c16ab9a6",
    "cross_uid": "0c03fe54bccab793",
-   "d_day": 1,
-   "last_confirmed": "2026-12-28"
+   "d_day": 0,
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "gojobs",
@@ -1404,36 +1117,8 @@
    "first_seen": "2026-12-14",
    "uid": "8bed510a0ed9b512",
    "cross_uid": "e6f522f4bb172618",
-   "d_day": 1,
-   "last_confirmed": "2026-12-28"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "한국수목원정원관리원",
-   "title": "한국수목원정원관리원 2026년 제4차 신규직원 채용 공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=308024",
-   "start_date": "2026-12-11",
-   "end_date": "2026-12-28",
-   "hire_type": "무기계약직,정규직",
-   "recruit_type": "",
-   "region": "강원,세종,전북,전남·광주,경북",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "정보통신",
-    "통신",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-11",
-   "uid": "08cad3ff2f3242bb",
-   "cross_uid": "815a594dda621ca2",
    "d_day": 0,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "seoul_notice",
@@ -1458,11 +1143,13 @@
    "first_seen": "2026-12-07",
    "uid": "08a6f939bab01da4",
    "cross_uid": "e52051500880594a",
-   "d_day": 3,
-   "last_confirmed": "2026-12-28"
+   "d_day": 2,
+   "last_confirmed": "2026-12-29"
   }
  ],
- "failed_sources": [],
+ "failed_sources": [
+  "나라일터"
+ ],
  "tabs": [
   {
    "key": "it",
