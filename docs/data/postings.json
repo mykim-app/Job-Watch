@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29 08:55",
+ "updated_at": "2026-12-29 12:55",
  "postings": [
   {
    "source": "alio",
@@ -49,6 +49,56 @@
    "uid": "0875722912ca03f5",
    "cross_uid": "ebf5beddda183b9f",
    "d_day": 13,
+   "last_confirmed": "2026-12-29"
+  },
+  {
+   "source": "cleaneye",
+   "source_label": "클린아이",
+   "org": "통영시지속가능발전교육재단",
+   "title": "2027년 (재)통영시지속가능발전교육재단 정규직원(행정운영) 채용 공고",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=B000365&entSeq=000001",
+   "start_date": "2026-12-29",
+   "end_date": "2027-01-09",
+   "hire_type": "일반정규직",
+   "recruit_type": "신입",
+   "region": "경상남도",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "행정",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-29",
+   "uid": "98f7a0c0a292cbcf",
+   "cross_uid": "f3944eb4a831cd2b",
+   "d_day": 11,
+   "last_confirmed": "2026-12-29"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "재단법인충청북도역사문화연구원",
+   "title": "(공고 제2026-7호) 충청북도역사문화연구원 27년 정원외직원(연구직,사무직)채용공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403225",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-18",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-29",
+   "uid": "7a74f2b0fa666de5",
+   "cross_uid": "4ff27e89163d3a1a",
+   "d_day": 20,
    "last_confirmed": "2026-12-29"
   },
   {
@@ -201,7 +251,7 @@
    "uid": "48186a919c4241c0",
    "cross_uid": "046d2b0deed607af",
    "d_day": 6,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "cleaneye",
@@ -250,7 +300,7 @@
    "uid": "90345f6942914d8c",
    "cross_uid": "afa5859d94fc1bf0",
    "d_day": 2,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "incheon",
@@ -378,7 +428,7 @@
    "uid": "b31e70e4ff5b2712",
    "cross_uid": "546fa002fecbe875",
    "d_day": 2,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -660,7 +710,7 @@
    "uid": "b195d7f7e5380183",
    "cross_uid": "1ced148fbff61b5f",
    "d_day": 1,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "uman",
@@ -863,7 +913,7 @@
    "uid": "ba8c8fd2de0df8c4",
    "cross_uid": "62bf622aa79fcff4",
    "d_day": 8,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "procollege",
@@ -911,7 +961,7 @@
    "uid": "47da686a8be4903c",
    "cross_uid": "129295a7a88ba7fe",
    "d_day": 10,
-   "last_confirmed": "2026-12-28"
+   "last_confirmed": "2026-12-29"
   },
   {
    "source": "alio",
@@ -1147,9 +1197,7 @@
    "last_confirmed": "2026-12-29"
   }
  ],
- "failed_sources": [
-  "나라일터"
- ],
+ "failed_sources": [],
  "tabs": [
   {
    "key": "it",
