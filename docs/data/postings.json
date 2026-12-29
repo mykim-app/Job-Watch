@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29 12:55",
+ "updated_at": "2026-12-29 16:55",
  "postings": [
   {
    "source": "alio",
@@ -100,6 +100,31 @@
    "cross_uid": "4ff27e89163d3a1a",
    "d_day": 20,
    "last_confirmed": "2026-12-29"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "(재)한국장애인문화예술원",
+   "title": "한국장애인문화예술원 채용(계약시설, 대관운영, 공연기획, 전시기획, 일반행정)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403343",
+   "start_date": "2026-12-29",
+   "end_date": "2027-01-04",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-29",
+   "uid": "321d7cc5f0536d21",
+   "cross_uid": "002647fcb8b3cdb1",
+   "d_day": 6,
+   "last_confirmed": "2026-12-29",
+   "duplicate_of_other_source": true
   },
   {
    "source": "alio",
