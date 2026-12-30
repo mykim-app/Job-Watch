@@ -1,6 +1,58 @@
 {
- "updated_at": "2026-12-30 08:55",
+ "updated_at": "2026-12-30 12:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "재단법인 대한건설기계안전관리원",
+   "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308487",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-13",
+   "hire_type": "비정규직,청년인턴(체험형),청년인턴(채용형),정규직",
+   "recruit_type": "",
+   "region": "서울 외 15",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-30",
+   "uid": "5bc937eded0fbeeb",
+   "cross_uid": "74d30ab2790ce3dd",
+   "d_day": 14,
+   "last_confirmed": "2026-12-30"
+  },
+  {
+   "source": "cleaneye",
+   "source_label": "클린아이",
+   "org": "대구신용보증재단",
+   "title": "2027년 대구신용보증재단 일반직원(5급 신입직원) 채용공고",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=B000335&entSeq=000001",
+   "start_date": "2027-01-04",
+   "end_date": "2027-01-20",
+   "hire_type": "일반정규직",
+   "recruit_type": "신입",
+   "region": "대구광역시",
+   "ncs": "",
+   "matched": [
+    "일반직"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-30",
+   "uid": "598fb60586847af3",
+   "cross_uid": "b1f35ace76170a99",
+   "d_day": 21,
+   "last_confirmed": "2026-12-30"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
@@ -99,7 +151,7 @@
    "uid": "7a74f2b0fa666de5",
    "cross_uid": "4ff27e89163d3a1a",
    "d_day": 19,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "gojobs",
@@ -123,7 +175,7 @@
    "uid": "321d7cc5f0536d21",
    "cross_uid": "002647fcb8b3cdb1",
    "d_day": 5,
-   "last_confirmed": "2026-12-29",
+   "last_confirmed": "2026-12-30",
    "duplicate_of_other_source": true
   },
   {
@@ -204,7 +256,7 @@
    "uid": "f2cd2d43e96ba69a",
    "cross_uid": "7aeabb0b80077324",
    "d_day": 8,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "gojobs",
@@ -228,7 +280,7 @@
    "uid": "4058450ca18e04f5",
    "cross_uid": "6d3f57a520cbe151",
    "d_day": 8,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "gojobs",
@@ -252,7 +304,7 @@
    "uid": "763c17be4b91a72e",
    "cross_uid": "287230df446af816",
    "d_day": 8,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "gojobs",
@@ -276,7 +328,7 @@
    "uid": "48186a919c4241c0",
    "cross_uid": "046d2b0deed607af",
    "d_day": 5,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "cleaneye",
@@ -325,7 +377,7 @@
    "uid": "90345f6942914d8c",
    "cross_uid": "afa5859d94fc1bf0",
    "d_day": 1,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "incheon",
@@ -453,7 +505,7 @@
    "uid": "b31e70e4ff5b2712",
    "cross_uid": "546fa002fecbe875",
    "d_day": 1,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "alio",
@@ -530,7 +582,7 @@
    "uid": "8d61f3a891229fc0",
    "cross_uid": "9e7883022d73127e",
    "d_day": 7,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "cleaneye",
@@ -735,7 +787,7 @@
    "uid": "b195d7f7e5380183",
    "cross_uid": "1ced148fbff61b5f",
    "d_day": 0,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "uman",
@@ -784,7 +836,7 @@
    "uid": "064b66a120e1d33f",
    "cross_uid": "002647fcb8b3cdb1",
    "d_day": 5,
-   "last_confirmed": "2026-12-29",
+   "last_confirmed": "2026-12-30",
    "duplicate_of_other_source": true
   },
   {
@@ -912,7 +964,7 @@
    "uid": "ba8c8fd2de0df8c4",
    "cross_uid": "62bf622aa79fcff4",
    "d_day": 7,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "procollege",
@@ -960,7 +1012,7 @@
    "uid": "47da686a8be4903c",
    "cross_uid": "129295a7a88ba7fe",
    "d_day": 9,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "alio",
@@ -1034,7 +1086,7 @@
    "uid": "3069e9a341663a13",
    "cross_uid": "002647fcb8b3cdb1",
    "d_day": 5,
-   "last_confirmed": "2026-12-29"
+   "last_confirmed": "2026-12-30"
   },
   {
    "source": "alio",
@@ -1144,9 +1196,7 @@
    "last_confirmed": "2026-12-30"
   }
  ],
- "failed_sources": [
-  "나라일터"
- ],
+ "failed_sources": [],
  "tabs": [
   {
    "key": "it",
