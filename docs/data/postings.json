@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30 12:55",
+ "updated_at": "2026-12-30 16:55",
  "postings": [
   {
    "source": "alio",
@@ -32,6 +32,56 @@
   {
    "source": "cleaneye",
    "source_label": "클린아이",
+   "org": "울산광역시중구도시관리공단",
+   "title": "2026년 제5회 직원 공개채용 공고(일반직)",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2013000002&entSeq=000018",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-10",
+   "hire_type": "일반정규직",
+   "recruit_type": "신입+경력",
+   "region": "울산광역시",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "일반직",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-30",
+   "uid": "5afb5f196dfd6ea9",
+   "cross_uid": "9ed7e300476ccd9f",
+   "d_day": 11,
+   "last_confirmed": "2026-12-30"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "식품의약품안전처 식품의약품안전평가원",
+   "title": "2026년 식품의약품안전평가원 운영지원과 사무실무원(나급) 채용 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403436",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-06",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-30",
+   "uid": "19cd80c85db395e2",
+   "cross_uid": "57eb44ecf6c3f4c9",
+   "d_day": 7,
+   "last_confirmed": "2026-12-30"
+  },
+  {
+   "source": "cleaneye",
+   "source_label": "클린아이",
    "org": "대구신용보증재단",
    "title": "2027년 대구신용보증재단 일반직원(5급 신입직원) 채용공고",
    "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=B000335&entSeq=000001",
@@ -51,6 +101,30 @@
    "uid": "598fb60586847af3",
    "cross_uid": "b1f35ace76170a99",
    "d_day": 21,
+   "last_confirmed": "2026-12-30"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
+   "org": "국가과학기술연구회",
+   "title": "[국가과학기술연구회] 2026년도 정규직(행정전문화) 2-2차 채용(경력-감사)",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403447",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-14",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "행정"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-30",
+   "uid": "4c6f641bb1fe1378",
+   "cross_uid": "fae43af8e1465af4",
+   "d_day": 15,
    "last_confirmed": "2026-12-30"
   },
   {
