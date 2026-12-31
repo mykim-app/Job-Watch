@@ -1,6 +1,138 @@
 {
- "updated_at": "2026-12-31 12:55",
+ "updated_at": "2026-12-31 16:55",
  "postings": [
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국수자원공사",
+   "title": "[한국수자원공사] 2027년 상반기 전문직 제한경쟁 채용공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308577",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-14",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "경기,대전,충북,전북,전남·광주,대구",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "3fe1c688ad6c0e93",
+   "cross_uid": "a2efa6303a0b67dd",
+   "d_day": 14,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국수자원공사",
+   "title": "[한국수자원공사] 2027년 상반기 시설운영직 고졸 신입사원 공채",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308573",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-14",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "인천,경기,강원,대전,세종,충북,충남,전북,전남·광주,제주",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "f87e72e29c3a582e",
+   "cross_uid": "1adf7807ab297668",
+   "d_day": 14,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국수자원공사",
+   "title": "[한국수자원공사] 2027년 상반기 일반직 신입사원 공채",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308558",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-14",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "인천,경기,강원,대전,세종,충북,충남,전북,전남·광주,부산,대구,울산,경북,경남,제주",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "일반직",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "2c11e5410711ce12",
+   "cross_uid": "f65d6d2f048a21a0",
+   "d_day": 14,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국수자원공사",
+   "title": "[한국수자원공사] 2027년 상반기 사무운영직 고졸 신입사원 공채",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308575",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-14",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "대전,세종,충북,충남,전북,부산,대구,울산,경북,경남",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "70bf1bcd86f384c0",
+   "cross_uid": "112b25d0df9dc0ef",
+   "d_day": 14,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "한국기술교육대학교",
+   "title": "2026학년도 한국기술교육대학교 기술연구원 신규채용",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308556",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-14",
+   "hire_type": "정규직",
+   "recruit_type": "",
+   "region": "충남",
+   "ncs": "정보통신",
+   "matched": [
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "8e72c681f9056a2f",
+   "cross_uid": "be04a6cf3ef3d48c",
+   "d_day": 14,
+   "last_confirmed": "2026-12-31"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
@@ -55,13 +187,67 @@
    "last_confirmed": "2026-12-31"
   },
   {
+   "source": "cleaneye",
+   "source_label": "클린아이",
+   "org": "재단법인 새마을재단",
+   "title": "2026년도 제8회 새마을재단 직원(사무2급) 채용 재공고",
+   "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000419&entSeq=000010",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-13",
+   "hire_type": "일반정규직",
+   "recruit_type": "경력",
+   "region": "경상북도",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "6a375f4d18e216ee",
+   "cross_uid": "45aaee3c947962ff",
+   "d_day": 13,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "incheon",
+   "source_label": "인천일자리플랫폼",
+   "org": "재단법인 대한건설기계안전관리원",
+   "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
+   "url": "https://www.incheon.go.kr/jobs/main/recruit/public/view.do?rcrut_info_sn=155644",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-13",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "인천",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "500c9a1abc1aa7ab",
+   "cross_uid": "74d30ab2790ce3dd",
+   "d_day": 13,
+   "last_confirmed": "2026-12-31",
+   "duplicate_of_other_source": true
+  },
+  {
    "source": "incheon",
    "source_label": "인천일자리플랫폼",
    "org": "인천글로벌캠퍼스운영재단",
    "title": "2026년도 인천글로벌캠퍼스운영재단 제4차 직원채용",
    "url": "https://www.incheon.go.kr/jobs/main/recruit/public/view.do?rcrut_info_sn=156311",
-   "start_date": "",
-   "end_date": "2026-12-31",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-20",
    "hire_type": "",
    "recruit_type": "",
    "region": "인천",
@@ -74,9 +260,9 @@
     "admin"
    ],
    "first_seen": "2026-12-31",
-   "uid": "a0ffa5aefdefd707",
+   "uid": "e656b37fd8fc3579",
    "cross_uid": "d146da646646045e",
-   "d_day": 0,
+   "d_day": 20,
    "last_confirmed": "2026-12-31"
   },
   {
@@ -136,8 +322,32 @@
   {
    "source": "gojobs",
    "source_label": "나라일터",
+   "org": "경상국립대학교 글로컬대학사업단",
+   "title": "경상국립대학교 글로컬대학사업단 자체직원(연구원급,사무원급) 채용 공고",
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403617",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-07",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "20f4d131079e71bd",
+   "cross_uid": "c380c9334720c709",
+   "d_day": 7,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "gojobs",
+   "source_label": "나라일터",
    "org": "경북대학교 첨단정보통신융합산업기술원",
-   "title": "[제2026-5호]경북대학교 첨단정보통신융합산업기술원·스타트업지원센터 연구원/직원 공동 채용공고",
+   "title": "[제2026-5호]경북대학교 첨단정보통신융합산업기술원·스타트업지원센터 연구원 공동 채용공고",
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403563",
    "start_date": "2026-12-31",
    "end_date": "2027-01-13",
@@ -153,8 +363,8 @@
     "it"
    ],
    "first_seen": "2026-12-31",
-   "uid": "a79f077fa8e8ce9d",
-   "cross_uid": "c7e71775c75c64bd",
+   "uid": "a80732b0817b9852",
+   "cross_uid": "69f6ab30e9f8f0b1",
    "d_day": 13,
    "last_confirmed": "2026-12-31"
   },
@@ -201,8 +411,8 @@
     "경영·회계·사무"
    ],
    "tabs": [
-    "it",
-    "admin"
+    "admin",
+    "it"
    ],
    "first_seen": "2026-12-30",
    "uid": "5bc937eded0fbeeb",
