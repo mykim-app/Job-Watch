@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import importlib
+import time
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -16,7 +18,7 @@ import regions
 import retry
 import store
 import workday
-from collectors.base import FAILED_REQUESTS, Posting
+from collectors.base import FAILED_REQUESTS, Posting, normalize_key
 from filters import excluded_reason, is_public_org, match, match_open, tab_filters
 
 KST = timezone(timedelta(hours=9))
@@ -71,10 +73,27 @@ def main() -> int:
 
     print(f"[{now:%Y-%m-%d %H:%M} KST] 수집 시작")
 
+    existing = store.load()
     raw: list[Posting] = []
     enrichers = {}
     failed: list[str] = []
 
+    def collect(key, mod, conf, label) -> tuple[list, bool]:
+        """(수집한 공고, 온전히 읽었는지)"""
+        FAILED_REQUESTS.clear()
+        try:
+            got = mod.fetch(dict(conf, _hints=hints_for(key)), log)
+        except Exception as e:  # noqa: BLE001
+            log(f"{label}: 수집 중 오류로 건너뜀 — {type(e).__name__}: {e}")
+            return [], False
+        # 상세 한두 건은 다음 실행에서 다시 보므로 목록 실패만 센다
+        lost = [t for t in FAILED_REQUESTS if "상세" not in t]
+        if lost or (key in NEVER_EMPTY and not got):
+            log(f"{label}: 일부를 읽지 못함 — " + (", ".join(lost[:3]) or "목록이 비어 있음"))
+            return got, False
+        return got, True
+
+    again = []
     for key, module_name, label in COLLECTORS:
         conf = sources.get(key)
         if not (isinstance(conf, dict) and conf.get("enabled")):
@@ -85,20 +104,34 @@ def main() -> int:
             log(f"{label}: 수집기 파일을 못 읽어 건너뜀 — {type(e).__name__}: {e}")
             failed.append(label)
             continue
-        try:
-            FAILED_REQUESTS.clear()
-            got = mod.fetch(dict(conf, _hints=hints_for(key)), log)
-            raw += got
-            if hasattr(mod, "enrich"):
-                enrichers[key] = (mod, conf)
-            # 상세 한두 건은 다음 실행에서 다시 보므로 목록 실패만 센다
-            lost = [t for t in FAILED_REQUESTS if "상세" not in t]
-            if lost or (key in NEVER_EMPTY and not got):
-                log(f"{label}: 일부를 읽지 못함 — " + (", ".join(lost[:3]) or "목록이 비어 있음"))
+        if hasattr(mod, "enrich"):
+            enrichers[key] = (mod, conf)
+        got, whole = collect(key, mod, conf, label)
+        raw += got
+        if not whole:
+            again.append((key, mod, conf, label))
+
+    # 나라일터는 아침에 몇 분씩 500 오류를 낸다. 다른 곳을 다 돈 뒤 새 접속으로 한 번 더 해 본다.
+    if again:
+        wait = int(cfg.get("retry_wait", 60))
+        log(f"읽지 못한 곳을 {wait}초 뒤 다시 확인: " + ", ".join(x[3] for x in again))
+        time.sleep(wait)
+        have = {p.uid for p in raw}
+        for key, mod, conf, label in again:
+            got, whole = collect(key, mod, conf, label)
+            more = [p for p in got if p.uid not in have]
+            have |= {p.uid for p in more}
+            raw += more
+            log(f"{label}: 다시 확인해 {len(more)}건 추가" + ("" if whole else " (여전히 일부 실패)"))
+            if not whole:
                 failed.append(label)
-        except Exception as e:  # noqa: BLE001
-            log(f"{label}: 수집 중 오류로 건너뜀 — {type(e).__name__}: {e}")
-            failed.append(label)
+
+    # 설정이 빠지면 조용히 전부 탈락한다. 실제로 그런 일이 있어 눈에 띄게 알린다.
+    if not f.get("public_org_patterns"):
+        for p_key, p_label in (("seoul", "서울일자리포털"), ("saramin", "사람인"), ("worknet", "고용24")):
+            if any(p.source == p_key for p in raw):
+                log(f"⚠ config.yaml 의 filters 에 public_org_patterns 가 없어 {p_label} 공고가 모두 빠집니다")
+                failed.append(p_label)
 
     for board in sources.get("html_boards", []) or []:
         if not board.get("enabled"):
@@ -143,8 +176,16 @@ def main() -> int:
                 and not (p.start_date and p.start_date < cutoff)
                 and not (p.end_date and p.end_date < today)
                 and any(match(p, tf)[0] for tf in tab_f.values())]
+        # 검색 목록 뒤로 밀려 이번에 안 나온 저장 공고도 고용형태가 비어 있으면 채운다
+        now_uids = {p.uid for p in raw}
+        left = [(d, Posting(**{k: v for k, v in d.items() if k in Posting.__dataclass_fields__}))
+                for d in existing.get("postings", [])
+                if d.get("source") == key and not d.get("hire_type") and d["uid"] not in now_uids
+                and not (d.get("end_date") and d["end_date"] < today)]
         try:
-            mod.enrich(todo, conf, log)
+            mod.enrich(todo + [p for _, p in left], conf, log)
+            for d, p in left:
+                d["hire_type"], d["region"] = p.hire_type, p.region or d.get("region", "")
         except Exception as e:  # noqa: BLE001
             log(f"{key}: 상세 확인 실패 {type(e).__name__}: {e}")
 
@@ -188,6 +229,19 @@ def main() -> int:
         note(post.source, "통과", post)
         kept.append(post.to_dict())
 
+    # 서울일자리포털은 긴 제목을 "…" 로 잘라 준다. 같은 공고가 다른 수집처에 온전히 있으면 그쪽만 남긴다.
+    full = [(normalize_key(p["org"]), normalize_key(p["title"]))
+            for p in kept + existing.get("postings", []) if p["source"] != "seoul"]
+
+    def cut_copy(p: dict) -> bool:
+        if p["source"] != "seoul":
+            return False
+        org, head = normalize_key(p["org"]), normalize_key(re.sub(r"(\.{2,}|…)\s*$", "", p["title"]))
+        return len(head) >= 6 and any(t.startswith(head) and (org in o or o in org)
+                                      for o, t in full if o and org)
+
+    kept = [p for p in kept if not cut_copy(p)]
+
     for src in sorted(diagnose):
         st = stats.get(src)
         if not st:
@@ -218,12 +272,13 @@ def main() -> int:
         first = False
 
     # ── 중복 제거 & 저장
-    existing = store.load()
     keep_days = int(os.environ.get("KEEP_DAYS") or cfg.get("retention_days", 365))
 
     def recheck(p: dict) -> list:
         """저장된 공고가 지금 설정으로도 남을 탭. 꺼 둔 탭은 건드리지 않는다."""
         post = Posting(**{k: v for k, v in p.items() if k in Posting.__dataclass_fields__})
+        if cut_copy(p):
+            return []
         fresh = seen_now.get(p["uid"])          # 이번에 새로 알게 된 고용형태로도 본다
         return [t for t in sorted(store.tabs_of(p))
                 if t not in tab_f

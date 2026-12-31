@@ -12,6 +12,7 @@ GetJobInfo(OA-13341) 도 쓸 수 있게 필드 대응표를 같이 둔다.
 
 from __future__ import annotations
 
+import html
 import os
 
 import requests
@@ -165,8 +166,8 @@ def fetch(cfg: dict, log) -> list[Posting]:
             break
 
         for row in rows:
-            title = squeeze(row.get(f["title"]))
-            org = squeeze(row.get(f["org"]))
+            title = squeeze(html.unescape(str(row.get(f["title"]) or "")))
+            org = squeeze(html.unescape(str(row.get(f["org"]) or "")))
             if not title:
                 continue
             uniq = f"{org}|{title}|{squeeze(row.get(f['reg']))}"

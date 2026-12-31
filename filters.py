@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from collectors.base import Posting, squeeze
 
@@ -165,7 +166,7 @@ def match_open(post: Posting, f: dict, keywords: list) -> tuple[bool, list[str]]
 
 def is_public_org(post: Posting, f: dict) -> bool:
     """사람인·고용24·서울일자리포털처럼 민간이 섞여 오는 곳에만 쓴다."""
-    org = squeeze(post.org)
-    if not org:
+    org = squeeze(unicodedata.normalize("NFKC", post.org or ""))     # '（주）' → '(주)'
+    if not org or any(p in org for p in f.get("public_org_exclude") or []):
         return False
-    return any(p in org for p in f.get("public_org_patterns", []))
+    return any(p in org for p in f.get("public_org_patterns") or [])
