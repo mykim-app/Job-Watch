@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31 16:55",
+ "updated_at": "2026-12-31 22:45",
  "postings": [
   {
    "source": "alio",
@@ -187,6 +187,34 @@
    "last_confirmed": "2026-12-31"
   },
   {
+   "source": "procollege",
+   "source_label": "전문대학포털",
+   "org": "청강문화산업대학교",
+   "title": "[청강문화산업대학교] 2027년 직원 신규채용 공고",
+   "url": "https://www.procollege.kr/web/board/8321.do?mode=view&idx=89624&pageUnit=50",
+   "start_date": "2026-12-31",
+   "end_date": "",
+   "hire_type": "본문 없음 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "경기",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "f33f6050068da801",
+   "cross_uid": "9a423b73f6cf0d92",
+   "d_day": null,
+   "last_confirmed": "2026-12-31"
+  },
+  {
    "source": "cleaneye",
    "source_label": "클린아이",
    "org": "재단법인 새마을재단",
@@ -301,7 +329,7 @@
    "end_date": "2027-01-14",
    "hire_type": "무기계약직,정규직",
    "recruit_type": "",
-   "region": "서울 외 2",
+   "region": "서울,세종",
    "ncs": "정보통신, 경영·회계·사무",
    "matched": [
     "정보통신",
@@ -320,27 +348,55 @@
    "last_confirmed": "2026-12-31"
   },
   {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "경상국립대학교 글로컬대학사업단",
-   "title": "경상국립대학교 글로컬대학사업단 자체직원(연구원급,사무원급) 채용 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403617",
+   "source": "alio",
+   "source_label": "잡알리오",
+   "org": "서울대학교치과병원",
+   "title": "서울대학교치과병원 2027년 2차 상반기 정규직(일반직) 채용 공고",
+   "url": "https://job.alio.go.kr/recruitview.do?idx=308532",
    "start_date": "2026-12-31",
-   "end_date": "2027-01-07",
-   "hire_type": "",
+   "end_date": "2027-01-14",
+   "hire_type": "정규직",
    "recruit_type": "",
-   "region": "",
+   "region": "서울",
    "ncs": "",
    "matched": [
-    "사무"
+    "일반직"
    ],
    "tabs": [
     "admin"
    ],
    "first_seen": "2026-12-31",
-   "uid": "20f4d131079e71bd",
-   "cross_uid": "c380c9334720c709",
-   "d_day": 7,
+   "uid": "d0c27cde1052fc5f",
+   "cross_uid": "a55610cceae21fc7",
+   "d_day": 14,
+   "last_confirmed": "2026-12-31"
+  },
+  {
+   "source": "procollege",
+   "source_label": "전문대학포털",
+   "org": "문경대학교",
+   "title": "문경대학교 직원 채용 공고",
+   "url": "https://www.procollege.kr/web/board/8321.do?mode=view&idx=89621&pageUnit=50",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-10",
+   "hire_type": "직원",
+   "recruit_type": "",
+   "region": "경북",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2026-12-31",
+   "uid": "2d6aa68fa601152a",
+   "cross_uid": "1ae289383230dc8e",
+   "d_day": 10,
    "last_confirmed": "2026-12-31"
   },
   {
@@ -351,9 +407,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403563",
    "start_date": "2026-12-31",
    "end_date": "2027-01-13",
-   "hire_type": "",
+   "hire_type": "연구원 전직급",
    "recruit_type": "",
-   "region": "",
+   "region": "대구",
    "ncs": "",
    "matched": [
     "정보통신",
@@ -376,9 +432,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403521",
    "start_date": "2026-12-31",
    "end_date": "2027-01-04",
-   "hire_type": "",
+   "hire_type": "4급 대리 / 5급 주임 / 정규직 / 계약직",
    "recruit_type": "",
-   "region": "",
+   "region": "서울",
    "ncs": "",
    "matched": [
     "행정"
@@ -447,30 +503,6 @@
    "last_confirmed": "2026-12-31"
   },
   {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "식품의약품안전처 식품의약품안전평가원",
-   "title": "2026년 식품의약품안전평가원 운영지원과 사무실무원(나급) 채용 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403436",
-   "start_date": "2026-12-30",
-   "end_date": "2027-01-06",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-30",
-   "uid": "19cd80c85db395e2",
-   "cross_uid": "57eb44ecf6c3f4c9",
-   "d_day": 6,
-   "last_confirmed": "2026-12-31"
-  },
-  {
    "source": "cleaneye",
    "source_label": "클린아이",
    "org": "대구신용보증재단",
@@ -502,9 +534,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403447",
    "start_date": "2026-12-30",
    "end_date": "2027-01-14",
-   "hire_type": "",
+   "hire_type": "정규직(경력-책임) / 정규직(경력-선임) / 정규직(경력-원) / 정규직",
    "recruit_type": "",
-   "region": "",
+   "region": "세종",
    "ncs": "",
    "matched": [
     "행정"
@@ -597,38 +629,14 @@
   {
    "source": "gojobs",
    "source_label": "나라일터",
-   "org": "재단법인충청북도역사문화연구원",
-   "title": "(공고 제2026-7호) 충청북도역사문화연구원 27년 정원외직원(연구직,사무직)채용공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403225",
-   "start_date": "2026-12-28",
-   "end_date": "2027-01-18",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-29",
-   "uid": "7a74f2b0fa666de5",
-   "cross_uid": "4ff27e89163d3a1a",
-   "d_day": 18,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
    "org": "(재)한국장애인문화예술원",
    "title": "한국장애인문화예술원 채용(계약시설, 대관운영, 공연기획, 전시기획, 일반행정)",
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403343",
    "start_date": "2026-12-29",
    "end_date": "2027-01-04",
-   "hire_type": "",
+   "hire_type": "4급 대리 / 5급 주임 / 정규직 / 계약직",
    "recruit_type": "",
-   "region": "",
+   "region": "서울",
    "ncs": "",
    "matched": [
     "행정"
@@ -707,9 +715,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403165",
    "start_date": "2026-12-28",
    "end_date": "2027-01-07",
-   "hire_type": "",
+   "hire_type": "행정서기보 / 공업서기보(일반기계)",
    "recruit_type": "",
-   "region": "",
+   "region": "전북",
    "ncs": "",
    "matched": [
     "행정"
@@ -731,9 +739,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403103",
    "start_date": "2026-12-28",
    "end_date": "2027-01-07",
-   "hire_type": "",
+   "hire_type": "행정 8급",
    "recruit_type": "",
-   "region": "",
+   "region": "대전,전남·광주,부산,대구",
    "ncs": "",
    "matched": [
     "행정"
@@ -755,9 +763,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403101",
    "start_date": "2026-12-28",
    "end_date": "2027-01-07",
-   "hire_type": "",
+   "hire_type": "행정 6급",
    "recruit_type": "",
-   "region": "",
+   "region": "경기,세종,전남·광주,부산",
    "ncs": "",
    "matched": [
     "행정"
@@ -769,30 +777,6 @@
    "uid": "763c17be4b91a72e",
    "cross_uid": "287230df446af816",
    "d_day": 7,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "경상국립대학교",
-   "title": "경상국립대학교 5극3특공유대학사업단 자체직원(사무원급) 채용 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403221",
-   "start_date": "2026-12-28",
-   "end_date": "2027-01-04",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-28",
-   "uid": "48186a919c4241c0",
-   "cross_uid": "046d2b0deed607af",
-   "d_day": 4,
    "last_confirmed": "2026-12-31"
   },
   {
@@ -819,55 +803,6 @@
    "d_day": 6,
    "last_confirmed": "2026-12-30",
    "duplicate_of_other_source": true
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "진주교육대학교 산학협력단 디지털AI교육센터",
-   "title": "[재공고] 2026년 초등학교 방과후 프로그램 공급 사업(방학집중형) 전담인력(사무원) 모집 공고(재시행)",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=308835",
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-31",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-24",
-   "uid": "90345f6942914d8c",
-   "cross_uid": "afa5859d94fc1bf0",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "incheon",
-   "source_label": "인천일자리플랫폼",
-   "org": "인천광역시교육청 인천광역시서부교육지원청 원당중학교",
-   "title": "인천 원당중학교 학교운동부지도자(탁구) 채용 공고",
-   "url": "https://www.incheon.go.kr/jobs/main/recruit/public/view.do?rcrut_info_sn=152474",
-   "start_date": "",
-   "end_date": "2026-12-31",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "인천",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "tabs": [
-    "it"
-   ],
-   "first_seen": "2026-12-24",
-   "uid": "66288654f5fe1b59",
-   "cross_uid": "28bf82868694744b",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
   },
   {
    "source": "uman",
@@ -949,30 +884,6 @@
    "last_confirmed": "2026-12-31"
   },
   {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "강원특별자치도 강릉시",
-   "title": "2026년 강릉시 개방형직위 공개모집 공고(시립미술관장 및 서울사무소장)",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402947",
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-31",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "",
-   "ncs": "",
-   "matched": [
-    "사무"
-   ],
-   "tabs": [
-    "admin"
-   ],
-   "first_seen": "2026-12-24",
-   "uid": "b31e70e4ff5b2712",
-   "cross_uid": "546fa002fecbe875",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
-  },
-  {
    "source": "alio",
    "source_label": "잡알리오",
    "org": "한국원자력통제기술원",
@@ -1033,9 +944,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402807",
    "start_date": "2026-12-23",
    "end_date": "2027-01-06",
-   "hire_type": "",
+   "hire_type": "전문연구위원 / 정규직",
    "recruit_type": "",
-   "region": "",
+   "region": "충북",
    "ncs": "",
    "matched": [
     "행정"
@@ -1102,56 +1013,6 @@
    "last_confirmed": "2026-12-31"
   },
   {
-   "source": "seoul_notice",
-   "source_label": "서울시 채용공고",
-   "org": "인재기획과",
-   "title": "[서울특별시 인재개발원] 2027년 정보통신교육 보조강사 모집공고",
-   "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472746",
-   "start_date": "2026-12-22",
-   "end_date": "2027-01-05",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "tabs": [
-    "it"
-   ],
-   "first_seen": "2026-12-23",
-   "uid": "373f8113a05b70e6",
-   "cross_uid": "1229adac45d07325",
-   "d_day": 5,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "seoul_notice",
-   "source_label": "서울시 채용공고",
-   "org": "인재기획과",
-   "title": "[서울특별시 인재개발원] 2027년 정보통신교육 전문강사 모집공고",
-   "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472744",
-   "start_date": "2026-12-22",
-   "end_date": "2027-01-05",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "정보통신",
-   "matched": [
-    "정보통신",
-    "통신"
-   ],
-   "tabs": [
-    "it"
-   ],
-   "first_seen": "2026-12-23",
-   "uid": "14c565ea64de0912",
-   "cross_uid": "419e71f28e147aa2",
-   "d_day": 5,
-   "last_confirmed": "2026-12-31"
-  },
-  {
    "source": "uman",
    "source_label": "대학교직원신문",
    "org": "서강대학교",
@@ -1210,9 +1071,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402829",
    "start_date": "2026-12-23",
    "end_date": "2027-01-04",
-   "hire_type": "",
+   "hire_type": "4급 대리 / 5급 주임 / 정규직 / 계약직",
    "recruit_type": "",
-   "region": "",
+   "region": "서울",
    "ncs": "",
    "matched": [
     "행정"
@@ -1436,9 +1297,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402492",
    "start_date": "2026-12-18",
    "end_date": "2027-01-04",
-   "hire_type": "",
+   "hire_type": "4급 대리 / 5급 주임 / 정규직 / 계약직",
    "recruit_type": "",
-   "region": "",
+   "region": "서울",
    "ncs": "",
    "matched": [
     "행정"
@@ -1515,9 +1376,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402273",
    "start_date": "2026-12-16",
    "end_date": "2026-12-31",
-   "hire_type": "",
+   "hire_type": "6급 / 정규직",
    "recruit_type": "",
-   "region": "",
+   "region": "충북",
    "ncs": "",
    "matched": [
     "전산",
