@@ -10,7 +10,8 @@
 정보제공처가 나라일터·잡알리오인 공고가 많아 다른 수집처와 겹친다.
 겹치는 건 교차 중복 제거로 한쪽만 남는다.
 
-목록에 시작일이 없어 등록일은 비워 둔다(마감일만 쓴다).
+목록의 날짜 칸에는 마감일만 있는 공고와 시작일·마감일이 함께 있는 공고가 섞여 있다.
+반드시 이름표를 보고 읽는다. 앞의 날짜를 그냥 읽으면 시작일이 마감일로 들어간다.
 """
 
 from __future__ import annotations
@@ -38,7 +39,6 @@ HEADERS = {
 
 CACHE_FILE = Path(".cache/incheon_detail.json")
 _SN = re.compile(r"rcrut_info_sn=(\d+)")
-_YMD = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 
 DEFAULT_IT_WORDS = [
     "전산", "전자계산", "정보화", "정보통신", "정보시스템", "정보보안", "정보보호",
@@ -54,6 +54,17 @@ DEFAULT_IT_STOP = ["전산접수", "전산등록", "인터넷 접수", "온라�
 # 본문이 끝나고 페이지 하단 링크가 시작되는 지점.
 # 여기를 안 자르면 '채용정보시스템', '개인정보처리방침' 같은 링크에 전부 걸린다.
 BODY_END = ["제 1유형", "이 페이지에서 제공하는", "자료관리담당자", "저작권보호정책"]
+
+
+def _dates(tr) -> tuple[str, str]:
+    """목록 한 줄에서 (시작일, 마감일). 이름표가 없으면 빈 문자열."""
+    text = tr.get_text(" ", strip=True)
+
+    def pick(name: str) -> str:
+        m = re.search(name + r"\s*(\d{4})[-.](\d{2})[-.](\d{2})", text)
+        return "-".join(m.groups()) if m else ""
+
+    return pick("시작일"), pick("마감일")
 
 
 def _clean(text) -> str:
@@ -183,15 +194,14 @@ def fetch(cfg: dict, log) -> list[Posting]:
                 continue
 
             tr = a.find_parent("tr")
-            org, end = "", ""
+            org, start, end = "", "", ""
             if tr:
                 o = tr.select_one(".pubPolicies_org")
                 org = _clean(o.get_text()) if o else ""
-                d = _YMD.search(tr.get_text(" ", strip=True))
-                if d:
-                    end = f"{d.group(1)}-{d.group(2)}-{d.group(3)}"
+                start, end = _dates(tr)
 
-            rows.append({"sn": sn, "title": title, "org": org or "인천광역시", "end": end})
+            rows.append({"sn": sn, "title": title, "org": org or "인천광역시",
+                         "start": start, "end": end})
             added += 1
 
         if added == 0:
@@ -233,7 +243,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
                 org=r["org"],
                 title=r["title"],
                 url=f"{VIEW_URL}?rcrut_info_sn={r['sn']}",
-                start_date="",              # 목록·상세에 시작일이 없다
+                start_date=r["start"],
                 end_date=r["end"],
                 region="인천",
                 ncs=", ".join(labels),
