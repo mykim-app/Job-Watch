@@ -1,6 +1,808 @@
 {
- "updated_at": "2026-12-31 22:45",
+ "updated_at": "2027-01-01 00:25",
  "postings": [
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "한동대학교",
+   "title": "한동대학교 정규직원 채용공고 (~12. 28.(월) 18:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18724",
+   "start_date": "2026-12-24",
+   "end_date": "2027-12-28",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "1595fd3f6d0a2fe8",
+   "cross_uid": "3c6fef08a27386ff",
+   "d_day": 361,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "한남대학교",
+   "title": "한남대학교 정규직원 신입 채용 공고(~12.28.(월) 오전 11시)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18701",
+   "start_date": "2026-12-18",
+   "end_date": "2027-12-28",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "70d2cc6b0ccc7e66",
+   "cross_uid": "ccea1a43dd508e94",
+   "d_day": 361,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "한국농수산대학교",
+   "title": "한국농수산대학교 전산주사보 채용공고(~12. 17.(목))",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18656",
+   "start_date": "2026-12-07",
+   "end_date": "2027-12-17",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "17acf3e0f38081a1",
+   "cross_uid": "535e253d21d0e5cf",
+   "d_day": 350,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "학교법인 서울과학종합대학교",
+   "title": "학교법인 서울과학종합대학교 법인사무국장 채용(~12/28까지)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18706",
+   "start_date": "2026-12-21",
+   "end_date": "2027-12-28",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "6017dfb9dca077e5",
+   "cross_uid": "01bf941e9b197e05",
+   "d_day": 361,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "충북대학교",
+   "title": "충북대학교 국가공무원 경력(전산9급) 공고 (~12. 16.(수) 18:00",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18657",
+   "start_date": "2026-12-07",
+   "end_date": "2027-12-16",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신"
+   ],
+   "tabs": [
+    "it"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "bf9f8edb4c94cfdf",
+   "cross_uid": "f63d192b19d75e7d",
+   "d_day": 349,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "조선대학교",
+   "title": "조선대학교 정규직원 공개채용 공고(~12. 11.(금) 10:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18639",
+   "start_date": "2026-12-04",
+   "end_date": "2027-12-11",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "541abbb7de1e3871",
+   "cross_uid": "e69e96d1130745ff",
+   "d_day": 344,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "전주비전대학교",
+   "title": "전주비전대학교 정규직원 채용공고 (~12. 27.(일) 18:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18685",
+   "start_date": "2026-12-14",
+   "end_date": "2027-12-27",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "349f205faf62fb79",
+   "cross_uid": "c4902f44a5a1a7fd",
+   "d_day": 360,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "연성대학교",
+   "title": "연성대학교 직원 채용 공고(~12. 11(금))",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18640",
+   "start_date": "2026-12-04",
+   "end_date": "2027-12-11",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "e3651e937e155e2c",
+   "cross_uid": "48fbfe443e2c6281",
+   "d_day": 344,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "아주대학교",
+   "title": "아주대학교 직원 채용 공고(~12. 21.(월) 15:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18684",
+   "start_date": "2026-12-14",
+   "end_date": "2027-12-21",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "8830266f14bf9b27",
+   "cross_uid": "ee3175d2139a60ba",
+   "d_day": 354,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "숭의여자대학교",
+   "title": "숭의여자대학교 직원 채용 공고(~12. 10.(목) 11:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18642",
+   "start_date": "2026-12-04",
+   "end_date": "2027-12-10",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "590e51a2c95605a8",
+   "cross_uid": "12e89508c99ef133",
+   "d_day": 343,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "세명대학교",
+   "title": "세명대학 직원 채용 공고 [~ 12. 14(월) 15:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18668",
+   "start_date": "2026-12-10",
+   "end_date": "2027-12-14",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "c0ab867988fca84a",
+   "cross_uid": "e458589130d4535f",
+   "d_day": 347,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "서일대학교",
+   "title": "서일대학교 직원 채용 공고 ( ~12. 30.(수) 15:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18715",
+   "start_date": "2026-12-23",
+   "end_date": "2027-12-30",
+   "hire_type": "본문이 그림 — 직무 확인 필요",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "b4de3b14f509e66b",
+   "cross_uid": "be14954f67d7051d",
+   "d_day": 363,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "서울과학기술대학교",
+   "title": "서울과학기술대학교 연봉제직원(행정원) 채용공고(~12. 18.(금) 11:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18655",
+   "start_date": "2026-12-07",
+   "end_date": "2027-12-18",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "행정",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "346ba1a16c404e89",
+   "cross_uid": "3bb71e9f78491484",
+   "d_day": 351,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "사단법인소비자공익네트워크(ConsumerNetworkforPublicInt",
+   "title": "[경리 및 총무 사무원 채용]",
+   "url": "",
+   "start_date": "2026-12-29",
+   "end_date": "2027-02-28",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "관계없음",
+   "region": "서울 마포구",
+   "ncs": "경리 사무원(일반사업체)(027206)",
+   "matched": [
+    "사무",
+    "총무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "d55211fc16451048",
+   "cross_uid": "0726c7f87e6aa47c",
+   "d_day": 58,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "사단법인규방다례보존회",
+   "title": "인천무형유산 규방다례 보존을 위한 행정 지원자를 ...",
+   "url": "",
+   "start_date": "2026-12-10",
+   "end_date": "2027-02-09",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "관계없음",
+   "region": "인천 미추홀구",
+   "ncs": "협회·회원단체 사무원(026505)",
+   "matched": [
+    "행정",
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "feb964ad58ac9a2b",
+   "cross_uid": "993674754920594d",
+   "d_day": 39,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "사단법인 한국안전교육기술원",
+   "title": "안전보건교육 교육운영 담당자 채용",
+   "url": "",
+   "start_date": "2026-12-02",
+   "end_date": "2027-01-31",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "관계없음",
+   "region": "서울 영등포구",
+   "ncs": "교육 및 훈련 사무원(026400)",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "6d8c1224e81eb4f4",
+   "cross_uid": "bb6824c0a5e07be7",
+   "d_day": 30,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "사단법인 필로스하모니",
+   "title": "(사단법인)필로스하모니 총무 및 일반사무원 / 공...",
+   "url": "",
+   "start_date": "2026-12-17",
+   "end_date": "2027-02-16",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "경력",
+   "region": "경기 성남시 수정구",
+   "ncs": "총무 및 일반 사무원(026501)",
+   "matched": [
+    "사무",
+    "총무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "a35a3184e36091d6",
+   "cross_uid": "f8307d1093fd40f7",
+   "d_day": 46,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "문경대학교",
+   "title": "문경대학교 경력직원 채용 재공고(~12. 20(일)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18673",
+   "start_date": "2026-12-12",
+   "end_date": "2027-12-20",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "3ba50659bc4d9a14",
+   "cross_uid": "b63ea0aeb33c8dfa",
+   "d_day": 353,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "목원대학교",
+   "title": "목원대학교 신규직원 채용 공고(~12. 30.(수). 11:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18698",
+   "start_date": "2026-12-18",
+   "end_date": "2027-12-30",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "2fc1fef46713619e",
+   "cross_uid": "80feeaab8823dc21",
+   "d_day": 363,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "마산대학교",
+   "title": "마산대학교 (학과행정)직원 채용 공고(~ 12. 29(화) 17:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18713",
+   "start_date": "2026-12-23",
+   "end_date": "2027-12-29",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "행정",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "e79cb2fea919e27d",
+   "cross_uid": "aaf05c56fe30a14e",
+   "d_day": 362,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "동서대학교",
+   "title": "동서대학교 일반직 직원 채용 공고(~12. 09..(수) 17:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18641",
+   "start_date": "2026-12-04",
+   "end_date": "2027-12-09",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무, 정보통신",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "일반직",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "48b2640467d34492",
+   "cross_uid": "fdb4720e5449abad",
+   "d_day": 342,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "동명대학교",
+   "title": "동명대학교 신규직원(정규직) 채용 공고(~12.23.(수) 15:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18677",
+   "start_date": "2026-12-12",
+   "end_date": "2027-12-23",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "55edb2d8a2c0aa5d",
+   "cross_uid": "3e4129cc1a63ae94",
+   "d_day": 356,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "단국대학교",
+   "title": "단국대학교 신규직원(정규직) 채용 공고(~12. 08.(화) 17시까지)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18646",
+   "start_date": "2026-12-06",
+   "end_date": "2027-12-08",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "b4051d45ccc48115",
+   "cross_uid": "9970f09c33e17f60",
+   "d_day": 341,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "국민대학교",
+   "title": "국민대학교 신입직원 채용 ​(~12. 15.(화) 16:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18643",
+   "start_date": "2026-12-06",
+   "end_date": "2027-12-15",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "정보통신",
+    "통신",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "066b1af5f3660459",
+   "cross_uid": "2fa6a9691657ea59",
+   "d_day": 348,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "광운대학교",
+   "title": "광운대학교 정규직원 채용 공고 (~12. 24.(목) 14시까지)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18707",
+   "start_date": "2026-12-21",
+   "end_date": "2027-12-24",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "9139f2c6d754f3f2",
+   "cross_uid": "0c8a4a9876f85251",
+   "d_day": 357,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "고려대학교 지속가능경영팀",
+   "title": "고려대학교 지속가능원 (일반운영직I 모집(~12/13(일) 23:59 까지)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18637",
+   "start_date": "2026-12-03",
+   "end_date": "2027-12-13",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "경영·회계·사무",
+   "matched": [
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "f26f727ac3986f39",
+   "cross_uid": "32b49207926ddd24",
+   "d_day": 346,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "uman",
+   "source_label": "대학교직원신문",
+   "org": "고려대학교",
+   "title": "고려대학교 사무직원(정규직) 채용 공고(행정(전산))(~12, 24,(목) 14:00)",
+   "url": "https://www.uman.kr/board/index.html?id=talk4&no=18704",
+   "start_date": "2026-12-21",
+   "end_date": "2027-12-24",
+   "hire_type": "",
+   "recruit_type": "",
+   "region": "",
+   "ncs": "정보통신, 경영·회계·사무",
+   "matched": [
+    "전산",
+    "정보통신",
+    "통신",
+    "행정",
+    "사무",
+    "경영·회계·사무"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "77f1c4ba15054ea9",
+   "cross_uid": "44bccfeea7df046b",
+   "d_day": 357,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "(사)축산기업중앙회",
+   "title": "위생교육 지원 및 총무 일반행정 정규직원 초빙",
+   "url": "",
+   "start_date": "2026-12-23",
+   "end_date": "2027-01-06",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "관계없음",
+   "region": "서울 성동구",
+   "ncs": "교육 및 훈련 사무원(026400)",
+   "matched": [
+    "행정",
+    "사무",
+    "총무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "4687914282509745",
+   "cross_uid": "b930e0da81341f00",
+   "d_day": 5,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "(사)보성유통사업단",
+   "title": "매장관리 및 재고관리, 전산 행정 업무 외",
+   "url": "",
+   "start_date": "2026-12-18",
+   "end_date": "2027-02-17",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "경력",
+   "region": "서울 강남구",
+   "ncs": "소규모 상점 경영 및 일선 관리 종사원(매장매니저·매장슈퍼바이저 등)(615100)",
+   "matched": [
+    "전산",
+    "행정"
+   ],
+   "tabs": [
+    "it",
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "21619e8d04eabedd",
+   "cross_uid": "63b7229451d7a1a7",
+   "d_day": 47,
+   "last_confirmed": "2027-01-01"
+  },
+  {
+   "source": "seoul",
+   "source_label": "서울일자리포털",
+   "org": "(사) 한국농아인협회 경기도협회 의왕시지회",
+   "title": "경기도농아인협회 의왕시지회 사무원 채용공고",
+   "url": "",
+   "start_date": "2026-12-29",
+   "end_date": "2027-01-10",
+   "hire_type": "기간의 정함이 없는 근로계약",
+   "recruit_type": "관계없음",
+   "region": "경기 의왕시",
+   "ncs": "사회복지프로그램 운영자(231103)",
+   "matched": [
+    "사무"
+   ],
+   "tabs": [
+    "admin"
+   ],
+   "first_seen": "2027-01-01",
+   "uid": "a2bffa806c5026d6",
+   "cross_uid": "7dff90ea8ce48e4d",
+   "d_day": 9,
+   "last_confirmed": "2027-01-01"
+  },
   {
    "source": "alio",
    "source_label": "잡알리오",
@@ -26,8 +828,8 @@
    "first_seen": "2026-12-31",
    "uid": "3fe1c688ad6c0e93",
    "cross_uid": "a2efa6303a0b67dd",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -51,8 +853,8 @@
    "first_seen": "2026-12-31",
    "uid": "f87e72e29c3a582e",
    "cross_uid": "1adf7807ab297668",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -80,8 +882,8 @@
    "first_seen": "2026-12-31",
    "uid": "2c11e5410711ce12",
    "cross_uid": "f65d6d2f048a21a0",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -105,8 +907,8 @@
    "first_seen": "2026-12-31",
    "uid": "70bf1bcd86f384c0",
    "cross_uid": "112b25d0df9dc0ef",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -130,8 +932,8 @@
    "first_seen": "2026-12-31",
    "uid": "8e72c681f9056a2f",
    "cross_uid": "be04a6cf3ef3d48c",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -158,8 +960,8 @@
    "first_seen": "2026-12-31",
    "uid": "5e7ec800d9464635",
    "cross_uid": "dc17c13dbd0cf4c3",
-   "d_day": 15,
-   "last_confirmed": "2026-12-31"
+   "d_day": 14,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -183,8 +985,8 @@
    "first_seen": "2026-12-31",
    "uid": "9695ff0639a7e9d4",
    "cross_uid": "c9e27b8e3857d2a2",
-   "d_day": 15,
-   "last_confirmed": "2026-12-31"
+   "d_day": 14,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "procollege",
@@ -212,7 +1014,7 @@
    "uid": "f33f6050068da801",
    "cross_uid": "9a423b73f6cf0d92",
    "d_day": null,
-   "last_confirmed": "2026-12-31"
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -236,8 +1038,8 @@
    "first_seen": "2026-12-31",
    "uid": "6a375f4d18e216ee",
    "cross_uid": "45aaee3c947962ff",
-   "d_day": 13,
-   "last_confirmed": "2026-12-31"
+   "d_day": 12,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "incheon",
@@ -264,8 +1066,8 @@
    "first_seen": "2026-12-31",
    "uid": "500c9a1abc1aa7ab",
    "cross_uid": "74d30ab2790ce3dd",
-   "d_day": 13,
-   "last_confirmed": "2026-12-31",
+   "d_day": 12,
+   "last_confirmed": "2027-01-01",
    "duplicate_of_other_source": true
   },
   {
@@ -290,8 +1092,8 @@
    "first_seen": "2026-12-31",
    "uid": "e656b37fd8fc3579",
    "cross_uid": "d146da646646045e",
-   "d_day": 20,
-   "last_confirmed": "2026-12-31"
+   "d_day": 19,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -316,8 +1118,8 @@
    "first_seen": "2026-12-31",
    "uid": "816ac485b139bac5",
    "cross_uid": "e54534c103603a26",
-   "d_day": 11,
-   "last_confirmed": "2026-12-31"
+   "d_day": 10,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -344,8 +1146,8 @@
    "first_seen": "2026-12-31",
    "uid": "c8d2d4bb460027c5",
    "cross_uid": "b9887a16083966de",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -368,8 +1170,8 @@
    "first_seen": "2026-12-31",
    "uid": "d0c27cde1052fc5f",
    "cross_uid": "a55610cceae21fc7",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "procollege",
@@ -396,8 +1198,8 @@
    "first_seen": "2026-12-31",
    "uid": "2d6aa68fa601152a",
    "cross_uid": "1ae289383230dc8e",
-   "d_day": 10,
-   "last_confirmed": "2026-12-31"
+   "d_day": 9,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -421,8 +1223,8 @@
    "first_seen": "2026-12-31",
    "uid": "a80732b0817b9852",
    "cross_uid": "69f6ab30e9f8f0b1",
-   "d_day": 13,
-   "last_confirmed": "2026-12-31"
+   "d_day": 12,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -445,8 +1247,8 @@
    "first_seen": "2026-12-31",
    "uid": "b43c248423f16aff",
    "cross_uid": "8658c42b7c17e9bf",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31"
+   "d_day": 3,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -473,8 +1275,8 @@
    "first_seen": "2026-12-30",
    "uid": "5bc937eded0fbeeb",
    "cross_uid": "74d30ab2790ce3dd",
-   "d_day": 13,
-   "last_confirmed": "2026-12-31"
+   "d_day": 12,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -499,8 +1301,8 @@
    "first_seen": "2026-12-30",
    "uid": "5afb5f196dfd6ea9",
    "cross_uid": "9ed7e300476ccd9f",
-   "d_day": 10,
-   "last_confirmed": "2026-12-31"
+   "d_day": 9,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -523,8 +1325,8 @@
    "first_seen": "2026-12-30",
    "uid": "598fb60586847af3",
    "cross_uid": "b1f35ace76170a99",
-   "d_day": 20,
-   "last_confirmed": "2026-12-31"
+   "d_day": 19,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -547,8 +1349,8 @@
    "first_seen": "2026-12-30",
    "uid": "4c6f641bb1fe1378",
    "cross_uid": "fae43af8e1465af4",
-   "d_day": 14,
-   "last_confirmed": "2026-12-31"
+   "d_day": 13,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -572,8 +1374,8 @@
    "first_seen": "2026-12-29",
    "uid": "8c530f856a5dcc82",
    "cross_uid": "ce637b10dac52197",
-   "d_day": 11,
-   "last_confirmed": "2026-12-31"
+   "d_day": 10,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -597,8 +1399,8 @@
    "first_seen": "2026-12-29",
    "uid": "0875722912ca03f5",
    "cross_uid": "ebf5beddda183b9f",
-   "d_day": 11,
-   "last_confirmed": "2026-12-31"
+   "d_day": 10,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -623,8 +1425,8 @@
    "first_seen": "2026-12-29",
    "uid": "98f7a0c0a292cbcf",
    "cross_uid": "f3944eb4a831cd2b",
-   "d_day": 9,
-   "last_confirmed": "2026-12-31"
+   "d_day": 8,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -647,8 +1449,8 @@
    "first_seen": "2026-12-29",
    "uid": "321d7cc5f0536d21",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31",
+   "d_day": 3,
+   "last_confirmed": "2027-01-01",
    "duplicate_of_other_source": true
   },
   {
@@ -678,8 +1480,8 @@
    "first_seen": "2026-12-28",
    "uid": "9f77d217a27c0d55",
    "cross_uid": "fdefa0a6400ace6f",
-   "d_day": 11,
-   "last_confirmed": "2026-12-31"
+   "d_day": 10,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -704,8 +1506,8 @@
    "first_seen": "2026-12-28",
    "uid": "af5dd7065d459ea1",
    "cross_uid": "c80dd2631c833a26",
-   "d_day": 11,
-   "last_confirmed": "2026-12-31"
+   "d_day": 10,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -728,8 +1530,8 @@
    "first_seen": "2026-12-28",
    "uid": "f2cd2d43e96ba69a",
    "cross_uid": "7aeabb0b80077324",
-   "d_day": 7,
-   "last_confirmed": "2026-12-31"
+   "d_day": 6,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -752,8 +1554,8 @@
    "first_seen": "2026-12-28",
    "uid": "4058450ca18e04f5",
    "cross_uid": "6d3f57a520cbe151",
-   "d_day": 7,
-   "last_confirmed": "2026-12-31"
+   "d_day": 6,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -776,8 +1578,8 @@
    "first_seen": "2026-12-28",
    "uid": "763c17be4b91a72e",
    "cross_uid": "287230df446af816",
-   "d_day": 7,
-   "last_confirmed": "2026-12-31"
+   "d_day": 6,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -800,7 +1602,7 @@
    "first_seen": "2026-12-24",
    "uid": "a018d4058389ec5e",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 6,
+   "d_day": 5,
    "last_confirmed": "2026-12-30",
    "duplicate_of_other_source": true
   },
@@ -826,8 +1628,8 @@
    "first_seen": "2026-12-24",
    "uid": "81ec3fed917e35bd",
    "cross_uid": "4e4b3ae0fb5fc9b7",
-   "d_day": 5,
-   "last_confirmed": "2026-12-31"
+   "d_day": 4,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "uman",
@@ -851,8 +1653,8 @@
    "first_seen": "2026-12-24",
    "uid": "24f70cd54b0a64ea",
    "cross_uid": "e3581561ece9cb39",
-   "d_day": 2,
-   "last_confirmed": "2026-12-31"
+   "d_day": 1,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "uman",
@@ -880,8 +1682,8 @@
    "first_seen": "2026-12-24",
    "uid": "c59d759b08705444",
    "cross_uid": "de3e091f8d0b79de",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31"
+   "d_day": 3,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -905,8 +1707,8 @@
    "first_seen": "2026-12-23",
    "uid": "c389715a25f4dc1c",
    "cross_uid": "ecc0ba2fe19d13dd",
-   "d_day": 6,
-   "last_confirmed": "2026-12-31"
+   "d_day": 5,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -933,8 +1735,8 @@
    "first_seen": "2026-12-23",
    "uid": "53467bf58eeef2d5",
    "cross_uid": "44107cc609c5c712",
-   "d_day": 6,
-   "last_confirmed": "2026-12-31"
+   "d_day": 5,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -957,8 +1759,8 @@
    "first_seen": "2026-12-23",
    "uid": "8d61f3a891229fc0",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 6,
-   "last_confirmed": "2026-12-31"
+   "d_day": 5,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -983,8 +1785,8 @@
    "first_seen": "2026-12-23",
    "uid": "7bfbb5420fbaf26c",
    "cross_uid": "f59782b1cdc9dc0d",
-   "d_day": 8,
-   "last_confirmed": "2026-12-31"
+   "d_day": 7,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -1009,8 +1811,8 @@
    "first_seen": "2026-12-23",
    "uid": "621b2345dc3d3dc5",
    "cross_uid": "c21988213b45c4d0",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31"
+   "d_day": 3,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "uman",
@@ -1019,7 +1821,7 @@
    "title": "서강대학교 정규직 신입직원 채용 공고( ~12. 31(목) 17:00)",
    "url": "https://www.uman.kr/board/index.html?id=talk4&no=18716",
    "start_date": "2026-12-23",
-   "end_date": "2026-12-31",
+   "end_date": "2027-12-31",
    "hire_type": "",
    "recruit_type": "",
    "region": "",
@@ -1034,8 +1836,8 @@
    "first_seen": "2026-12-23",
    "uid": "6511c5b8c9b57dac",
    "cross_uid": "7aa7dfa2a1d37179",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
+   "d_day": 364,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "cleaneye",
@@ -1060,8 +1862,8 @@
    "first_seen": "2026-12-23",
    "uid": "84a6dcadc9b3284d",
    "cross_uid": "ce3da1bf375c46c7",
-   "d_day": 6,
-   "last_confirmed": "2026-12-31"
+   "d_day": 5,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -1084,8 +1886,8 @@
    "first_seen": "2026-12-23",
    "uid": "064b66a120e1d33f",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31",
+   "d_day": 3,
+   "last_confirmed": "2027-01-01",
    "duplicate_of_other_source": true
   },
   {
@@ -1111,8 +1913,8 @@
    "first_seen": "2026-12-22",
    "uid": "6efadf44f27f2f74",
    "cross_uid": "150a857917809bf0",
-   "d_day": 7,
-   "last_confirmed": "2026-12-31"
+   "d_day": 6,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -1136,8 +1938,8 @@
    "first_seen": "2026-12-22",
    "uid": "016cb1eb7dedba64",
    "cross_uid": "49c8d2e8999e7efd",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31"
+   "d_day": 3,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "alio",
@@ -1164,8 +1966,8 @@
    "first_seen": "2026-12-22",
    "uid": "224ef60214c95a2a",
    "cross_uid": "a765a213153ab1d4",
-   "d_day": 5,
-   "last_confirmed": "2026-12-31"
+   "d_day": 4,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -1175,9 +1977,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402265",
    "start_date": "2026-12-16",
    "end_date": "2027-01-06",
-   "hire_type": "",
+   "hire_type": "시설관리 9급 / 임기제 / 일반직",
    "recruit_type": "",
-   "region": "",
+   "region": "부산",
    "ncs": "",
    "matched": [
     "사무"
@@ -1188,7 +1990,7 @@
    "first_seen": "2026-12-22",
    "uid": "ba8c8fd2de0df8c4",
    "cross_uid": "62bf622aa79fcff4",
-   "d_day": 6,
+   "d_day": 5,
    "last_confirmed": "2026-12-30"
   },
   {
@@ -1223,9 +2025,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402373",
    "start_date": "2026-12-18",
    "end_date": "2027-01-08",
-   "hire_type": "",
+   "hire_type": "사무운영9급",
    "recruit_type": "",
-   "region": "",
+   "region": "부산",
    "ncs": "",
    "matched": [
     "사무"
@@ -1236,7 +2038,7 @@
    "first_seen": "2026-12-22",
    "uid": "47da686a8be4903c",
    "cross_uid": "129295a7a88ba7fe",
-   "d_day": 8,
+   "d_day": 7,
    "last_confirmed": "2026-12-31"
   },
   {
@@ -1262,8 +2064,8 @@
    "first_seen": "2026-12-22",
    "uid": "53e1d50548ae1e51",
    "cross_uid": "619f7f7e1f05ddb7",
-   "d_day": 5,
-   "last_confirmed": "2026-12-31"
+   "d_day": 4,
+   "last_confirmed": "2027-01-01"
   },
   {
    "source": "gojobs",
@@ -1273,9 +2075,9 @@
    "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402012",
    "start_date": "2026-12-14",
    "end_date": "2027-01-05",
-   "hire_type": "",
+   "hire_type": "교육행정 9급",
    "recruit_type": "",
-   "region": "",
+   "region": "경남",
    "ncs": "",
    "matched": [
     "사무"
@@ -1286,7 +2088,7 @@
    "first_seen": "2026-12-22",
    "uid": "834c6331099cb889",
    "cross_uid": "c0d0deb78ca7df50",
-   "d_day": 5,
+   "d_day": 4,
    "last_confirmed": "2026-12-24"
   },
   {
@@ -1310,115 +2112,8 @@
    "first_seen": "2026-12-22",
    "uid": "3069e9a341663a13",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 4,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "국가생명윤리정책원",
-   "title": "제2026-5차 직원 채용 공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=308156",
-   "start_date": "2026-12-17",
-   "end_date": "2026-12-31",
-   "hire_type": "비정규직,정규직",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "정보통신, 경영·회계·사무",
-   "matched": [
-    "정보통신",
-    "통신",
-    "사무",
-    "경영·회계·사무"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-17",
-   "uid": "3ce3f0ed4d526144",
-   "cross_uid": "6704bb4a5435565b",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "alio",
-   "source_label": "잡알리오",
-   "org": "한국식품안전관리인증원",
-   "title": "2026년 IT/전산분야 신규직원 채용 공고",
-   "url": "https://job.alio.go.kr/recruitview.do?idx=308125",
-   "start_date": "2026-12-16",
-   "end_date": "2026-12-31",
-   "hire_type": "정규직",
-   "recruit_type": "",
-   "region": "충북",
-   "ncs": "정보통신",
-   "matched": [
-    "전산",
-    "정보통신",
-    "통신",
-    "IT"
-   ],
-   "tabs": [
-    "it"
-   ],
-   "first_seen": "2026-12-16",
-   "uid": "5dcfec00ae6e0704",
-   "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
-  },
-  {
-   "source": "gojobs",
-   "source_label": "나라일터",
-   "org": "한국식품안전관리인증원",
-   "title": "2026년 IT/전산분야 신규직원 채용 공고",
-   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402273",
-   "start_date": "2026-12-16",
-   "end_date": "2026-12-31",
-   "hire_type": "6급 / 정규직",
-   "recruit_type": "",
-   "region": "충북",
-   "ncs": "",
-   "matched": [
-    "전산",
-    "IT"
-   ],
-   "tabs": [
-    "it"
-   ],
-   "first_seen": "2026-12-16",
-   "uid": "00993e2cfc708e6f",
-   "cross_uid": "4a41d490ef0d1e7d",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31",
-   "duplicate_of_other_source": true
-  },
-  {
-   "source": "seoul_notice",
-   "source_label": "서울시 채용공고",
-   "org": "한강문화관광과",
-   "title": "서울함공원 행정담당자 채용 공고문(서울특별시 민간위탁)",
-   "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=471663",
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-31",
-   "hire_type": "",
-   "recruit_type": "",
-   "region": "서울",
-   "ncs": "전산",
-   "matched": [
-    "전산",
-    "행정"
-   ],
-   "tabs": [
-    "it",
-    "admin"
-   ],
-   "first_seen": "2026-12-07",
-   "uid": "08a6f939bab01da4",
-   "cross_uid": "e52051500880594a",
-   "d_day": 0,
-   "last_confirmed": "2026-12-31"
+   "d_day": 3,
+   "last_confirmed": "2027-01-01"
   }
  ],
  "failed_sources": [],
@@ -1432,5 +2127,56 @@
    "label": "일반 행정직"
   }
  ],
- "pending": {}
+ "pending": {
+  "it": [
+   "b4de3b14f509e66b",
+   "70d2cc6b0ccc7e66",
+   "1595fd3f6d0a2fe8",
+   "349f205faf62fb79",
+   "77f1c4ba15054ea9",
+   "55edb2d8a2c0aa5d",
+   "8830266f14bf9b27",
+   "3ba50659bc4d9a14",
+   "17acf3e0f38081a1",
+   "066b1af5f3660459",
+   "bf9f8edb4c94cfdf",
+   "c0ab867988fca84a",
+   "e3651e937e155e2c",
+   "541abbb7de1e3871",
+   "590e51a2c95605a8",
+   "48b2640467d34492",
+   "b4051d45ccc48115",
+   "21619e8d04eabedd"
+  ],
+  "admin": [
+   "b4de3b14f509e66b",
+   "2fc1fef46713619e",
+   "e79cb2fea919e27d",
+   "70d2cc6b0ccc7e66",
+   "6017dfb9dca077e5",
+   "1595fd3f6d0a2fe8",
+   "349f205faf62fb79",
+   "9139f2c6d754f3f2",
+   "77f1c4ba15054ea9",
+   "55edb2d8a2c0aa5d",
+   "8830266f14bf9b27",
+   "3ba50659bc4d9a14",
+   "346ba1a16c404e89",
+   "066b1af5f3660459",
+   "c0ab867988fca84a",
+   "e3651e937e155e2c",
+   "541abbb7de1e3871",
+   "590e51a2c95605a8",
+   "48b2640467d34492",
+   "b4051d45ccc48115",
+   "f26f727ac3986f39",
+   "feb964ad58ac9a2b",
+   "6d8c1224e81eb4f4",
+   "a2bffa806c5026d6",
+   "d55211fc16451048",
+   "4687914282509745",
+   "a35a3184e36091d6",
+   "21619e8d04eabedd"
+  ]
+ }
 }
