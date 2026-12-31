@@ -40,7 +40,7 @@ HEADERS = {
 }
 
 CACHE_FILE = Path(".cache/alio_employment.json")
-REGION_CACHE = Path(".cache/alio_region.json")
+REGION_CACHE = Path(".cache/alio_region2.json")
 
 _IDX = re.compile(r"idx=(\d+)")
 _MULTI = re.compile(r"외\s*\d+")
@@ -92,7 +92,8 @@ def _real_region(text: str, brief: str) -> str:
         # 지역 이름이 이어지는 데까지만 자른다 (뒤 문장에 나온 지역을 줍지 않게)
         run = re.match(r"(?:[가-힣·]{2,8}\s*[,/]\s*)+[가-힣·]{2,8}", text[m.end():m.end() + 300])
         got = regions.find(run.group(0)) if run else []
-        if len(got) == want:
+        # 해외 근무가 함께 있으면 개수에 넣어 센다 (지역 선택에는 해외가 없다)
+        if got and len(got) + ("해외" in run.group(0)) == want:
             return ",".join(got)
     return ""
 
@@ -206,13 +207,18 @@ def fetch(cfg: dict, log) -> list[Posting]:
             groups.append((h.get("ncs_label") or tab, list(hc), int(h.get("max_pages", max_pages))))
             max_detail = max(max_detail, int(h.get("max_detail", max_detail)))
 
+    # 분야를 '보건·의료' 등으로 올린 사무직·일반직 공고가 있다. 분야 없이 최근 목록도 훑고,
+    # 여기서만 나온 공고는 분류가 없으므로 제목에 직무 글자가 있을 때만 통과한다.
+    if int(cfg.get("scan_pages", 0)):
+        groups.append(("", [], int(cfg["scan_pages"])))
+
     out: list[Posting] = []
     by_idx: dict[str, Posting] = {}
     session = None
     for label, gcodes, gpages in groups:
         session, got = _scan(gcodes, label, gpages, s_date, e_date, delay, log, out, by_idx)
         if len(groups) > 1:
-            log(f"  잡알리오(웹) [{label}] {got}건")
+            log(f"  잡알리오(웹) [{label or '그 밖의 분야'}] {got}건")
     if session is None or not out:
         if session is not None:
             log("잡알리오(웹): 0건 수집")
@@ -229,7 +235,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
 
         for p in sorted(out, key=lambda x: 0 if _MULTI.search(x.hire_type) else 1):
             idx = p.url.rsplit("idx=", 1)[-1]
-            if not idx.isdigit():
+            if not idx.isdigit() or not p.ncs:
                 continue
             need_emp = bool(_MULTI.search(p.hire_type))
             need_reg = short_region(p)

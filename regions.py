@@ -26,7 +26,8 @@ _ALIAS = {
 }
 _NAME = "|".join(sorted(map(re.escape, _ALIAS), key=len, reverse=True))
 # 지역 이름처럼 보이지만 아닌 말
-_NOT_REGION = re.compile(r"대전환|부산물|경기장|경기력|세종학당|세종문화|세종대왕|경기도?\s*광주")
+_NOT_REGION = re.compile(r"대전환|부산물|경기장|경기력|세종학당|세종문화|세종대왕")
+_GWANGJU_CITY = re.compile(r"경기도?\s*광주")
 _REGION = re.compile(_NAME)
 _ETC = re.compile(r"외\s*(\d+)")
 
@@ -74,7 +75,7 @@ ORG_REGION = [(re.compile(p), r.split()) for p, r in _ORG_TABLE]
 
 def find(text: str) -> list[str]:
     """글에서 지역 이름을 찾아 표준 이름 목록으로 돌려준다."""
-    text = _NOT_REGION.sub(" ", text or "")
+    text = _NOT_REGION.sub(" ", _GWANGJU_CITY.sub("경기 ", text or ""))
     got = {_ALIAS[m.group(0)] for m in _REGION.finditer(text)}
     return [r for r in ALL if r in got]
 

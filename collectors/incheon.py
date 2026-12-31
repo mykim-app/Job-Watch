@@ -37,7 +37,7 @@ HEADERS = {
     "Referer": LIST_URL,
 }
 
-CACHE_FILE = Path(".cache/incheon_detail.json")
+CACHE_FILE = Path(".cache/incheon_detail2.json")
 _SN = re.compile(r"rcrut_info_sn=(\d+)")
 
 DEFAULT_IT_WORDS = [
@@ -49,7 +49,7 @@ DEFAULT_IT_STOP = ["전산접수", "전산등록", "인터넷 접수", "온라�
                    "정보통신부", "과학기술정보통신부", "방송통신대",
                    "개인정보처리방침", "개인정보 처리방침", "개인정보처리", "개인정보 처리",
                    "개인정보보호법", "개인정보 보호법", "개인정보보호", "개인정보 보호",
-                   "채용정보시스템", "정보보호법"]
+                   "채용정보시스템", "징계정보시스템", "정보보호법"]
 
 # 본문이 끝나고 페이지 하단 링크가 시작되는 지점.
 # 여기를 안 자르면 '채용정보시스템', '개인정보처리방침' 같은 링크에 전부 걸린다.

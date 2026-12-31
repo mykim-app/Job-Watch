@@ -72,6 +72,7 @@ def main() -> int:
     print(f"[{now:%Y-%m-%d %H:%M} KST] 수집 시작")
 
     raw: list[Posting] = []
+    enrichers = {}
     failed: list[str] = []
 
     for key, module_name, label in COLLECTORS:
@@ -88,6 +89,8 @@ def main() -> int:
             FAILED_REQUESTS.clear()
             got = mod.fetch(dict(conf, _hints=hints_for(key)), log)
             raw += got
+            if hasattr(mod, "enrich"):
+                enrichers[key] = (mod, conf)
             # 상세 한두 건은 다음 실행에서 다시 보므로 목록 실패만 센다
             lost = [t for t in FAILED_REQUESTS if "상세" not in t]
             if lost or (key in NEVER_EMPTY and not got):
@@ -134,7 +137,19 @@ def main() -> int:
                 box.append(f"[{post.org[:18]}] {post.title[:40]}"
                            + (f" · 고용형태 {post.hire_type}" if post.hire_type else "")
                            + (f" · 직종 {post.ncs[:18]}" if post.ncs else ""))
+    # 목록에 고용형태가 없는 곳은, 통과할 공고만 상세를 열어 채운 뒤 아래에서 다시 거른다
+    for key, (mod, conf) in enrichers.items():
+        todo = [p for p in raw if p.source == key
+                and not (p.start_date and p.start_date < cutoff)
+                and not (p.end_date and p.end_date < today)
+                and any(match(p, tf)[0] for tf in tab_f.values())]
+        try:
+            mod.enrich(todo, conf, log)
+        except Exception as e:  # noqa: BLE001
+            log(f"{key}: 상세 확인 실패 {type(e).__name__}: {e}")
+
     kept_by_tab = {k: 0 for k in tabs}
+    seen_now = {p.uid: p for p in raw}
     ended = {p.uid: p.end_date for p in raw if p.end_date and p.end_date < today}
 
     for post in raw:
@@ -209,8 +224,11 @@ def main() -> int:
     def recheck(p: dict) -> list:
         """저장된 공고가 지금 설정으로도 남을 탭. 꺼 둔 탭은 건드리지 않는다."""
         post = Posting(**{k: v for k, v in p.items() if k in Posting.__dataclass_fields__})
+        fresh = seen_now.get(p["uid"])          # 이번에 새로 알게 된 고용형태로도 본다
         return [t for t in sorted(store.tabs_of(p))
-                if t not in tab_f or match(post, tab_f[t])[0]
+                if t not in tab_f
+                or (match(post, tab_f[t])[0]
+                    and not (fresh and excluded_reason(fresh, tab_f[t])))
                 or post.source in (tab_f[t].get("open_sources") or {})]
 
     merged, new_by_tab, expired = store.merge(
