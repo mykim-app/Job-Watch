@@ -12,13 +12,16 @@
 
 목록의 날짜 칸에는 마감일만 있는 공고와 시작일·마감일이 함께 있는 공고가 섞여 있다.
 반드시 이름표를 보고 읽는다. 앞의 날짜를 그냥 읽으면 시작일이 마감일로 들어간다.
+
+목록은 등록 최신순이고 since_days(30일)보다 오래된 공고만 나올 때까지 넘긴다.
+건수로 끊으면 공고가 몰리는 연말연시에 기간 안의 공고를 놓친다.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import requests
@@ -122,6 +125,14 @@ def _body_text(session, sn, title, log, delay) -> str | None:
     return text[i:j]
 
 
+def _past(page_rows: list[dict], cutoff: str) -> bool:
+    """이 쪽이 조회 기간을 지났는지. 시작일이 모두 기간 전이고, 시작일 없는 진행중 공고도 없어야 한다."""
+    starts = [r["start"] for r in page_rows if r["start"]]
+    today = date.today().isoformat()
+    return bool(starts) and max(starts) < cutoff and \
+        all(r["start"] or (r["end"] and r["end"] < today) for r in page_rows)
+
+
 def _groups(cfg: dict) -> list[dict]:
     """확인할 분야 목록. 기본은 정보통신, 탭이 요청하면 그 분야가 더해진다."""
     groups = [{
@@ -154,16 +165,19 @@ def _cached(cache: dict, sn: str) -> dict:
 
 
 def fetch(cfg: dict, log) -> list[Posting]:
-    max_pages = int(cfg.get("max_pages", 8))
+    max_pages = int(cfg.get("max_pages", 60))
     delay = float(cfg.get("delay", 1.2))
     check_detail = bool(cfg.get("check_detail", True))
     max_detail = int(cfg.get("max_detail", 40))
     groups = _groups(cfg)
     today = date.today().isoformat()
+    cutoff = (date.today() - timedelta(days=int(cfg.get("since_days", 30)))).isoformat()
 
     session = requests.Session()
     rows = []
     seen: set[str] = set()
+    past = pages = 0
+    done = False
 
     for page in range(1, max_pages + 1):
         try:
@@ -177,7 +191,9 @@ def fetch(cfg: dict, log) -> list[Posting]:
 
         links = soup.select(".pubPolicies_name a")
         if not links:
+            done = True
             break
+        pages = page
 
         added = 0
         for a in links:
@@ -205,13 +221,23 @@ def fetch(cfg: dict, log) -> list[Posting]:
             added += 1
 
         if added == 0:
+            done = True
+            break
+        # 시작일을 늦게 적은 공고가 섞일 수 있어 두 쪽 잇달아 기간을 지났을 때 멈춘다
+        past = past + 1 if _past(rows[-added:], cutoff) else 0
+        if past >= 2:
+            done = True
             break
 
     if not rows:
         raise RuntimeError("목록에서 공고를 하나도 읽지 못함")
+    log(f"  인천일자리 목록 {pages}쪽 {len(rows)}건 확인"
+        + ("" if done else " — 조회 기간 끝까지 읽지 못함 (config 의 max_pages 확인)"))
 
     # 접수가 끝난 공고는 본문을 열 필요가 없다
     rows = [r for r in rows if not r["end"] or r["end"] >= today]
+    # 기간보다 오래된 공고는 main.py 가 거르므로 본문을 열지 않는다
+    rows = [r for r in rows if not r["start"] or r["start"] >= cutoff]
 
     cache = _load_cache()
     looked = 0
