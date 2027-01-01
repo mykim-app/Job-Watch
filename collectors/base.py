@@ -151,17 +151,20 @@ FAILED_REQUESTS: list[str] = []
 
 
 def request(session, method: str, url: str, log, tag: str = "", tries: int = 3,
-            delay: float = 1.2, **kw):
+            delay: float = 1.2, check=None, **kw):
     """요청 사이에 간격을 두고, 실패하면 몇 번 더 시도한다.
 
     30일치처럼 페이지를 여러 장 넘길 때 서버가 503 을 돌려주는 일이 있어서
     잠깐 쉬었다가 다시 부른다. 마지막까지 실패하면 예외를 그대로 올린다.
+    check(응답) 이 예외를 내면 그것도 실패로 본다 (정상 코드로 오류 화면을 주는 서버가 있다).
     """
     last = None
     for attempt in range(1, tries + 1):
         try:
             r = session.request(method, url, **kw)
             r.raise_for_status()
+            if check:
+                check(r)
             time.sleep(delay)
             return r
         except Exception as e:  # noqa: BLE001

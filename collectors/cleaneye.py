@@ -98,7 +98,8 @@ def _pages(session, log, extra: dict, max_pages: int, code: dict, ncs: str, tag:
         data["pageIndex"] = page
         try:
             r = request(session, "POST", LIST_URL, log, f"클린아이 {tag} {page}p",
-                        delay=delay, headers=HEADERS, timeout=40, data=data)
+                        delay=delay, headers=HEADERS, timeout=40, data=data,
+                        check=lambda x: x.json())
             rows = r.json().get("list") or []
         except Exception as e:  # noqa: BLE001
             log(f"클린아이 {tag} {page}p 조회 실패: {e}")

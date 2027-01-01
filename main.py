@@ -320,6 +320,10 @@ def main() -> int:
         tk: list(dict.fromkeys(old_pending.get(tk, []) + [p["uid"] for p in new_by_tab.get(tk, [])]))
         for tk in tabs
     }
+    # 그사이 마감되거나 빠진 공고는 대기 목록에서도 지운다
+    still = {p["uid"]: p for p in merged["postings"]}
+    pending = {tk: [u for u in uids if u in still and tk in store.tabs_of(still[u])]
+               for tk, uids in pending.items()}
     by_uid = {p["uid"]: p for p in merged["postings"] if not p.get("hidden")}   # 숨긴 공고는 메일에서도 뺀다
 
     ok_day, reason = (True, "")
@@ -327,18 +331,16 @@ def main() -> int:
         ok_day, reason = workday.is_workday(now.date(), log)
 
     merged["pending"] = {}
+    to_send_by_tab = {
+        tk: [by_uid[u] for u in uids if u in by_uid and not by_uid[u].get("duplicate_of_other_source")]
+        for tk, uids in pending.items()
+    }
     if not ok_day:
         merged["pending"] = pending
         print(f"오늘은 {reason}이라 발송하지 않습니다. 대기 "
-              + ", ".join(f"{label_of[t]} {len(u)}건" for t, u in pending.items())
+              + ", ".join(f"{label_of[t]} {len(u)}건" for t, u in to_send_by_tab.items())
               + " → 다음 근무일에 함께 보냅니다.")
     else:
-        to_send_by_tab = {
-            tk: [by_uid[u] for u in uids
-                 if u in by_uid and not by_uid[u].get("duplicate_of_other_source")
-                 and tk in store.tabs_of(by_uid[u])]
-            for tk, uids in pending.items()
-        }
         # 지난번 발송에 실패한 사람 몫 {탭: {주소: [uid …]}} — NAS 의 .cache 에만 둔다
         failed_before = retry.load()
         need = [t for t in tabs if to_send_by_tab.get(t) or failed_before.get(t)]

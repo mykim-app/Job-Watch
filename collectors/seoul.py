@@ -45,6 +45,11 @@ FIELDS = {
 BOILERPLATE = ("파견근로", "대체인력채용", "상용직전환")
 
 
+def _plain(raw) -> str:
+    """'설치&amp;amp;정비' 처럼 두 번 바뀌어 오는 글자가 있어 두 번 푼다."""
+    return squeeze(html.unescape(html.unescape(str(raw or ""))))
+
+
 def _emp_type(raw: str) -> str:
     """'기간의 정함이 없는 근로계약/ 파견근로 비희망/ 대체인력채용 비희망'
     에서 실제 고용형태만 남긴다."""
@@ -82,7 +87,8 @@ def _unpack(payload, service: str):
 
 def _call(session, key, service, start, end, log, tag, delay):
     url = f"{HOST}/{key}/json/{service}/{start}/{end}/"
-    r = request(session, "GET", url, log, tag, delay=delay, timeout=60)
+    r = request(session, "GET", url, log, tag, delay=delay, timeout=60,
+                check=lambda x: x.json())
     return _unpack(r.json(), service)
 
 
@@ -141,6 +147,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
 
     out: list[Posting] = []
     seen: set[str] = set()
+    lost = 0
 
     for page in range(max_pages):
         if newest_first:
@@ -158,8 +165,11 @@ def fetch(cfg: dict, log) -> list[Posting]:
             rows, _, err = _call(session, key, service, start, end,
                                  log, f"서울일자리포털 {page + 1}p", delay)
         except Exception as e:  # noqa: BLE001
-            log(f"서울일자리포털 {page + 1}p 실패: {type(e).__name__}: {e}")
-            break
+            log(f"서울일자리포털 {page + 1}p 실패: {type(e).__name__}")
+            lost += 1
+            if lost >= 2:            # 한 쪽만 안 되면 나머지는 마저 읽는다
+                break
+            continue
         if err:
             log(f"서울일자리포털 응답 오류: {err}")
             FAILED_REQUESTS.append("서울일자리포털 응답 오류")
@@ -168,8 +178,8 @@ def fetch(cfg: dict, log) -> list[Posting]:
             break
 
         for row in rows:
-            title = squeeze(html.unescape(str(row.get(f["title"]) or "")))
-            org = squeeze(html.unescape(str(row.get(f["org"]) or "")))
+            title = _plain(row.get(f["title"]))
+            org = _plain(row.get(f["org"]))
             if not title:
                 continue
             uniq = f"{org}|{title}|{squeeze(row.get(f['reg']))}"
