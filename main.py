@@ -41,7 +41,7 @@ COLLECTORS = [
 ]
 
 # 거르지 않은 목록을 통째로 돌려주는 곳. 0건이면 사이트 구조가 바뀐 것으로 본다.
-NEVER_EMPTY = {"alio_web", "cleaneye", "gojobs", "procollege"}
+NEVER_EMPTY = {"alio_web", "cleaneye", "gojobs", "procollege", "seoul_notice"}
 
 
 def log(msg: str) -> None:

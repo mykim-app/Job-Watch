@@ -17,7 +17,7 @@ import os
 
 import requests
 
-from .base import Posting, parse_ymd, request, squeeze
+from .base import FAILED_REQUESTS, Posting, parse_ymd, request, squeeze
 
 HOST = "http://openapi.seoul.go.kr:8088"
 LABEL = "서울일자리포털"
@@ -129,8 +129,9 @@ def fetch(cfg: dict, log) -> list[Posting]:
     except Exception as e:  # noqa: BLE001
         log(f"서울일자리포털 조회 실패: {type(e).__name__}: {e}")
         return []
-    if err:
+    if err:                       # 키 만료·한도 초과 등. 남겨 두어야 화면에 경고가 뜬다
         log(f"서울일자리포털 응답 오류: {err}")
+        FAILED_REQUESTS.append("서울일자리포털 응답 오류")
         return []
 
     newest_first = True
@@ -161,6 +162,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
             break
         if err:
             log(f"서울일자리포털 응답 오류: {err}")
+            FAILED_REQUESTS.append("서울일자리포털 응답 오류")
             break
         if not rows:
             break

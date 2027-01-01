@@ -302,9 +302,13 @@ async function siteData() {
 }
 
 async function openAdmin() {
-  const { data: u } = await sb.auth.getUser();
+  const { data: u, error: ue } = await sb.auth.getUser();
   ME = (u && u.user && u.user.email) || "";
-  if (!ME) return start();
+  if (!ME) {          // 로그인이 만료됐거나 서버에 연결되지 않음. 여기서 start() 를 부르면 끝없이 되풀이된다
+    if (ue && ue.status) await sb.auth.signOut({ scope: "local" });
+    show("p-login");
+    return say("#login-msg", ue && !ue.status ? friendly(ue) + " 새로고침해 주세요." : "로그인이 만료되었습니다. 다시 로그인해 주세요.", "err");
+  }
 
   const { data: isAdmin, error: e1 } = await sb.rpc("jw_is_admin");
   if (e1) {

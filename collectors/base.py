@@ -64,6 +64,13 @@ def parse_ymd(value) -> str:
     s = squeeze(value)
     if not s:
         return ""
+    m = re.search(r"(?<!\d)(20\d{2}|\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)", s)
+    if m:                                    # "2026. 8. 5." 처럼 한 자리 월·일도 읽는다
+        y, mo, d = map(int, m.groups())
+        try:
+            return date(y if y > 99 else 2000 + y, mo, d).isoformat()
+        except ValueError:
+            return ""
     digits = re.sub(r"\D", "", s)
     if len(digits) >= 8:
         digits = digits[:8]

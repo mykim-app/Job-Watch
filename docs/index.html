@@ -147,7 +147,7 @@ const RUN_HOURS = [9, 13, 17];   // NAS 작업 스케줄러에 걸어둔 시각.
 const DEADLINE_TABS = ["admin"]; // 오늘 신규도 마감 빠른 순으로 보여줄 탭
 const READ_KEY = "jobwatch:read";
 
-let ALL = [], SOURCE = "전체", TODAY = "", CUTOFF = "", ARCHIVE = false;
+let ALL = [], SOURCE = "전체", TODAY = "", NOW = "", CUTOFF = "", ARCHIVE = false;
 let TABS = [{key: "it", label: "전산·통신직"}], TAB = "it";
 const TAB_KEY = "jobwatch:tab";
 
@@ -181,6 +181,11 @@ function backDays(iso, n) {
   return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
 }
 
+// 한국 기준 오늘 날짜. TODAY(마지막으로 확인한 날)와 다를 수 있다 — 자정부터 아침 확인 전까지가 그렇다
+const koreaToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const daysTo = iso => Math.round((Date.parse(iso) - Date.parse(NOW)) / 864e5);
+const newWord = () => TODAY === NOW ? "오늘" : fmt(TODAY);
+
 // 지금 시각 기준으로 다음 수집이 언제인지 문장으로 만든다
 function nextRunText() {
   const now = new Date();
@@ -205,7 +210,7 @@ function card(p, isNew) {
   if (period) bits.push("<span>" + esc(period) + "</span>");
 
   const t = esc(p.title);
-  const title = p.url
+  const title = /^https?:/i.test(p.url || "")
     ? '<a class="ttl" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + t + "</a>"
     : '<span class="ttl">' + t + "</span>";
   return '<article class="item' + (isRead ? " read" : "") + '" data-uid="' + esc(p.uid) + '">' +
@@ -240,10 +245,10 @@ function render() {
     .sort(DEADLINE_TABS.includes(TAB) ? byDeadline : byNewest);
   const rest  = pool.filter(p => p.first_seen !== TODAY).sort(byDeadline);
 
-  let html = '<div class="band"><span>오늘 신규</span><span>' + fresh.length + "건</span></div>";
+  let html = '<div class="band"><span>' + newWord() + ' 신규</span><span>' + fresh.length + "건</span></div>";
   html += fresh.length
     ? fresh.map(p => card(p, true)).join("")
-    : '<div class="empty">오늘 새로 올라온 ' + esc(tabLabel()) + ' 공고가 없습니다.<br>' +
+    : '<div class="empty">' + newWord() + ' 새로 올라온 ' + esc(tabLabel()) + ' 공고가 없습니다.<br>' +
       nextRunText() + "에 다시 확인합니다.</div>";
 
   if (rest.length) {
@@ -363,7 +368,11 @@ function refresh() {
 fetch("data/postings.json?v=" + Date.now())
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(d => {
+    NOW = koreaToday();
     ALL = (d.postings || []).filter(p => !p.hidden);   // 관리자가 숨긴 공고
+    // 저장된 D-day 는 마지막 확인 때 값이다. 지금 날짜로 다시 세고 그사이 마감된 공고는 뺀다
+    ALL.forEach(p => { p.d_day = p.end_date ? daysTo(p.end_date) : null; });
+    ALL = ALL.filter(p => p.d_day === null || p.d_day >= 0);
     TODAY = (d.updated_at || "").slice(0, 10) || (ALL[0] && ALL[0].first_seen) || "";
     CUTOFF = TODAY ? backDays(TODAY, WINDOW_DAYS) : "";
 
@@ -390,7 +399,10 @@ fetch("data/postings.json?v=" + Date.now())
       ((d.failed_sources && d.failed_sources.length)
         ? '<div class="warn">마지막 확인 때 <b>' + d.failed_sources.map(esc).join(", ") +
           "</b> 수집에 실패했습니다. 이 출처의 공고는 빠져 있을 수 있습니다.</div>"
-        : "");
+        : "") +
+      // 확인 간격은 길어야 16시간(17시 → 9시)이다. 하루가 넘으면 NAS 가 멈춘 것이다
+      (d.updated_at && Date.now() - Date.parse(d.updated_at.replace(" ", "T") + ":00+09:00") > 24 * 3600e3
+        ? '<div class="warn">마지막 확인 뒤 하루가 넘었습니다. NAS 실행이 멈췄을 수 있습니다.</div>' : "");
   })
   .catch(() => {
     $("#seal-title").textContent = "데이터가 아직 없습니다";

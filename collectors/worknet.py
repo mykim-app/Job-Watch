@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 
-from .base import Posting, parse_ymd, pick, request, squeeze
+from .base import FAILED_REQUESTS, Posting, parse_ymd, pick, request, squeeze
 
 ENDPOINT = "https://www.work24.go.kr/cm/openApi/call/wk/callOpenApiSvcInfo210L01.do"
 LABEL = "고용24"
@@ -33,11 +33,13 @@ def _parse(xml_text: str, log) -> list[dict]:
         root = ET.fromstring(xml_text)
     except ET.ParseError:
         log(f"  고용24: XML 로 못 읽음. 앞부분 → {squeeze(xml_text)[:160]}")
+        FAILED_REQUESTS.append("고용24 응답 오류")
         return []
 
     err = root.find(".//error")
     if err is not None and squeeze(err.text):
         log(f"  고용24 응답 오류: {squeeze(err.text)}")
+        FAILED_REQUESTS.append("고용24 응답 오류")
         return []
 
     rows = []

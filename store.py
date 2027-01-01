@@ -103,6 +103,7 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     manual = edits_mod.manual_postings(edits)
     fresh = fresh + manual
     manual_uids = {p["uid"] for p in manual}
+    was_copy = {p["uid"] for p in existing.get("postings", []) if p.get("duplicate_of_other_source")}
     old_tabs = {p["uid"]: tabs_of(p) | set(p.pop("known_tabs", [])) for p in existing.get("postings", [])}
     # 직접 등록한 공고는 관리자 페이지에서 지우면 바로 빠진다
     by_uid = {p["uid"]: p for p in existing.get("postings", [])
@@ -128,6 +129,8 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
         if item["uid"] not in by_uid:
             by_uid[item["uid"]] = dict(prev, uid=item["uid"])
             old_tabs[item["uid"]] = tabs_of(prev)
+            if old in was_copy:
+                was_copy.add(item["uid"])
 
     # old_tabs 는 위에서 이미 적어 뒀으므로, 여기서 뺀 탭이 나중에 신규로 잡히지 않는다
     if recheck:
@@ -172,7 +175,9 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     # 겹치는 공고가 서로 다른 탭에 걸렸다면 본체가 두 탭에 모두 나오도록 합쳐 준다.
     # 같은 제목의 재공고는 본체를 따로 둔다. 안 그러면 앞 공고에 가려 알림이 안 간다.
     primary: dict[str, list] = {}
-    for p in sorted(postings, key=lambda x: (x["uid"] not in manual_uids, x.get("first_seen", ""), x.get("source", ""))):
+    # 이미 알린 공고가 먼저다. 같은 날 다른 수집처에서 뒤늦게 잡힌 쪽이 본체가 되면 두 번 알리게 된다.
+    for p in sorted(postings, key=lambda x: (x["uid"] not in manual_uids, x["uid"] not in old_tabs,
+                                             x["uid"] in was_copy, x.get("first_seen", ""), x.get("source", ""))):
         c = p.get("cross_uid")
         if not c:
             continue

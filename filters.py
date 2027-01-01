@@ -96,8 +96,12 @@ def excluded_reason(post: Posting, f: dict) -> str | None:
     """제외 사유. 제외 대상이 아니면 None."""
     blob = _blob(post, f)
 
+    # '건강사업' 의 '강사', '정보통신사업' 의 '통신사' 처럼 다른 낱말 속에 든 글자는 지우고 본다
+    plain = blob
+    for w in f.get("exclude_except", []) or []:
+        plain = plain.replace(w, " ")
     for bad in f.get("exclude", []):
-        if _hit(blob, bad):
+        if _hit(plain, bad):
             return f"제외 단어 '{bad}'"
 
     # 고용형태 값이 믿을 만한 수집처는 그 값만 보고 엄격하게 판단한다.

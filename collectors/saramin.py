@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 
 import requests
 
-from .base import Posting, parse_ymd, squeeze
+from .base import FAILED_REQUESTS, Posting, parse_ymd, squeeze
 
 ENDPOINT = "https://oapi.saramin.co.kr/job-search"
 LABEL = "사람인"
@@ -103,7 +103,8 @@ def fetch(cfg: dict, log) -> list[Posting]:
                 r.raise_for_status()
                 rows = _jobs(r.json())
             except Exception as e:  # noqa: BLE001
-                log(f"사람인 '{kw}' {page + 1}p 조회 실패: {e}")
+                log(f"사람인 '{kw}' {page + 1}p 조회 실패: {type(e).__name__}")   # 오류 글에는 인증키가 들어 있다
+                FAILED_REQUESTS.append(f"사람인 '{kw}'")
                 break
 
             if not rows:

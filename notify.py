@@ -27,7 +27,7 @@ def _row(p: dict) -> str:
         f'<div style="font:600 13px/1.4 -apple-system,sans-serif;color:#5A6474;">{escape(p.get("org",""))}</div>'
         f'<div style="font:600 16px/1.5 -apple-system,sans-serif;margin:3px 0 5px;">{title_html}</div>'
         f'<div style="font:400 12px/1.4 -apple-system,sans-serif;color:#7A8598;">{escape(meta)}'
-        f' · 접수 {escape(p.get("start_date","-"))} ~ {escape(p.get("end_date","-"))}</div>'
+        f' · 접수 {escape(p.get("start_date") or "-")} ~ {escape(p.get("end_date") or "마감일 없음")}</div>'
         "</td></tr>"
     )
 
@@ -70,7 +70,7 @@ def send(new_items: list[dict], today: str, site_url: str = "",
     host = os.environ.get("SMTP_HOST", "").strip()
     user = os.environ.get("SMTP_USER", "").strip()
     password = os.environ.get("SMTP_PASS", "").strip()
-    port = int(os.environ.get("SMTP_PORT", "587"))
+    port = int(os.environ.get("SMTP_PORT") or 587)
     if to_addrs is None:
         to_addrs = [a for a in re.split(r"[,;\s]+", os.environ.get("MAIL_TO", "")) if a]
     to_addrs = list(to_addrs)
