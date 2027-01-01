@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01 12:55",
+ "updated_at": "2027-01-01 16:55",
  "postings": [
   {
    "source": "incheon",
@@ -170,8 +170,8 @@
     "행정"
    ],
    "tabs": [
-    "admin",
-    "it"
+    "it",
+    "admin"
    ],
    "first_seen": "2027-01-01",
    "uid": "21619e8d04eabedd",
