@@ -376,8 +376,12 @@ const RUN_HOURS = [9, 13, 17];   // 작업 스케줄러에 걸어둔 시각
 ### v3.0 — 2027-01-01 · 관리자 페이지에서 공고 수정
 
 - 공고 내용 수정, 숨기기, 직접 등록을 추가했습니다. (2장)
+- 대학교직원신문: 새해가 되자 지난 12월 마감일을 올해 12월로 읽어 **끝난 공고가 신규로 되살아나던 것**을
+  고쳤습니다. 연도가 없는 마감일은 글이 올라온 날을 기준으로 읽습니다.
+  잘못 저장된 공고는 다음 실행 때 마감일이 바로잡히며 빠집니다.
 
-**바뀐 파일** — `edits.py`(신규) `sql/posting_edits.sql`(신규) `main.py` `store.py` `docs/admin.html` `docs/index.html` `README.md`
+**바뀐 파일** — `edits.py`(신규) `sql/posting_edits.sql`(신규) `main.py` `store.py` `collectors/uman.py`
+`docs/admin.html` `docs/index.html` `README.md`
 
 ### v2.9 — 2027-01-01 · 서울일자리포털 복구, 나라일터 재확인
 

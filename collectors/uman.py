@@ -80,7 +80,8 @@ def _posted(text, today: date) -> str:
     return ""
 
 
-def _deadline(title: str, today: date) -> str:
+def _deadline(title: str, today: date, posted: str = "") -> str:
+    """제목의 마감일. 연도가 안 적혀 있으면 글이 올라온 날(posted)을 기준으로 정한다."""
     m = _DEADLINE.search(title)
     if not m:
         return ""
@@ -94,10 +95,13 @@ def _deadline(title: str, today: date) -> str:
         if len(nums) < 2:
             return ""
         mo, dd = nums[0], nums[1]
-        d = date(today.year, mo, dd)
-        # 12월 공고에 1월 마감이 적힌 경우를 넘겨 준다
-        if (d - today).days < -120:
-            d = date(today.year + 1, mo, dd)
+        # 오늘을 기준으로 하면 새해에 작년 12월 마감을 올해 12월로 잘못 읽는다
+        base = date.fromisoformat(posted) if posted else today
+        d = date(base.year, mo, dd)
+        if (d - base).days < -120:       # 12월 공고에 1월 마감이 적힌 경우
+            d = date(base.year + 1, mo, dd)
+        elif (d - base).days > 240:      # 1월에 올라온 글에 지난 12월 마감이 적힌 경우
+            d = date(base.year - 1, mo, dd)
         return d.isoformat()
     except ValueError:
         return ""
@@ -266,6 +270,7 @@ def fetch(cfg: dict, log) -> list[Posting]:
             if num == "공지" and cfg.get("skip_notice", False):
                 continue
 
+            posted = _posted(tds[4].get_text(), today)
             out.append(
                 Posting(
                     source="uman",
@@ -273,8 +278,8 @@ def fetch(cfg: dict, log) -> list[Posting]:
                     org=squeeze(tds[2].get_text()),
                     title=title,
                     url=f"{LIST_URL}?id={BOARD_ID}&no={no}",
-                    start_date=_posted(tds[4].get_text(), today),
-                    end_date=_deadline(title, today),
+                    start_date=posted,
+                    end_date=_deadline(title, today, posted),
                 )
             )
             added += 1
