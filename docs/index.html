@@ -363,7 +363,7 @@ function refresh() {
 fetch("data/postings.json?v=" + Date.now())
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(d => {
-    ALL = d.postings || [];
+    ALL = (d.postings || []).filter(p => !p.hidden);   // 관리자가 숨긴 공고
     TODAY = (d.updated_at || "").slice(0, 10) || (ALL[0] && ALL[0].first_seen) || "";
     CUTOFF = TODAY ? backDays(TODAY, WINDOW_DAYS) : "";
 

@@ -33,6 +33,8 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+import edits as edits_mod
+
 DATA_FILE = Path("docs/data/postings.json")
 
 # 마감일 없이(=상시채용 취급) 이 기간 이상 재확인 안 되면 화면에서 정리한다.
@@ -88,15 +90,23 @@ def _is_repost(a: dict, b: dict) -> bool:
 
 
 def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
-          drop_closed: bool = True, recheck=None, ended: dict | None = None) -> tuple[dict, dict, int]:
+          drop_closed: bool = True, recheck=None, ended: dict | None = None,
+          edits: dict | None = None) -> tuple[dict, dict, int]:
     """기존 데이터에 오늘 수집분을 합치고, (전체, 탭별 신규, 정리된 건수) 를 돌려준다.
 
     탭별 신규는 {탭: [공고 dict …]} 이다.
     recheck(공고) → 지금 설정으로도 남을 탭 목록. 제외어를 바꾸면 이미 저장된 공고에도 적용된다.
     ended = {uid: 마감일} 오늘 목록에서 이미 마감된 것으로 확인된 공고.
+    edits = 관리자 페이지에서 고친 내용 (edits.load 의 결과). existing 은 edits.revert 를 거친 상태여야 한다.
     """
-    old_tabs = {p["uid"]: tabs_of(p) for p in existing.get("postings", [])}
-    by_uid = {p["uid"]: p for p in existing.get("postings", [])}
+    edits = edits or {}
+    manual = edits_mod.manual_postings(edits)
+    fresh = fresh + manual
+    manual_uids = {p["uid"] for p in manual}
+    old_tabs = {p["uid"]: tabs_of(p) | set(p.pop("known_tabs", [])) for p in existing.get("postings", [])}
+    # 직접 등록한 공고는 관리자 페이지에서 지우면 바로 빠진다
+    by_uid = {p["uid"]: p for p in existing.get("postings", [])
+              if p.get("source") != edits_mod.MANUAL or p["uid"] in manual_uids}
     fresh_uids = {item["uid"] for item in fresh}
 
     # 마감일을 못 읽어 상시채용으로 저장됐던 공고는, 마감이 확인되면 그 날짜로 바로잡는다
@@ -108,10 +118,10 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     # 옛 기록을 새 기록으로 잇는다. 처음 본 날짜와 탭을 물려받아 다시 신규로 잡히지 않는다.
     by_url = {}
     for uid, p in by_uid.items():
-        if uid not in fresh_uids and re.search(r"\d{3,}", p.get("url") or ""):
+        if uid not in fresh_uids and p.get("source") != edits_mod.MANUAL and re.search(r"\d{3,}", p.get("url") or ""):
             by_url[p["url"]] = uid
     for item in fresh:
-        old = by_url.pop(item.get("url"), None)
+        old = by_url.pop(item.get("url"), None) if item["uid"] not in manual_uids else None
         if old is None:
             continue
         prev = by_uid.pop(old)
@@ -122,6 +132,9 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     # old_tabs 는 위에서 이미 적어 뒀으므로, 여기서 뺀 탭이 나중에 신규로 잡히지 않는다
     if recheck:
         for uid, p in list(by_uid.items()):
+            e = edits_mod.edit_of(p, edits)[1]
+            if uid in manual_uids or (e and e["fields"].get("tabs")):
+                continue                        # 관리자가 탭을 직접 정한 공고는 필터로 빼지 않는다
             p["tabs"] = recheck(p)
             if not p["tabs"]:
                 del by_uid[uid]
@@ -136,6 +149,8 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
             # (파싱 버그를 고친 뒤 이 공고가 다시 수집되면 여기서 저절로 바로잡힌다)
             kept = by_uid[item["uid"]]
             item["first_seen"] = kept.get("first_seen", today)
+            if kept.get("edit_id"):
+                item["edit_id"] = kept["edit_id"]
             by_uid[item["uid"]] = item
             continue
 
@@ -149,7 +164,7 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
             p["last_confirmed"] = p.get("first_seen", today)
 
     cutoff = (date.fromisoformat(today) - timedelta(days=retention_days)).isoformat()
-    postings = [p for p in by_uid.values() if p.get("first_seen", today) >= cutoff]
+    postings = [p for p in by_uid.values() if p.get("first_seen", today) >= cutoff or p["uid"] in manual_uids]
 
     # 여러 수집처에서 들어온 같은 공고는 하나만 남긴다.
     # 먼저 발견한 쪽을 본체로 두고 나머지는 표시만 해서 화면에서 뺀다
@@ -157,7 +172,7 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     # 겹치는 공고가 서로 다른 탭에 걸렸다면 본체가 두 탭에 모두 나오도록 합쳐 준다.
     # 같은 제목의 재공고는 본체를 따로 둔다. 안 그러면 앞 공고에 가려 알림이 안 간다.
     primary: dict[str, list] = {}
-    for p in sorted(postings, key=lambda x: (x.get("first_seen", ""), x.get("source", ""))):
+    for p in sorted(postings, key=lambda x: (x["uid"] not in manual_uids, x.get("first_seen", ""), x.get("source", ""))):
         c = p.get("cross_uid")
         if not c:
             continue
@@ -167,10 +182,13 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
             # 재공고가 여럿이면 마감일이 같은 쪽에 붙인다
             head = next((h for h in same if h.get("end_date") == p.get("end_date")), same[0])
             p["duplicate_of_other_source"] = True
-            head["tabs"] = sorted(tabs_of(head) | tabs_of(p))
+            if head["uid"] not in manual_uids:      # 직접 등록한 공고는 관리자가 고른 탭 그대로 둔다
+                head["tabs"] = sorted(tabs_of(head) | tabs_of(p))
         else:
             heads.append(p)
             p.pop("duplicate_of_other_source", None)
+
+    edits_mod.apply(postings, edits, today)
 
     today_d = date.fromisoformat(today)
     removed = 0
@@ -178,13 +196,20 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     if drop_closed:
         before = len(postings)
         # 마감일이 실제로 지난 공고는 뺀다 (마감 당일까지는 남긴다)
-        postings = [p for p in postings if not (p.get("end_date") and p["end_date"] < today)]
+        # 관리자가 고친 마감일만 지났으면 숨긴 채 남긴다. 지우면 다음 수집 때 신규로 되살아난다
+        def _source_end(p: dict) -> str:
+            return (p.get("orig") or {}).get("end_date", p.get("end_date")) or ""
+
+        postings = [p for p in postings if not (p.get("end_date") and p["end_date"] < today
+                                                and (not p.get("hidden") or "" < _source_end(p) < today))]
         removed += before - len(postings)
 
         # 마감일이 비어 있는(=상시채용 취급) 공고가 오래 재확인 안 되면 정리한다.
         # 실제 상시채용이면 사이트가 계속 보여줄 테니 매번 재확인되어 안 지워진다.
         def _stale(p: dict) -> bool:
-            if p.get("end_date"):
+            if p["uid"] in manual_uids:
+                return False
+            if p.get("end_date") and not (p.get("hidden") and not _source_end(p)):
                 return False
             lc = p.get("last_confirmed") or p.get("first_seen") or today
             try:
@@ -205,7 +230,7 @@ def merge(existing: dict, fresh: list[dict], today: str, retention_days: int,
     # 탭별 신규: 처음 보는 공고이거나, 이미 있던 공고가 새 탭에 해당하게 된 경우
     new_by_tab: dict[str, list[dict]] = {}
     for p in postings:
-        if p.get("duplicate_of_other_source"):
+        if p.get("duplicate_of_other_source") or p.get("hidden"):
             continue
         prev = old_tabs.get(p["uid"])
         added = tabs_of(p) if prev is None else (tabs_of(p) - prev)

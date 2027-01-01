@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>관리자 · 메일 수신 주소</title>
+<title>관리자 · 채용 정보 모니터링</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -73,14 +73,37 @@ input:focus-visible,select:focus-visible,button:focus-visible{
 .dirty{font-size:12.5px;color:var(--alert);margin-top:12px}
 .note{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:22px;word-break:keep-all;
   border-top:1px solid var(--rule);padding-top:14px}
+input[type=date],input[type=url],input[type=search]{width:100%;font:inherit;font-size:15px;color:var(--ink);
+  background:#fff;border:1px solid #B9C1CE;border-radius:2px;padding:10px 11px}
+.views{display:flex;margin-top:18px;border-bottom:1.5px solid var(--ink)}
+.view{flex:1 1 0;font:inherit;font-size:14.5px;font-weight:600;padding:12px 8px 11px;background:transparent;
+  color:var(--muted);cursor:pointer;border:1px solid transparent;border-bottom:none;margin-bottom:-1.5px}
+.view[aria-selected="true"]{background:var(--card);color:var(--ink);border-color:var(--ink);
+  border-bottom:1.5px solid var(--card)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tools input{flex:1 1 100%}
+.tools select{flex:1 1 130px;width:auto}
+.post{background:var(--card);border:1px solid var(--rule);padding:13px 14px;margin-top:8px}
+.post.off{background:#FAFBFC}
+.post.off .ttl{color:var(--muted);text-decoration:line-through}
+.post .org{font-size:12.5px;font-weight:600;color:var(--muted)}
+.post .ttl{font-size:15px;font-weight:600;line-height:1.48;margin:3px 0 5px;word-break:keep-all;overflow-wrap:anywhere}
+.post .info{font-family:var(--data);font-size:11.5px;color:var(--muted);line-height:1.6}
+.badge{border:1px solid var(--seal);color:var(--seal);padding:1px 6px;border-radius:2px;margin-right:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.form{border-top:1px solid var(--rule);margin-top:12px}
+.two{display:flex;gap:10px}.two>label{flex:1 1 0;min-width:0}
+.form label input{margin-top:5px;font-weight:400}
+.form .was{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.form .chk{display:inline-flex;margin-right:16px;font-size:13.5px;color:var(--ink)}
 [hidden]{display:none !important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="eyebrow"><a href="index.html">← 채용 정보 모니터링</a></div>
-  <h1>메일 수신 주소 관리</h1>
-  <p class="sub">탭마다 신규 공고 메일을 받을 주소와, 주소별로 받을 지역을 정합니다. 저장하면 NAS의 다음 확인(9시·13시·17시)부터 적용됩니다.</p>
+  <h1>관리자</h1>
+  <p class="sub">메일 받을 주소를 정하고, 공고 내용을 고치거나 숨기거나 직접 등록합니다. 저장하면 NAS의 다음 확인(9시·13시·17시)부터 적용됩니다.</p>
 
   <!-- 1) 처음 한 번: 이 브라우저에 Supabase 키 저장 -->
   <section class="panel" id="p-key" hidden>
@@ -113,7 +136,33 @@ input:focus-visible,select:focus-visible,button:focus-visible{
   <!-- 3) 관리 화면 -->
   <section id="p-admin" hidden>
     <div class="who"><span id="who"></span><button class="linkbtn" id="logout">로그아웃</button></div>
-    <div id="tabs"></div>
+    <div class="views" role="tablist">
+      <button class="view" role="tab" data-view="mail" aria-selected="true">메일 주소</button>
+      <button class="view" role="tab" data-view="posts" aria-selected="false">공고 수정</button>
+    </div>
+    <div id="v-posts" hidden>
+      <div class="tools">
+        <input id="q" type="search" placeholder="기관명·제목으로 찾기" aria-label="공고 찾기">
+        <select id="f-tab" aria-label="탭"></select>
+        <select id="f-state" aria-label="상태">
+          <option value="">전체</option><option value="edit">고친 공고</option>
+          <option value="hidden">숨긴 공고</option><option value="new">직접 등록</option></select>
+        <button class="btn" id="p-new" style="margin-top:0">공고 직접 등록</button>
+      </div>
+      <div class="msg" id="post-msg" role="status" hidden></div>
+      <div id="new-box"></div>
+      <div class="count" id="p-count"></div>
+      <div id="posts"></div>
+      <button class="btn ghost" id="p-more" style="width:100%" hidden>더 보기</button>
+      <p class="note">
+        · 고친 내용은 다음 확인 때 웹페이지와 메일에 반영되고, 이후 다시 수집돼도 유지됩니다.<br>
+        · 고치지 않은 항목은 수집처의 최신 값을 계속 따라갑니다.<br>
+        · <b>숨기기</b>를 하면 웹페이지와 메일에서 빠집니다. 언제든 다시 보이게 할 수 있습니다.<br>
+        · 마감일을 지난 날짜로 고치면 마감된 공고로 보고 화면에서 빠집니다.<br>
+        · 직접 등록한 공고도 신규 공고로 메일에 실립니다. 이미 보낸 메일은 바뀌지 않습니다.
+      </p>
+    </div>
+    <div id="v-mail"><div id="tabs"></div>
     <p class="note">
       · 주소를 추가하면 처음에는 <b>전국</b>입니다. '지역 선택'에서 여러 지역을 고를 수 있습니다.<br>
       · 전국 단위 공고처럼 근무지가 여러 곳이면, 고른 지역이 하나라도 들어 있으면 보냅니다.<br>
@@ -123,7 +172,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{
       · 주소가 하나도 없는 채 '발송 중'으로 저장하면 NAS <code>.env</code> 의 기본 주소를 씁니다(전산·통신직 탭: <code>MAIL_TO</code>).
         일반 행정직 탭은 <code>MAIL_TO_ADMIN</code> 이 없으면 보내지 않습니다.<br>
       · 근무일이 아닌 날(주말·공휴일)에는 메일이 가지 않고 다음 근무일에 합쳐서 갑니다.
-    </p>
+    </p></div>
   </section>
 </div>
 
@@ -169,6 +218,8 @@ function parseAddrs(text) {
 
 function friendly(err) {
   const m = String((err && err.message) || err || "");
+  if (/jw_posting_edits/i.test(m))
+    return "공고 수정 기능의 저장 공간이 아직 없습니다. Supabase SQL Editor 에서 sql/posting_edits.sql 을 한 번 실행해 주세요.";
   if (/prefs/i.test(m))
     return "지역 설정을 저장할 칸이 아직 없습니다. Supabase SQL Editor 에서 v2.1 설정 SQL 을 한 번 실행해 주세요.";
   if (/signups? not allowed|user not found/i.test(m))
@@ -239,14 +290,15 @@ $("#email").addEventListener("keydown", e => { if (e.key === "Enter") $("#send")
 $("#logout").onclick = async () => { await sb.auth.signOut(); ME = ""; start(); };
 
 // ── 3) 관리 화면
-async function tabList() {
-  // 웹페이지가 쓰는 탭 목록(data/postings.json)을 기준으로 한다. 못 읽으면 기본 두 개.
+async function siteData() {
+  // 웹페이지가 쓰는 공고·탭 목록(data/postings.json)을 기준으로 한다. 탭을 못 읽으면 기본 두 개.
+  let d = {}, ok = false;
   try {
     const r = await fetch("data/postings.json?v=" + Date.now());
-    const d = await r.json();
-    if (Array.isArray(d.tabs) && d.tabs.length) return d.tabs;
+    d = await r.json(); ok = Array.isArray(d.postings);
   } catch (e) {}
-  return [{ key: "it", label: "전산·통신직" }, { key: "admin", label: "일반 행정직" }];
+  return { ok, postings: ok ? d.postings : [], tabs: Array.isArray(d.tabs) && d.tabs.length ? d.tabs
+    : [{ key: "it", label: "전산·통신직" }, { key: "admin", label: "일반 행정직" }] };
 }
 
 async function openAdmin() {
@@ -267,13 +319,16 @@ async function openAdmin() {
     return say("#login-msg", ME + " 은(는) 관리자로 등록되어 있지 않습니다.", "err");
   }
 
-  const [tabs, res] = await Promise.all([tabList(), sb.from("jw_mail_recipients").select("*")]);
+  const [site, res, ed] = await Promise.all([siteData(), sb.from("jw_mail_recipients").select("*"),
+    sb.from("jw_posting_edits").select("*")]);
+  const tabs = site.tabs;
   if (res.error) { show("p-login"); return say("#login-msg", friendly(res.error), "err"); }
   const rows = Object.fromEntries((res.data || []).map(r => [r.tab, r]));
 
   $("#who").textContent = ME + " 로 로그인됨";
   $("#tabs").innerHTML = tabs.map(t => cardHtml(t, rows[t.key])).join("");
   document.querySelectorAll(".tabcard").forEach(c => wire(c, rows[c.dataset.tab]));
+  openPosts(site, ed);
   show("p-admin");
 }
 
@@ -394,6 +449,171 @@ function wire(card, row) {
 
   meta(row); draw();
 }
+
+// ── 4) 공고 수정
+const PAGE = 30;
+const FIELDS = ["org", "title", "url", "start_date", "end_date", "hire_type", "region", "tabs"];
+const NAMES = { org: "기관명", title: "공고 제목", url: "공고 주소(링크)", start_date: "접수 시작일", end_date: "마감일",
+                hire_type: "고용형태", region: "지역", tabs: "보여 줄 탭" };
+let POSTS = [], EDITS = {}, PTABS = [], OPEN = "", LIMIT = PAGE, LOADED = false;
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const keyOf = p => p.edit_id || p.uid;
+const postMsg = (t, k) => say("#post-msg", t, k);
+const order = tabs => PTABS.map(t => t.key).filter(k => (tabs || []).includes(k));
+
+document.querySelectorAll(".view").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".view").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#v-mail").hidden = b.dataset.view !== "mail";
+  $("#v-posts").hidden = b.dataset.view !== "posts";
+});
+
+function openPosts(site, ed) {
+  PTABS = site.tabs;
+  EDITS = Object.fromEntries((ed.data || []).map(r => [r.uid, r]));
+  LOADED = !ed.error;
+  $("#p-new").disabled = !LOADED;
+  // 화면의 공고에는 이미 수정 내용이 얹혀 있을 수 있다. orig 로 수집 원본을 되살려 비교 기준으로 쓴다
+  POSTS = site.postings.filter(p => p.source !== "manual").map(p => {
+    const src = Object.assign({}, p, p.orig || {});
+    src.tabs = order(src.tabs && src.tabs.length ? src.tabs : ["it"]);
+    return { key: keyOf(p), dup: !!p.duplicate_of_other_source, src };
+  });
+  $("#f-tab").innerHTML = '<option value="">모든 탭</option>' +
+    PTABS.map(t => '<option value="' + esc(t.key) + '">' + esc(t.label) + "</option>").join("");
+  postMsg(ed.error ? friendly(ed.error) : site.ok ? "" : "공고 목록을 불러오지 못했습니다. 새로고침해 주세요.", "err");
+  OPEN = ""; LIMIT = PAGE; $("#new-box").innerHTML = "";
+  drawPosts();
+}
+
+// 화면에 보일 목록: 수집 원본(src) + 저장된 수정 내용(row)
+function items() {
+  const made = Object.values(EDITS).filter(r => r.kind === "new").map(r => ({
+    key: r.uid, manual: true, row: r, src: null, now: Object.assign({ source_label: "직접 등록" }, r.fields) }));
+  return made.concat(POSTS.filter(p => !p.dup || EDITS[p.key]).map(p => {
+    const row = EDITS[p.key];
+    return { key: p.key, src: p.src, row, now: Object.assign({}, p.src, row ? row.fields : {}) };
+  }));
+}
+
+function drawPosts() {
+  const q = $("#q").value.trim().toLowerCase(), tab = $("#f-tab").value, st = $("#f-state").value;
+  const list = items().filter(x =>
+    (!q || ((x.now.org || "") + " " + (x.now.title || "")).toLowerCase().includes(q)) &&
+    (!tab || (x.now.tabs || []).includes(tab)) &&
+    (!st || (st === "new" ? x.manual : !x.manual && x.row &&
+      (st === "hidden" ? x.row.hidden : Object.keys(x.row.fields || {}).length))));
+  $("#p-count").textContent = "공고 " + list.length + "건";
+  $("#posts").innerHTML = list.slice(0, LIMIT).map(postHtml).join("");
+  $("#p-more").hidden = list.length <= LIMIT;
+}
+
+function postHtml(x) {
+  const n = x.now, off = x.row && x.row.hidden, edited = !x.manual && x.row && Object.keys(x.row.fields || {}).length;
+  const open = OPEN === x.key, dis = LOADED ? "" : " disabled";
+  const info = [n.source_label, n.region, n.hire_type, [n.start_date, n.end_date].filter(Boolean).join(" ~ ")]
+    .filter(Boolean).map(esc).join(" · ");
+  return '<article class="post' + (off ? " off" : "") + '" data-key="' + esc(x.key) + '">' +
+    '<div class="org">' + esc(n.org) + '</div><div class="ttl">' + esc(n.title) + '</div><div class="info">' +
+    (off ? '<span class="badge">숨김</span>' : "") + (edited ? '<span class="badge">수정됨</span>' : "") + info + "</div>" +
+    '<div class="acts"><button class="small" data-act="open" aria-expanded="' + open + '"' + dis + ">" + (open ? "닫기" : "수정") + "</button>" +
+    (x.manual ? '<button class="small del" data-act="remove"' + dis + ">삭제</button>"
+      : '<button class="small" data-act="hide"' + dis + ">" + (off ? "다시 보이기" : "숨기기") + "</button>" +
+        (edited ? '<button class="small del" data-act="reset"' + dis + ">원래 값으로</button>" : "")) +
+    "</div>" + (open ? formHtml(n, x.src) : "") + "</article>";
+}
+
+function formHtml(n, src) {
+  const box = (k, type, max) => "<label>" + NAMES[k] + '<input name="' + k + '" type="' + type + '" value="' + esc(n[k] || "") + '"' +
+    (max ? ' maxlength="' + max + '"' : "") + ">" +
+    (src && !same(src[k] || "", n[k] || "") ? '<span class="was">수집 원본: ' + esc(src[k] || "(없음)") + "</span>" : "") + "</label>";
+  return '<form class="form" novalidate>' + box("org", "text", 100) + box("title", "text", 300) + box("url", "url", 1000) +
+    '<div class="two">' + box("start_date", "date") + box("end_date", "date") + "</div>" +
+    '<div class="two">' + box("hire_type", "text", 100) + box("region", "text", 100) + "</div>" +
+    "<label>" + NAMES.tabs + "</label>" + PTABS.map(t => '<label class="chk"><input type="checkbox" name="tabs" value="' + esc(t.key) + '"' +
+      ((n.tabs || []).includes(t.key) ? " checked" : "") + "><span>" + esc(t.label) + "</span></label>").join("") +
+    '<div class="msg err" hidden></div><div><button class="btn" type="submit">저장</button></div></form>';
+}
+
+// 입력값을 읽는다. 잘못된 값이 있으면 안내 문구를 돌려준다
+function readForm(form) {
+  const v = {};
+  for (const k of FIELDS) if (k !== "tabs") v[k] = form.elements[k].value.trim().replace(/\s+/g, " ");
+  v.tabs = [...form.querySelectorAll('[name="tabs"]:checked')].map(c => c.value);
+  let err = "";
+  if (!v.org || !v.title) err = "기관명과 공고 제목은 비울 수 없습니다.";
+  else if (v.url && !/^https?:\/\/[^\s"'<>]+$/i.test(v.url)) err = "공고 주소는 http:// 또는 https:// 로 시작해야 합니다.";
+  else if (["start_date", "end_date"].some(k => form.elements[k].validity.badInput)) err = "날짜를 끝까지 입력해 주세요.";
+  else if (v.start_date && v.end_date && v.start_date > v.end_date) err = "마감일이 접수 시작일보다 빠릅니다.";
+  else if (!v.tabs.length) err = "보여 줄 탭을 하나 이상 고르세요. 빼려면 '숨기기'를 쓰면 됩니다.";
+  return { v, err };
+}
+
+// 저장: 남길 내용이 없으면 수정 기록을 지워 수집 원본으로 돌아간다
+async function saveEdit(key, kind, hidden, fields) {
+  const keep = kind === "new" || hidden || Object.keys(fields).length;
+  const t = sb.from("jw_posting_edits");
+  const { data, error } = keep
+    ? await t.upsert({ uid: key, kind, hidden, fields, updated_at: new Date().toISOString(), updated_by: ME },
+                     { onConflict: "uid" }).select().single()
+    : await t.delete().eq("uid", key);
+  if (error) return friendly(error);
+  if (keep) EDITS[key] = data; else delete EDITS[key];
+  return "";
+}
+
+async function submitForm(form, x) {
+  const { v, err } = readForm(form), box = form.querySelector(".msg"), btn = form.querySelector(".btn");
+  const fail = t => { box.hidden = false; box.textContent = t; };
+  if (err) return fail(err);
+  let fields = v;
+  if (x && x.src) {
+    fields = {};
+    for (const k of FIELDS) if (!same(v[k], k === "tabs" ? x.src[k] : (x.src[k] || "").trim().replace(/\s+/g, " "))) fields[k] = v[k];
+  }
+  // 직접 등록한 공고의 식별값: 처음 저장할 때 한 번만 만든다
+  const key = x ? x.key : "m" + [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, "0")).join("");
+  btn.disabled = true;
+  const bad = await saveEdit(key, x && !x.manual ? "edit" : "new", !!(x && x.row && x.row.hidden), fields);
+  btn.disabled = false;
+  if (bad) return fail("저장하지 못했습니다. " + bad);
+  OPEN = ""; if (!x) $("#new-box").innerHTML = "";
+  drawPosts();
+  postMsg("저장했습니다. 다음 확인(9시·13시·17시) 때 웹페이지에 반영됩니다.", "ok");
+}
+
+$("#posts").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const key = b.closest(".post").dataset.key, x = items().find(i => i.key === key), act = b.dataset.act;
+  if (!x) return;
+  if (act === "open") { OPEN = OPEN === key ? "" : key; postMsg(""); return drawPosts(); }
+  if (act === "remove" && !confirm("직접 등록한 공고를 삭제할까요?\n" + x.now.title)) return;
+  if (act === "reset" && !confirm("고친 내용을 지우고 수집 원본으로 되돌릴까요?\n" + x.src.title)) return;
+  b.disabled = true;
+  const hid = !!(x.row && x.row.hidden), f = (x.row && x.row.fields) || {};
+  const bad = act === "hide" ? await saveEdit(key, "edit", !hid, f)
+    : await saveEdit(key, "edit", act === "reset" && hid, {});      // remove 는 기록 자체가 지워진다
+  if (!bad) { OPEN = ""; drawPosts(); } else b.disabled = false;
+  postMsg(bad ? "저장하지 못했습니다. " + bad
+    : (act === "hide" ? (hid ? "다시 보이게 했습니다." : "숨겼습니다.") : act === "reset" ? "원래 값으로 되돌렸습니다." : "삭제했습니다.") +
+      " 다음 확인(9시·13시·17시) 때 웹페이지에 반영됩니다.", bad ? "err" : "ok");
+});
+$("#posts").addEventListener("submit", e => {
+  e.preventDefault();
+  const key = e.target.closest(".post").dataset.key;
+  submitForm(e.target, items().find(i => i.key === key));
+});
+$("#p-new").onclick = () => {
+  postMsg("");
+  const box = $("#new-box");
+  if (box.innerHTML) { box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="post"><div class="org">새 공고</div>' + formHtml({}, null) + "</div>";
+  box.querySelector("input").focus();
+};
+$("#new-box").addEventListener("submit", e => { e.preventDefault(); submitForm(e.target, null); });
+$("#p-more").onclick = () => { LIMIT += PAGE; drawPosts(); };
+for (const id of ["#q", "#f-tab", "#f-state"]) $(id).addEventListener("input", () => { LIMIT = PAGE; drawPosts(); });
 
 // ── 시작
 async function start() {

@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 import yaml
 
+import edits
 import notify
 import recipients
 import regions
@@ -74,6 +75,9 @@ def main() -> int:
     print(f"[{now:%Y-%m-%d %H:%M} KST] 수집 시작")
 
     existing = store.load()
+    # 관리자 페이지에서 고친 공고. 아래 과정은 수집 원본으로 하고, 마지막에 수정 내용을 얹는다
+    edit_map = edits.load(existing, list(tabs), log)
+    edits.revert(existing)
     raw: list[Posting] = []
     enrichers = {}
     failed: list[str] = []
@@ -287,10 +291,14 @@ def main() -> int:
                 or post.source in (tab_f[t].get("open_sources") or {})]
 
     merged, new_by_tab, expired = store.merge(
-        existing, kept, today, keep_days, drop_closed, recheck, ended
+        existing, kept, today, keep_days, drop_closed, recheck, ended, edit_map
     )
     if expired:
         print(f"보관 목록에서 마감된 공고 {expired}건 정리")
+    if edit_map:
+        edited = [p for p in merged["postings"] if p.get("edit_id")]
+        print(f"관리자 수정 반영: 수정·숨김 {len(edited)}건, "
+              f"직접 등록 {sum(p['source'] == edits.MANUAL for p in merged['postings'])}건")
     merged["failed_sources"] = failed
     merged["tabs"] = [{"key": k, "label": label_of[k]} for k in tabs]
 
@@ -312,7 +320,7 @@ def main() -> int:
         tk: list(dict.fromkeys(old_pending.get(tk, []) + [p["uid"] for p in new_by_tab.get(tk, [])]))
         for tk in tabs
     }
-    by_uid = {p["uid"]: p for p in merged["postings"]}
+    by_uid = {p["uid"]: p for p in merged["postings"] if not p.get("hidden")}   # 숨긴 공고는 메일에서도 뺀다
 
     ok_day, reason = (True, "")
     if workdays_only:
