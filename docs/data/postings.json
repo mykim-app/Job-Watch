@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01 23:36",
+ "updated_at": "2027-01-02 08:55",
  "postings": [
   {
    "source": "incheon",
@@ -24,8 +24,8 @@
    "first_seen": "2027-01-01",
    "uid": "25b9f360f020b668",
    "cross_uid": "f65d6d2f048a21a0",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01",
+   "d_day": 12,
+   "last_confirmed": "2027-01-02",
    "duplicate_of_other_source": true
   },
   {
@@ -50,8 +50,8 @@
    "first_seen": "2027-01-01",
    "uid": "d55211fc16451048",
    "cross_uid": "0726c7f87e6aa47c",
-   "d_day": 58,
-   "last_confirmed": "2027-01-01"
+   "d_day": 57,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "seoul",
@@ -75,8 +75,8 @@
    "first_seen": "2027-01-01",
    "uid": "feb964ad58ac9a2b",
    "cross_uid": "993674754920594d",
-   "d_day": 39,
-   "last_confirmed": "2027-01-01"
+   "d_day": 38,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "seoul",
@@ -99,7 +99,7 @@
    "first_seen": "2027-01-01",
    "uid": "6d8c1224e81eb4f4",
    "cross_uid": "bb6824c0a5e07be7",
-   "d_day": 30,
+   "d_day": 29,
    "last_confirmed": "2027-01-01"
   },
   {
@@ -124,8 +124,8 @@
    "first_seen": "2027-01-01",
    "uid": "a35a3184e36091d6",
    "cross_uid": "f8307d1093fd40f7",
-   "d_day": 46,
-   "last_confirmed": "2027-01-01"
+   "d_day": 45,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "seoul",
@@ -150,8 +150,8 @@
    "first_seen": "2027-01-01",
    "uid": "4687914282509745",
    "cross_uid": "b930e0da81341f00",
-   "d_day": 5,
-   "last_confirmed": "2027-01-01"
+   "d_day": 4,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "seoul",
@@ -176,8 +176,8 @@
    "first_seen": "2027-01-01",
    "uid": "21619e8d04eabedd",
    "cross_uid": "63b7229451d7a1a7",
-   "d_day": 47,
-   "last_confirmed": "2027-01-01"
+   "d_day": 46,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "seoul",
@@ -200,8 +200,8 @@
    "first_seen": "2027-01-01",
    "uid": "a2bffa806c5026d6",
    "cross_uid": "7dff90ea8ce48e4d",
-   "d_day": 9,
-   "last_confirmed": "2027-01-01"
+   "d_day": 8,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -228,8 +228,8 @@
    "first_seen": "2026-12-31",
    "uid": "3fe1c688ad6c0e93",
    "cross_uid": "a2efa6303a0b67dd",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -253,8 +253,8 @@
    "first_seen": "2026-12-31",
    "uid": "f87e72e29c3a582e",
    "cross_uid": "1adf7807ab297668",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -282,8 +282,8 @@
    "first_seen": "2026-12-31",
    "uid": "2c11e5410711ce12",
    "cross_uid": "f65d6d2f048a21a0",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -307,8 +307,8 @@
    "first_seen": "2026-12-31",
    "uid": "70bf1bcd86f384c0",
    "cross_uid": "112b25d0df9dc0ef",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -332,8 +332,8 @@
    "first_seen": "2026-12-31",
    "uid": "8e72c681f9056a2f",
    "cross_uid": "be04a6cf3ef3d48c",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -360,8 +360,8 @@
    "first_seen": "2026-12-31",
    "uid": "5e7ec800d9464635",
    "cross_uid": "dc17c13dbd0cf4c3",
-   "d_day": 14,
-   "last_confirmed": "2027-01-01"
+   "d_day": 13,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -385,8 +385,8 @@
    "first_seen": "2026-12-31",
    "uid": "9695ff0639a7e9d4",
    "cross_uid": "c9e27b8e3857d2a2",
-   "d_day": 14,
-   "last_confirmed": "2027-01-01"
+   "d_day": 13,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "procollege",
@@ -414,7 +414,7 @@
    "uid": "f33f6050068da801",
    "cross_uid": "9a423b73f6cf0d92",
    "d_day": null,
-   "last_confirmed": "2027-01-01"
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -438,8 +438,8 @@
    "first_seen": "2026-12-31",
    "uid": "6a375f4d18e216ee",
    "cross_uid": "45aaee3c947962ff",
-   "d_day": 12,
-   "last_confirmed": "2027-01-01"
+   "d_day": 11,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "incheon",
@@ -466,8 +466,8 @@
    "first_seen": "2026-12-31",
    "uid": "500c9a1abc1aa7ab",
    "cross_uid": "74d30ab2790ce3dd",
-   "d_day": 12,
-   "last_confirmed": "2027-01-01",
+   "d_day": 11,
+   "last_confirmed": "2027-01-02",
    "duplicate_of_other_source": true
   },
   {
@@ -492,8 +492,8 @@
    "first_seen": "2026-12-31",
    "uid": "e656b37fd8fc3579",
    "cross_uid": "d146da646646045e",
-   "d_day": 19,
-   "last_confirmed": "2027-01-01"
+   "d_day": 18,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -518,8 +518,8 @@
    "first_seen": "2026-12-31",
    "uid": "816ac485b139bac5",
    "cross_uid": "e54534c103603a26",
-   "d_day": 10,
-   "last_confirmed": "2027-01-01"
+   "d_day": 9,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -546,8 +546,8 @@
    "first_seen": "2026-12-31",
    "uid": "c8d2d4bb460027c5",
    "cross_uid": "b9887a16083966de",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -570,8 +570,8 @@
    "first_seen": "2026-12-31",
    "uid": "d0c27cde1052fc5f",
    "cross_uid": "a55610cceae21fc7",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "procollege",
@@ -598,8 +598,8 @@
    "first_seen": "2026-12-31",
    "uid": "2d6aa68fa601152a",
    "cross_uid": "1ae289383230dc8e",
-   "d_day": 9,
-   "last_confirmed": "2027-01-01"
+   "d_day": 8,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -623,8 +623,8 @@
    "first_seen": "2026-12-31",
    "uid": "a80732b0817b9852",
    "cross_uid": "69f6ab30e9f8f0b1",
-   "d_day": 12,
-   "last_confirmed": "2027-01-01"
+   "d_day": 11,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -647,8 +647,8 @@
    "first_seen": "2026-12-31",
    "uid": "b43c248423f16aff",
    "cross_uid": "8658c42b7c17e9bf",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01"
+   "d_day": 2,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -675,8 +675,8 @@
    "first_seen": "2026-12-30",
    "uid": "5bc937eded0fbeeb",
    "cross_uid": "74d30ab2790ce3dd",
-   "d_day": 12,
-   "last_confirmed": "2027-01-01"
+   "d_day": 11,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -701,8 +701,8 @@
    "first_seen": "2026-12-30",
    "uid": "5afb5f196dfd6ea9",
    "cross_uid": "9ed7e300476ccd9f",
-   "d_day": 9,
-   "last_confirmed": "2027-01-01"
+   "d_day": 8,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -725,8 +725,8 @@
    "first_seen": "2026-12-30",
    "uid": "598fb60586847af3",
    "cross_uid": "b1f35ace76170a99",
-   "d_day": 19,
-   "last_confirmed": "2027-01-01"
+   "d_day": 18,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -749,8 +749,8 @@
    "first_seen": "2026-12-30",
    "uid": "4c6f641bb1fe1378",
    "cross_uid": "fae43af8e1465af4",
-   "d_day": 13,
-   "last_confirmed": "2027-01-01"
+   "d_day": 12,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -774,8 +774,8 @@
    "first_seen": "2026-12-29",
    "uid": "8c530f856a5dcc82",
    "cross_uid": "ce637b10dac52197",
-   "d_day": 10,
-   "last_confirmed": "2027-01-01"
+   "d_day": 9,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -799,8 +799,8 @@
    "first_seen": "2026-12-29",
    "uid": "0875722912ca03f5",
    "cross_uid": "ebf5beddda183b9f",
-   "d_day": 10,
-   "last_confirmed": "2027-01-01"
+   "d_day": 9,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -825,8 +825,8 @@
    "first_seen": "2026-12-29",
    "uid": "98f7a0c0a292cbcf",
    "cross_uid": "f3944eb4a831cd2b",
-   "d_day": 8,
-   "last_confirmed": "2027-01-01"
+   "d_day": 7,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -849,8 +849,8 @@
    "first_seen": "2026-12-29",
    "uid": "321d7cc5f0536d21",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01",
+   "d_day": 2,
+   "last_confirmed": "2027-01-02",
    "duplicate_of_other_source": true
   },
   {
@@ -880,8 +880,8 @@
    "first_seen": "2026-12-28",
    "uid": "9f77d217a27c0d55",
    "cross_uid": "fdefa0a6400ace6f",
-   "d_day": 10,
-   "last_confirmed": "2027-01-01"
+   "d_day": 9,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -906,8 +906,8 @@
    "first_seen": "2026-12-28",
    "uid": "af5dd7065d459ea1",
    "cross_uid": "c80dd2631c833a26",
-   "d_day": 10,
-   "last_confirmed": "2027-01-01"
+   "d_day": 9,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -930,8 +930,8 @@
    "first_seen": "2026-12-28",
    "uid": "f2cd2d43e96ba69a",
    "cross_uid": "7aeabb0b80077324",
-   "d_day": 6,
-   "last_confirmed": "2027-01-01"
+   "d_day": 5,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -954,8 +954,8 @@
    "first_seen": "2026-12-28",
    "uid": "4058450ca18e04f5",
    "cross_uid": "6d3f57a520cbe151",
-   "d_day": 6,
-   "last_confirmed": "2027-01-01"
+   "d_day": 5,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -978,8 +978,8 @@
    "first_seen": "2026-12-28",
    "uid": "763c17be4b91a72e",
    "cross_uid": "287230df446af816",
-   "d_day": 6,
-   "last_confirmed": "2027-01-01"
+   "d_day": 5,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -1002,7 +1002,7 @@
    "first_seen": "2026-12-24",
    "uid": "a018d4058389ec5e",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 5,
+   "d_day": 4,
    "last_confirmed": "2026-12-30",
    "duplicate_of_other_source": true
   },
@@ -1028,8 +1028,8 @@
    "first_seen": "2026-12-24",
    "uid": "81ec3fed917e35bd",
    "cross_uid": "4e4b3ae0fb5fc9b7",
-   "d_day": 4,
-   "last_confirmed": "2027-01-01"
+   "d_day": 3,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "uman",
@@ -1053,8 +1053,8 @@
    "first_seen": "2026-12-24",
    "uid": "24f70cd54b0a64ea",
    "cross_uid": "e3581561ece9cb39",
-   "d_day": 1,
-   "last_confirmed": "2027-01-01"
+   "d_day": 0,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "uman",
@@ -1082,8 +1082,8 @@
    "first_seen": "2026-12-24",
    "uid": "c59d759b08705444",
    "cross_uid": "de3e091f8d0b79de",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01"
+   "d_day": 2,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -1107,8 +1107,8 @@
    "first_seen": "2026-12-23",
    "uid": "c389715a25f4dc1c",
    "cross_uid": "ecc0ba2fe19d13dd",
-   "d_day": 5,
-   "last_confirmed": "2027-01-01"
+   "d_day": 4,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -1135,8 +1135,8 @@
    "first_seen": "2026-12-23",
    "uid": "53467bf58eeef2d5",
    "cross_uid": "44107cc609c5c712",
-   "d_day": 5,
-   "last_confirmed": "2027-01-01"
+   "d_day": 4,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -1159,8 +1159,8 @@
    "first_seen": "2026-12-23",
    "uid": "8d61f3a891229fc0",
    "cross_uid": "9e7883022d73127e",
-   "d_day": 5,
-   "last_confirmed": "2027-01-01"
+   "d_day": 4,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -1185,8 +1185,8 @@
    "first_seen": "2026-12-23",
    "uid": "7bfbb5420fbaf26c",
    "cross_uid": "f59782b1cdc9dc0d",
-   "d_day": 7,
-   "last_confirmed": "2027-01-01"
+   "d_day": 6,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -1211,8 +1211,8 @@
    "first_seen": "2026-12-23",
    "uid": "621b2345dc3d3dc5",
    "cross_uid": "c21988213b45c4d0",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01"
+   "d_day": 2,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "cleaneye",
@@ -1237,8 +1237,8 @@
    "first_seen": "2026-12-23",
    "uid": "84a6dcadc9b3284d",
    "cross_uid": "ce3da1bf375c46c7",
-   "d_day": 5,
-   "last_confirmed": "2027-01-01"
+   "d_day": 4,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -1261,8 +1261,8 @@
    "first_seen": "2026-12-23",
    "uid": "064b66a120e1d33f",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01",
+   "d_day": 2,
+   "last_confirmed": "2027-01-02",
    "duplicate_of_other_source": true
   },
   {
@@ -1288,8 +1288,8 @@
    "first_seen": "2026-12-22",
    "uid": "6efadf44f27f2f74",
    "cross_uid": "150a857917809bf0",
-   "d_day": 6,
-   "last_confirmed": "2027-01-01"
+   "d_day": 5,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -1313,8 +1313,8 @@
    "first_seen": "2026-12-22",
    "uid": "016cb1eb7dedba64",
    "cross_uid": "49c8d2e8999e7efd",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01"
+   "d_day": 2,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "alio",
@@ -1341,8 +1341,8 @@
    "first_seen": "2026-12-22",
    "uid": "224ef60214c95a2a",
    "cross_uid": "a765a213153ab1d4",
-   "d_day": 4,
-   "last_confirmed": "2027-01-01"
+   "d_day": 3,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -1365,7 +1365,7 @@
    "first_seen": "2026-12-22",
    "uid": "ba8c8fd2de0df8c4",
    "cross_uid": "62bf622aa79fcff4",
-   "d_day": 5,
+   "d_day": 4,
    "last_confirmed": "2026-12-30"
   },
   {
@@ -1413,7 +1413,7 @@
    "first_seen": "2026-12-22",
    "uid": "47da686a8be4903c",
    "cross_uid": "129295a7a88ba7fe",
-   "d_day": 7,
+   "d_day": 6,
    "last_confirmed": "2026-12-31"
   },
   {
@@ -1439,8 +1439,8 @@
    "first_seen": "2026-12-22",
    "uid": "53e1d50548ae1e51",
    "cross_uid": "619f7f7e1f05ddb7",
-   "d_day": 4,
-   "last_confirmed": "2027-01-01"
+   "d_day": 3,
+   "last_confirmed": "2027-01-02"
   },
   {
    "source": "gojobs",
@@ -1463,7 +1463,7 @@
    "first_seen": "2026-12-22",
    "uid": "834c6331099cb889",
    "cross_uid": "c0d0deb78ca7df50",
-   "d_day": 4,
+   "d_day": 3,
    "last_confirmed": "2026-12-24"
   },
   {
@@ -1487,8 +1487,8 @@
    "first_seen": "2026-12-22",
    "uid": "3069e9a341663a13",
    "cross_uid": "002647fcb8b3cdb1",
-   "d_day": 3,
-   "last_confirmed": "2027-01-01"
+   "d_day": 2,
+   "last_confirmed": "2027-01-02"
   }
  ],
  "failed_sources": [],
